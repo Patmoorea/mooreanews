@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { MessageCircle, Megaphone, Sparkles } from "lucide-react";
 import { TROPICAL_EMOJI } from "@/components/decor/TropicalDecor";
+import { SOCIAL } from "@/lib/constants";
 
 export function CommunityCTA() {
   return (
@@ -85,6 +86,14 @@ export function CommunityCTA() {
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1877F2] text-white font-semibold hover:opacity-90 transition-opacity"
                 >
                   Suivre sur Facebook
+                </a>
+                <a
+                  href={SOCIAL.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#229ED9] text-white font-semibold hover:opacity-90 transition-opacity"
+                >
+                  Telegram
                 </a>
               </div>
             </div>

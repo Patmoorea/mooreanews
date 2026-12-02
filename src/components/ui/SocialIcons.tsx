@@ -41,6 +41,22 @@ export function InstagramIcon({ size = 18, className }: IconProps) {
   );
 }
 
+export function TelegramIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M21.5 4.4 2.6 11.7c-.9.4-.9 1.1-.2 1.4l4.9 1.5 1.9 5.8c.2.6.1.9.7.9.4 0 .6-.2.9-.4l2.5-2.4 4.9 3.6c.8.5 1.4.2 1.6-.8l3.3-15.6c.3-1.3-.5-1.9-1.6-1.3zM9.2 14.8l8.8-5.5c.4-.3.8-.1.5.2l-7.2 6.5-.3 3.2-2.1-4.4z" />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ size = 18, className }: IconProps) {
   return (
     <svg

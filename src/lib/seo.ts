@@ -157,7 +157,13 @@ export function localBusinessJsonLd() {
       "@type": "Place",
       name: "Moorea",
     },
-    sameAs: [SOCIAL.facebook, SOCIAL.instagram, GOOGLE_BUSINESS_URL],
+    sameAs: [
+      SOCIAL.facebook,
+      SOCIAL.telegram,
+      SOCIAL.telegramBot,
+      SOCIAL.instagram,
+      GOOGLE_BUSINESS_URL,
+    ],
   };
 }
 
@@ -212,6 +218,8 @@ export function webSiteJsonLd() {
         logo: `${origin}/brand/logo.png`,
         sameAs: [
           SOCIAL.facebook,
+          SOCIAL.telegram,
+          SOCIAL.telegramBot,
           SOCIAL.instagram,
           GOOGLE_BUSINESS_URL,
         ],

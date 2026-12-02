@@ -166,18 +166,20 @@ describe("JSON-LD", () => {
 });
 
 describe("sameAs de l'accueil", () => {
-  it("garde la page Facebook MooreaNews et n'invente pas Telegram", () => {
+  it("ajoute le canal et le bot Telegram à côté de Facebook", () => {
     const graph = webSiteJsonLd()["@graph"] as Array<Record<string, unknown>>;
     const organization = graph.find((node) => node["@type"] === "NewsMediaOrganization");
     const sameAs = organization?.sameAs as string[];
     assert.ok(sameAs.includes(SOCIAL.facebook));
-    assert.equal(sameAs.some((url) => /patmoorea/i.test(url)), false);
+    assert.ok(sameAs.includes(SOCIAL.telegram));
+    assert.ok(sameAs.includes(SOCIAL.telegramBot));
+    assert.ok(sameAs.indexOf(SOCIAL.telegram) > sameAs.indexOf(SOCIAL.facebook));
+    assert.equal(sameAs.some((url) => /t\.me\/PatMoorea/i.test(url)), false);
     const local = localBusinessJsonLd();
-    assert.ok((local.sameAs as string[]).includes(SOCIAL.facebook));
-    assert.equal(
-      (local.sameAs as string[]).some((url) => /patmoorea/i.test(url)),
-      false,
-    );
+    const localSameAs = local.sameAs as string[];
+    assert.ok(localSameAs.includes(SOCIAL.facebook));
+    assert.ok(localSameAs.includes(SOCIAL.telegram));
+    assert.ok(localSameAs.includes(SOCIAL.telegramBot));
   });
 });
 

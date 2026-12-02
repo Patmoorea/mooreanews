@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { AlertesListClient } from "@/components/alerts/AlertesListClient";
 import { TelegramCommunityPromo } from "@/components/telegram/TelegramCommunityPromo";
 import { dbListActiveAlerts } from "@/lib/supabase/queries";
+import { SOCIAL } from "@/lib/constants";
 
 /**
  * Repli 1 h. Les crons alertes / météo / coupures appellent revalidatePath("/alertes").
@@ -31,8 +32,27 @@ export default async function AlertesPage() {
         variant="tiare"
       />
       <Container className="py-12 sm:py-16">
-        <div className="mb-10">
+        <div className="mb-10 space-y-4">
           <TelegramCommunityPromo variant="page" />
+          <p className="text-sm text-ocean-700">
+            <a
+              href={SOCIAL.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-tiare-700 hover:underline"
+            >
+              Telegram
+            </a>
+            {" · "}
+            <a
+              href={SOCIAL.telegramBot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-tiare-700 hover:underline"
+            >
+              Bot Telegram
+            </a>
+          </p>
         </div>
         <AlertesListClient alerts={rows} />
       </Container>
