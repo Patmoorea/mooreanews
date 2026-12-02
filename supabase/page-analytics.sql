@@ -17,6 +17,9 @@ create index if not exists page_views_path_idx
 
 alter table public.page_views enable row level security;
 
+-- INSERT seul (pas de select / update / delete pour anon).
+-- Version resserrée (longueur du path, colonnes texte) : page-views-public-insert.sql,
+-- à exécuter après page-analytics-v2.sql qui ajoute device_type.
 drop policy if exists "page_views_public_insert" on public.page_views;
 create policy "page_views_public_insert" on public.page_views
   for insert with check (true);

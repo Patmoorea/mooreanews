@@ -27,7 +27,39 @@ alter table public.page_views
 create index if not exists page_views_device_idx on public.page_views (device_type);
 alter table public.page_views enable row level security;
 drop policy if exists "page_views_public_insert" on public.page_views;
-create policy "page_views_public_insert" on public.page_views for insert with check (true);
+create policy "page_views_public_insert" on public.page_views
+  for insert
+  to anon, authenticated
+  with check (
+    char_length(path) < 300
+    and char_length(path) > 0
+    and jsonb_typeof(to_jsonb(path)) = 'string'
+    and (
+      referrer is null
+      or (
+        jsonb_typeof(to_jsonb(referrer)) = 'string'
+        and char_length(referrer) <= 500
+      )
+    )
+    and (
+      visitor_id is null
+      or (
+        jsonb_typeof(to_jsonb(visitor_id)) = 'string'
+        and char_length(visitor_id) <= 64
+      )
+    )
+    and (
+      device_type is null
+      or (
+        jsonb_typeof(to_jsonb(device_type)) = 'string'
+        and device_type in ('mobile', 'desktop', 'tablet', 'unknown')
+      )
+    )
+  );
+
+revoke select, update, delete on table public.page_views from anon;
+grant insert on table public.page_views to anon, authenticated;
+
 drop policy if exists "page_views_admin_read" on public.page_views;
 create policy "page_views_admin_read" on public.page_views for select using (public.is_admin());
 

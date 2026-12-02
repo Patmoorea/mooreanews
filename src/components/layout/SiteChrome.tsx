@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { AdSponsorStripItem } from "@/lib/ads-sponsors";
+import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { InfoBannerSlot } from "@/components/layout/InfoBannerSlot";
 import { BreakingNewsSlot } from "@/components/layout/BreakingNewsSlot";
 import { Header } from "@/components/layout/Header";
@@ -30,6 +31,7 @@ export function SiteChrome({
   if (minimal) {
     return (
       <>
+        <PageViewTracker />
         <ServiceWorkerRegister />
         <main className="flex-1">{children}</main>
       </>
@@ -38,6 +40,7 @@ export function SiteChrome({
 
   return (
     <>
+      <PageViewTracker />
       <ServiceWorkerRegister />
       <InfoBannerSlot />
       <BreakingNewsSlot />
