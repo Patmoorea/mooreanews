@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildPageShareMetadata } from "@/lib/seo";
+import {
+  INFO_CTR_LINKS,
+  SANTE_GARDE_DESCRIPTION,
+  SANTE_GARDE_TITLE,
+} from "@/lib/seo-ctr";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
@@ -17,22 +22,23 @@ import { MOOREA_PHARMACIES } from "@/data/pharmacies-moorea";
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageShareMetadata({
-  title: "Pharmacie & médecin de garde — Moorea",
-  description:
-    "Pharmacie et médecin de garde à Moorea le week-end. DSP 40 47 01 44.",
+  title: SANTE_GARDE_TITLE,
+  description: SANTE_GARDE_DESCRIPTION,
   path: "/sante-garde",
   imageUrl: "/brand/banner.png",
+  absoluteTitle: true,
 });
 
 export default async function SanteGardePage() {
   const data = await getHealthOnCall();
+  const hopitalFiche = INFO_CTR_LINKS.find((link) => link.slug === "hopital-afareaitu");
 
   return (
     <>
       <PageHeader
         badge="Santé"
-        title="Pharmacie & médecin de garde"
-        description="Week-end et jours fériés — Moorea uniquement."
+        title={SANTE_GARDE_TITLE}
+        description={SANTE_GARDE_DESCRIPTION}
       />
       <AdSlot slotId="sante-garde-mid" fullBleed />
       <Container className="pb-16">
@@ -53,6 +59,7 @@ export default async function SanteGardePage() {
           <ul className="mt-4 grid gap-4 lg:grid-cols-3">
             {MOOREA_PHARMACIES.map((pharmacy) => {
               const onDuty = data.onDutyPharmacy?.name === pharmacy.name;
+              const fiche = INFO_CTR_LINKS.find((link) => link.slug === pharmacy.infoSlug);
               return (
                 <li
                   key={pharmacy.id}
@@ -73,6 +80,14 @@ export default async function SanteGardePage() {
                     {pharmacy.phone}
                   </a>
                   <p className="mt-2 text-sm text-ocean-800">{pharmacy.hoursLabel}</p>
+                  {fiche ? (
+                    <Link
+                      href={fiche.href}
+                      className="mt-3 inline-block text-sm font-semibold text-tiare-700 underline"
+                    >
+                      {fiche.label}
+                    </Link>
+                  ) : null}
                   <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ocean-500">
                     {pharmacy.sources.map((source) => (
                       <a
@@ -90,6 +105,13 @@ export default async function SanteGardePage() {
               );
             })}
           </ul>
+          {hopitalFiche ? (
+            <p className="mt-4">
+              <Link href={hopitalFiche.href} className="text-sm font-semibold text-tiare-700 underline">
+                {hopitalFiche.label}
+              </Link>
+            </p>
+          ) : null}
         </section>
         <p className="mt-8 text-xs text-ocean-500 max-w-2xl">
           Médecin :{" "}

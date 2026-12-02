@@ -14,9 +14,10 @@ import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { ShareButtons } from "@/components/ShareButtons";
 import { RestaurantPriceLevel } from "@/components/RestaurantPriceLevel";
-import { getRestaurantPriceLevelDisplay } from "@/lib/content-labels";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getRestaurantBySlug, getRestaurants, restaurantToOpenMeta } from "@/lib/content";
 import { buildPageShareMetadata } from "@/lib/seo";
+import { ctrRestaurantId, restaurantJsonLd, restaurantPageSeo } from "@/lib/seo-ctr";
 import {
   resolveRestaurantOpenStatus,
   openStatusLabel,
@@ -39,11 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const restaurant = await getRestaurantBySlug(slug);
   if (!restaurant) return { title: "Restaurant introuvable" };
+  const seo = restaurantPageSeo(restaurant);
   return buildPageShareMetadata({
-    title: `${restaurant.name} — Restaurant à ${restaurant.district}`,
-    description: restaurant.description,
+    title: seo?.title ?? `${restaurant.name} — Restaurant à ${restaurant.district}`,
+    description: seo?.description ?? restaurant.description,
     path: `/restaurants/${restaurant.slug}`,
     imageUrl: restaurant.image,
+    absoluteTitle: Boolean(seo),
   });
 }
 
@@ -52,6 +55,8 @@ export default async function RestaurantDetailPage({ params }: Props) {
   const restaurant = await getRestaurantBySlug(slug);
   if (!restaurant) notFound();
 
+  const seo = restaurantPageSeo(restaurant);
+  const heading = seo?.h1 ?? restaurant.name;
   const openStatus = await resolveRestaurantOpenStatus(restaurantToOpenMeta(restaurant));
 
   const all = await getRestaurants();
@@ -105,8 +110,14 @@ export default async function RestaurantDetailPage({ params }: Props) {
             ))}
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-balance leading-[1.1] text-ocean-950">
-            {restaurant.name}
+          <h1
+            className={
+              seo
+                ? "font-display text-3xl sm:text-4xl lg:text-5xl text-balance leading-[1.15] text-ocean-950"
+                : "font-display text-4xl sm:text-5xl lg:text-6xl text-balance leading-[1.1] text-ocean-950"
+            }
+          >
+            {heading}
           </h1>
 
           <div className="mt-3 flex items-center gap-3 text-ocean-600">
@@ -124,6 +135,9 @@ export default async function RestaurantDetailPage({ params }: Props) {
 
           <p className="mt-6 text-lg text-ocean-700 max-w-3xl text-pretty">
             {restaurant.description}
+            {ctrRestaurantId(restaurant.name) === "tamahau"
+              ? " Aussi connu sous le nom Tama Hau."
+              : ""}
           </p>
         </Container>
       </section>
@@ -172,6 +186,13 @@ export default async function RestaurantDetailPage({ params }: Props) {
           )}
         </div>
 
+        {restaurant.menuDuJour?.trim() ? (
+          <div className="mt-8 p-5 rounded-2xl bg-white border border-ocean-100">
+            <h2 className="font-display text-lg text-ocean-900 mb-3">Menu du jour</h2>
+            <p className="text-ocean-800 whitespace-pre-line">{restaurant.menuDuJour.trim()}</p>
+          </div>
+        ) : null}
+
         {restaurant.features && restaurant.features.length > 0 && (
           <div className="mt-8 p-5 rounded-2xl bg-lagon-50 border border-lagon-100">
             <h2 className="font-display text-lg text-ocean-900 mb-3">
@@ -216,8 +237,8 @@ export default async function RestaurantDetailPage({ params }: Props) {
         <div className="mt-10 pt-8 border-t border-ocean-100">
           <ShareButtons
             url={shareUrl}
-            title={restaurant.name}
-            description={restaurant.description.slice(0, 140)}
+            title={heading}
+            description={(seo?.description ?? restaurant.description).slice(0, 140)}
           />
         </div>
       </Container>
@@ -258,30 +279,12 @@ export default async function RestaurantDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* JSON-LD Restaurant */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Restaurant",
-            name: restaurant.name,
-            description: restaurant.description,
-            servesCuisine: restaurant.cuisine,
-            priceRange: getRestaurantPriceLevelDisplay(restaurant.priceLevel)
-              .schemaPriceRange,
-            telephone: restaurant.phone,
-            url: restaurant.website ?? shareUrl,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: restaurant.address,
-              addressLocality: restaurant.district,
-              addressRegion: "Polynésie française",
-              addressCountry: "PF",
-            },
-            openingHours: restaurant.openingHours,
-          }),
-        }}
+      <JsonLd
+        data={restaurantJsonLd(
+          restaurant,
+          shareUrl,
+          seo?.publicName ?? restaurant.name,
+        )}
       />
     </article>
   );

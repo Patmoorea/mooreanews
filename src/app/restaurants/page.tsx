@@ -7,6 +7,7 @@ import {
 } from "@/components/restaurants/RestaurantsDirectory";
 import { getRestaurants, restaurantToOpenMeta } from "@/lib/content";
 import { listingPageMetadata } from "@/lib/seo";
+import { RESTAURANTS_DESCRIPTION, RESTAURANTS_TITLE } from "@/lib/seo-ctr";
 import {
   resolveRestaurantOpenStatus,
   openStatusLabel,
@@ -21,10 +22,10 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export const metadata = listingPageMetadata({
-  title: "Restaurants de Moorea",
-  description:
-    "Tous les restaurants de Moorea : cuisine locale, gastronomique, brunch, roulottes. Trouvez votre table de l'île.",
+  title: RESTAURANTS_TITLE,
+  description: RESTAURANTS_DESCRIPTION,
   path: "/restaurants",
+  absoluteTitle: true,
 });
 
 export default async function RestaurantsPage() {
@@ -55,8 +56,8 @@ export default async function RestaurantsPage() {
     <>
       <PageHeader
         badge="Où manger"
-        title="Restaurants de Moorea"
-        description="De la roulotte au restaurant gastronomique, tous les bons plans pour se restaurer sur l'île."
+        title={RESTAURANTS_TITLE}
+        description={RESTAURANTS_DESCRIPTION}
         variant="tiare"
       />
       <Container className="py-12 sm:py-16">

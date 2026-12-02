@@ -46,6 +46,8 @@ type ShareMetadataInput = {
   publishedTime?: string;
   authors?: string[];
   tags?: string[];
+  /** `<title>` exact, sans le suffixe du layout « — MooreaNews ». */
+  absoluteTitle?: boolean;
 };
 
 /** Open Graph + Twitter cohérents pour le partage social (Facebook, WhatsApp, X). */
@@ -57,7 +59,7 @@ export function buildPageShareMetadata(input: ShareMetadataInput): Metadata {
     : undefined;
 
   return {
-    title: input.title,
+    title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
     alternates: { canonical },
     openGraph: {
@@ -319,10 +321,12 @@ export function listingPageMetadata(opts: {
   description: string;
   path: string;
   rssPath?: string;
+  /** `<title>` exact, sans le suffixe du layout « — MooreaNews ». */
+  absoluteTitle?: boolean;
 }): Metadata {
   const canonical = opts.path.startsWith("/") ? opts.path : `/${opts.path}`;
   return {
-    title: opts.title,
+    title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: {
       canonical,

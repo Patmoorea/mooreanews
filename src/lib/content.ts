@@ -454,6 +454,7 @@ function restaurantFromRow(r: RestaurantRow): Restaurant {
     merchantOpenStatus: r.merchant_open_status ?? undefined,
     merchantOpenUpdatedAt: r.merchant_open_updated_at ?? undefined,
     merchantEmail: r.merchant_email ?? undefined,
+    menuDuJour: r.menu_du_jour?.trim() || undefined,
   };
 }
 

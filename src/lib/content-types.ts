@@ -66,6 +66,8 @@ export type Restaurant = {
   lon?: number;
   features?: string[];
   premium?: boolean;
+  /** Texte du menu du jour, s'il est renseigné en base. */
+  menuDuJour?: string;
   /** Place ID Google Maps — statut ouvert via Places API */
   googlePlaceId?: string;
   /** Déclaration commerçant (valide 12 h) */

@@ -11,25 +11,33 @@ import {
   Ban,
   Lightbulb,
 } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
 import { BusCard } from "@/components/widgets/BusCard";
 import {
   getBundledBusSchedule,
-  getBundledNextBusDepartures,
   getLineSchedule,
   formatBusScheduleTime,
   isBusSchoolTermDeparture,
   type BusLineId,
   type BusDayKind,
 } from "@/lib/buses";
+import { absoluteUrl, buildPageShareMetadata } from "@/lib/seo";
+import {
+  BUS_DESCRIPTION,
+  BUS_TITLE,
+  busPageJsonLd,
+  busUpdatedOn,
+  formatLongDate,
+} from "@/lib/seo-ctr";
 
-export const metadata: Metadata = {
-  title: "Bus Moorea — Transport public J.RUTA",
-  description:
-    "Horaires, tarifs et lignes du réseau de bus Moorea (Tiahura ↔ Vaiare). 4 lignes, lun–sam. Infos officielles Transport Public Moorea.",
-  alternates: { canonical: "/bus-moorea" },
-};
+export const metadata: Metadata = buildPageShareMetadata({
+  title: BUS_TITLE,
+  description: BUS_DESCRIPTION,
+  path: "/bus-moorea",
+  absoluteTitle: true,
+});
 
 /** Grille horaire embarquée au build. Le widget /api/buses est le même JSON, cache 1 h. */
 export const revalidate = 3600;
@@ -146,10 +154,9 @@ function ScheduleBlock({
 
 export default async function BusMooreaPage() {
   const data = getBundledBusSchedule();
-  const source = "mooreatransportpublic.com (cache)" as const;
-  const live = getBundledNextBusDepartures();
-
   const meta = data.meta;
+  const updatedOn = busUpdatedOn(meta.updatedOn);
+  const updatedLabel = formatLongDate(updatedOn);
   const officialUrl =
     meta.officialSiteUrl ?? "https://mooreatransportpublic.com";
 
@@ -157,12 +164,15 @@ export default async function BusMooreaPage() {
     <>
       <PageHeader
         badge="Transport public"
-        title="Bus Moorea"
-        description={`Réseau de 4 lignes entre Tiahura et Vaiare — ${meta.operator}, pour le compte de la ${meta.authority}.`}
+        title={BUS_TITLE}
+        description={BUS_DESCRIPTION}
         variant="tipanier"
       />
 
       <Container className="py-10 sm:py-12 space-y-10">
+        <p className="text-sm font-semibold text-ocean-700">
+          Mis à jour le {updatedLabel}.
+        </p>
         <OfficialSiteBanner url={officialUrl} label="mooreatransportpublic.com" />
 
         <div className="grid lg:grid-cols-3 gap-6">
@@ -333,14 +343,10 @@ export default async function BusMooreaPage() {
               rel="noopener noreferrer"
             >
               mooreatransportpublic.com
-            </a>
-            {source.includes("cache") ? " (cache local)" : ""}.
+            </a>{" "}
+            (cache local).
             <br />
-            Dernière mise à jour MooreaNews :{" "}
-            {new Date(live.fetchedAt).toLocaleString("fr-FR", {
-              timeZone: "Pacific/Tahiti",
-            })}
-            .
+            Mis à jour le {updatedLabel}.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
@@ -361,6 +367,14 @@ export default async function BusMooreaPage() {
           </div>
         </section>
       </Container>
+      <JsonLd
+        data={busPageJsonLd({
+          title: BUS_TITLE,
+          description: BUS_DESCRIPTION,
+          url: absoluteUrl("/bus-moorea"),
+          dateModified: updatedOn,
+        })}
+      />
     </>
   );
 }
