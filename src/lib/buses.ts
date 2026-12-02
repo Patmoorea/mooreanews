@@ -50,6 +50,8 @@ export type BusScheduleData = {
     };
     officialSiteUrl?: string;
     paymentNote?: string;
+    /** Date des horaires embarqués (AAAA-MM-JJ). Pas l'horloge de rendu. */
+    updatedOn?: string;
     lineCoast?: Partial<Record<BusLineId, string>>;
     travelRules?: {
       respect: string;

@@ -17,17 +17,19 @@ import {
 } from "@/lib/moorea-cruise-schedule";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
+import { buildPageShareMetadata } from "@/lib/seo";
+import { PAQUEBOTS_DESCRIPTION, PAQUEBOTS_TITLE } from "@/lib/seo-ctr";
 
 /** Moorea (TCC) prioritaire ; le Port de Papeete reste en cache ~1 mois côté API. */
 /** Calendrier d'escales : une fois par jour (~150 Ko), pas toutes les 6 h. */
 export const revalidate = 86400;
 
-export const metadata = {
-  title: "Paquebots & escales en Polynésie",
-  description:
-    "Calendrier des paquebots à Moorea et prévisions Port autonome de Papeete.",
-  alternates: { canonical: "/paquebots" },
-};
+export const metadata = buildPageShareMetadata({
+  title: PAQUEBOTS_TITLE,
+  description: PAQUEBOTS_DESCRIPTION,
+  path: "/paquebots",
+  absoluteTitle: true,
+});
 
 function CallTable({
   calls,
@@ -167,8 +169,8 @@ export default async function PaquebotsPage() {
     <>
       <PageHeader
         badge="Mer & tourisme"
-        title="Paquebots & escales"
-        description="Escales paquebots à Moorea et prévisions Port de Papeete (Papeete, Uturoa)."
+        title={PAQUEBOTS_TITLE}
+        description={PAQUEBOTS_DESCRIPTION}
         variant="ocean"
       />
       <Container className="py-12 space-y-10">

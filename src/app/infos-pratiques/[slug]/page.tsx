@@ -17,8 +17,15 @@ import {
   getInfoPratiqueBySlug,
 } from "@/lib/content";
 import { INFO_CATEGORY_LABELS } from "@/lib/content-labels";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/constants";
 import { buildPageShareMetadata } from "@/lib/seo";
+import {
+  GARDE_PAGE_HREF,
+  GARDE_PAGE_LABEL,
+  healthPlaceJsonLd,
+  infoPageSeo,
+} from "@/lib/seo-ctr";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,11 +41,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = await getInfoPratiqueBySlug(slug);
   if (!item) return { title: "Fiche introuvable" };
+  const seo = infoPageSeo(item.slug);
   return buildPageShareMetadata({
-    title: `${item.title} — Info pratique Moorea`,
-    description: item.description,
+    title: seo?.title ?? `${item.title} — Info pratique Moorea`,
+    description: seo?.description ?? item.description,
     path: `/infos-pratiques/${item.slug}`,
     imageUrl: item.image,
+    absoluteTitle: Boolean(seo),
   });
 }
 
@@ -47,6 +56,7 @@ export default async function InfoPratiqueDetailPage({ params }: Props) {
   const item = await getInfoPratiqueBySlug(slug);
   if (!item) notFound();
 
+  const seo = infoPageSeo(item.slug);
   const shareUrl = `${SITE.url}/infos-pratiques/${item.slug}`;
 
   return (
@@ -70,8 +80,14 @@ export default async function InfoPratiqueDetailPage({ params }: Props) {
             Infos pratiques
           </Link>
           <Badge variant="ocean">{INFO_CATEGORY_LABELS[item.category]}</Badge>
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl text-ocean-950 text-balance">
-            {item.title}
+          <h1
+            className={
+              seo
+                ? "mt-4 font-display text-3xl sm:text-4xl lg:text-5xl text-ocean-950 text-balance"
+                : "mt-4 font-display text-4xl sm:text-5xl text-ocean-950 text-balance"
+            }
+          >
+            {seo?.h1 ?? item.title}
           </h1>
           <p className="mt-4 text-xl text-ocean-700 max-w-2xl text-pretty">
             {item.description}
@@ -117,28 +133,51 @@ export default async function InfoPratiqueDetailPage({ params }: Props) {
           )}
         </div>
 
+        {seo ? (
+          <p className="mt-6 text-ocean-800">
+            <Link href={GARDE_PAGE_HREF} className="font-semibold text-tiare-700 hover:underline">
+              {GARDE_PAGE_LABEL}
+            </Link>
+          </p>
+        ) : null}
+
         <div className="mt-10 pt-8 border-t border-ocean-100">
           <ShareButtons
             url={shareUrl}
-            title={item.title}
-            description={item.description}
+            title={seo?.title ?? item.title}
+            description={seo?.description ?? item.description}
           />
         </div>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
+        {seo ? (
+          <JsonLd
+            data={healthPlaceJsonLd({
+              kind: seo.kind,
               name: item.title,
               description: item.description,
-              address: item.address,
+              url: shareUrl,
               telephone: item.phone,
-              url: item.website,
-            }),
-          }}
-        />
+              streetAddress: item.address,
+              addressLocality: seo.addressLocality,
+              openingHours: item.hours,
+            })}
+          />
+        ) : (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                name: item.title,
+                description: item.description,
+                address: item.address,
+                telephone: item.phone,
+                url: item.website,
+              }),
+            }}
+          />
+        )}
       </Container>
     </article>
   );
