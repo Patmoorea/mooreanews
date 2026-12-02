@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE, SOCIAL } from "@/lib/constants";
-import { FacebookIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
+import { FacebookIcon, TelegramIcon } from "@/components/ui/SocialIcons";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = staticPageMetadata({
@@ -61,6 +61,22 @@ export default function ContactPage() {
                 href={SOCIAL.facebook}
                 description="Messages et actualités"
                 color="from-ocean-500 to-ocean-700"
+              />
+              <ContactCard
+                icon={<TelegramIcon size={20} />}
+                title="Telegram"
+                value="@MooreaNews"
+                href={SOCIAL.telegram}
+                description="Canal des actualités"
+                color="from-[#229ED9] to-lagon-700"
+              />
+              <ContactCard
+                icon={<TelegramIcon size={20} />}
+                title="Bot Telegram"
+                value="@MooreanewsPublic_bot"
+                href={SOCIAL.telegramBot}
+                description="Signaler une info avec /start"
+                color="from-ocean-600 to-[#229ED9]"
               />
               <ContactCard
                 icon={<MapPin size={20} />}

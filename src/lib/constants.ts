@@ -38,6 +38,10 @@ export const SOCIAL = {
   facebook: "https://www.facebook.com/MooreaNews",
   instagram: "https://www.instagram.com/mooreanews",
   whatsapp: "+689 89 410 211",
+  /** Canal public MooreaNews. */
+  telegram: "https://t.me/MooreaNews",
+  /** Bot public des signalements. */
+  telegramBot: "https://t.me/MooreanewsPublic_bot",
 } as const;
 
 /** Fiche Google Business / Google Maps — définir NEXT_PUBLIC_GOOGLE_BUSINESS_URL sur Vercel. */

@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { NAV_ITEMS, SITE, SOCIAL, USEFUL_LINKS, whatsappHref, GOOGLE_BUSINESS_URL } from "@/lib/constants";
 import { SITE_DIRECTORY } from "@/lib/site-directory";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
+import { FacebookIcon, InstagramIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { Logo } from "@/components/ui/Logo";
 import { WaveDivider } from "@/components/decor/TropicalDecor";
 import { AdSponsorsStrip } from "@/components/ads/AdSponsorsStrip";
@@ -62,6 +62,15 @@ export function Footer({ sponsorItems = [] }: { sponsorItems?: AdSponsorStripIte
                 className="w-9 h-9 rounded-full bg-ocean-800 hover:bg-lagon-500 text-white flex items-center justify-center transition-colors"
               >
                 <FacebookIcon size={18} />
+              </a>
+              <a
+                href={SOCIAL.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                className="w-9 h-9 rounded-full bg-ocean-800 hover:bg-[#229ED9] text-white flex items-center justify-center transition-colors"
+              >
+                <TelegramIcon size={18} />
               </a>
               <a
                 href={SOCIAL.instagram}
