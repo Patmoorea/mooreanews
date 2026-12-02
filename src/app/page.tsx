@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/home/Hero";
 import { AlertsStrip } from "@/components/home/AlertsStrip";
 import { SafetyCampaignSlot } from "@/components/home/SafetyCampaignSlot";
@@ -17,6 +18,7 @@ import { InteractiveMap } from "@/components/home/InteractiveMap";
 import { TelegramCommunityPromo } from "@/components/telegram/TelegramCommunityPromo";
 import { CommunityCTA } from "@/components/home/CommunityCTA";
 import { CovoituragePromo } from "@/components/home/CovoituragePromo";
+import { localBusinessJsonLd } from "@/lib/seo";
 
 /**
  * Repli ISR 1 h. Les crons et l'admin appellent revalidatePath("/") à chaque
@@ -31,13 +33,14 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
-    types: { "application/rss+xml": "/actualites/feed.xml" },
+    types: { "application/rss+xml": "/feed.xml" },
   },
 };
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={localBusinessJsonLd()} />
       <Hero />
       <AlertsStrip />
       <CovoituragePromo />

@@ -52,7 +52,7 @@ export function buildArticlesRssFeed(articles: Article[], limit = 50): string {
   <description>${escapeXml(SITE.description)}</description>
   <language>fr-pf</language>
   <lastBuildDate>${new Date(lastBuild).toUTCString()}</lastBuildDate>
-  <atom:link href="${escapeXml(absoluteUrl("/actualites/feed.xml"))}" rel="self" type="application/rss+xml" />
+  <atom:link href="${escapeXml(absoluteUrl("/feed.xml"))}" rel="self" type="application/rss+xml" />
   <image>
     <url>${escapeXml(absoluteUrl(SITE.logo))}</url>
     <title>${escapeXml(SITE.name)}</title>

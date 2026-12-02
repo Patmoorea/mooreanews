@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Actualités de Moorea — page ${n}`,
     description: `Archives des actualités de Moorea, page ${n}.`,
     path: `/actualites/page/${n}`,
-    rssPath: "/actualites/feed.xml",
+    rssPath: "/feed.xml",
   });
 }
 
