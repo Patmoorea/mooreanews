@@ -2,9 +2,11 @@
  * Statistiques de pages vues — stockage Supabase (anonyme, gratuit).
  */
 
+import { deviceTypeFromUserAgent, type DeviceType } from "@/lib/device-type";
 import { getAdminSupabase } from "@/lib/supabase/admin";
-
 import { utmReferrerLabel, type UtmParams } from "@/lib/utm";
+
+export { deviceTypeFromUserAgent };
 
 const STATS_DAYS = 30;
 
@@ -12,7 +14,7 @@ export type PageViewInput = {
   path: string;
   referrer?: string | null;
   visitorId?: string | null;
-  deviceType?: "mobile" | "desktop" | "tablet" | "unknown" | null;
+  deviceType?: DeviceType | null;
   utm?: UtmParams | null;
 };
 
@@ -54,14 +56,6 @@ function tahitiStartOfDay(offsetDays = 0): Date {
   }
   const day = fmt.format(base);
   return new Date(`${day}T00:00:00-10:00`);
-}
-
-export function deviceTypeFromUserAgent(ua: string): PageViewInput["deviceType"] {
-  const n = ua.toLowerCase();
-  if (/ipad|tablet|kindle/i.test(n)) return "tablet";
-  if (/mobile|iphone|android|webos|blackberry/i.test(n)) return "mobile";
-  if (ua.length > 0) return "desktop";
-  return "unknown";
 }
 
 export function referrerLabel(referrer: string | null): string {
