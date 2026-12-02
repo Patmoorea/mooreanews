@@ -374,6 +374,7 @@ function articleFromRow(r: ArticleRow): Article {
     author: r.author ?? undefined,
     featured: r.featured,
     publishedAt: r.published_at,
+    updatedAt: r.updated_at || r.published_at,
   };
 }
 

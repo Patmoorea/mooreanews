@@ -12,7 +12,13 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticleBySlug, getArticles } from "@/lib/content";
 import { formatDateFR } from "@/lib/utils";
-import { newsArticleJsonLd, absoluteUrl } from "@/lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  buildPageShareMetadata,
+  DEFAULT_OG_IMAGE_PATH,
+  newsArticleJsonLd,
+} from "@/lib/seo";
 import {
   articlePath,
   facebookPostIdFromDbSlug,
@@ -60,27 +66,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (isGardeArticle(article)) {
     staleGarde = latestGardeSlug(await getArticles()) !== article.slug;
   }
-  const cover = resolveCoverImage({
-    image: article.image,
-    category: article.category,
-    slug: article.slug,
-  });
+  const cover =
+    resolveCoverImage({
+      image: article.image,
+      category: article.category,
+      slug: article.slug,
+    }) ?? DEFAULT_OG_IMAGE_PATH;
   return {
-    title: article.title,
-    description: article.excerpt,
-    alternates: { canonical: sourceCanonical ?? articlePath(article) },
-    ...(staleGarde || (article.slug.startsWith("rss-") && !sourceCanonical)
-      ? { robots: { index: false, follow: true } }
-      : {}),
-    openGraph: {
+    ...buildPageShareMetadata({
       title: article.title,
       description: article.excerpt,
+      path: articlePath(article),
+      imageUrl: cover,
       type: "article",
       publishedTime: article.publishedAt,
       authors: article.author ? [article.author] : undefined,
       tags: article.tags,
-      ...(cover ? { images: [{ url: cover, alt: article.title }] } : {}),
-    },
+    }),
+    alternates: { canonical: sourceCanonical ?? articlePath(article) },
+    ...(staleGarde || (article.slug.startsWith("rss-") && !sourceCanonical)
+      ? { robots: { index: false, follow: true } }
+      : {}),
   };
 }
 
@@ -244,10 +250,18 @@ export default async function ArticlePage({ params }: Props) {
           body: article.body,
           slug: article.slug,
           publishedAt: article.publishedAt,
+          updatedAt: article.updatedAt,
           author: article.author,
           tags: article.tags,
           imageUrl: coverForLd,
         })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Actualités", path: "/actualites" },
+          { name: article.title, path: articlePath(article) },
+        ])}
       />
     </article>
   );

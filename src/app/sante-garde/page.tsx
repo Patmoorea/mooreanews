@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageShareMetadata } from "@/lib/seo";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
@@ -15,12 +16,13 @@ import { MOOREA_PHARMACIES } from "@/data/pharmacies-moorea";
  */
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageShareMetadata({
   title: "Pharmacie & médecin de garde — Moorea",
   description:
     "Pharmacie et médecin de garde à Moorea le week-end. DSP 40 47 01 44.",
-  alternates: { canonical: "/sante-garde" },
-};
+  path: "/sante-garde",
+  imageUrl: "/brand/banner.png",
+});
 
 export default async function SanteGardePage() {
   const data = await getHealthOnCall();

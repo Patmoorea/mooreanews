@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       en: `${getSiteOrigin()}/en`,
     },
     types: {
-      "application/rss+xml": "/actualites/feed.xml",
+      "application/rss+xml": "/feed.xml",
     },
   },
   verification: {

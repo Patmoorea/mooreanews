@@ -4,7 +4,7 @@ import { buildArticlesRssFeed } from "@/lib/rss-export";
 
 export const revalidate = 3600;
 
-/** Alias legacy — le flux canonique est /actualites/feed.xml */
+/** Flux canonique. /actualites/feed.xml redirige ici en 301. */
 export async function GET() {
   const articles = await getArticles();
   const xml = buildArticlesRssFeed(articles, 50);

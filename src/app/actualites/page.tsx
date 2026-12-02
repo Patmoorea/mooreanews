@@ -9,7 +9,7 @@ export const metadata = listingPageMetadata({
   description:
     "Toute l'actualité de Moorea : événements communaux, environnement, transport, santé, vie locale.",
   path: "/actualites",
-  rssPath: "/actualites/feed.xml",
+  rssPath: "/feed.xml",
 });
 
 export default async function ActualitesPage() {

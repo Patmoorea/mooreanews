@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
-import { staticPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { localBusinessJsonLd, staticPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = staticPageMetadata({
   title: "À propos — MooreaNews",
@@ -56,6 +57,7 @@ const VALUES: { icon: LucideIcon; title: string; desc: string }[] = [
 export default function AProposPage() {
   return (
     <>
+      <JsonLd data={localBusinessJsonLd()} />
       <PageHeader
         badge="Notre projet"
         title="Une île, un portail, une communauté"

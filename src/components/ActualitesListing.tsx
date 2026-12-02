@@ -64,7 +64,7 @@ export async function ActualitesListing({ page }: { page: number }) {
             </span>
           </p>
           <Link
-            href="/actualites/feed.xml"
+            href="/feed.xml"
             className="shrink-0 font-semibold text-lagon-700 hover:text-tiare-600 hover:underline"
           >
             Flux RSS

@@ -12,6 +12,8 @@ export type Article = {
   body: string;
   category: CategorySlug;
   publishedAt: string;
+  /** Dernière édition en base. Absent du JSON de secours. */
+  updatedAt?: string;
   author?: string;
   image?: string;
   featured?: boolean;

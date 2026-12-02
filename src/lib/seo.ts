@@ -24,6 +24,9 @@ export function absoluteUrl(path: string): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Image Open Graph par défaut (`app/opengraph-image.tsx`). */
+export const DEFAULT_OG_IMAGE_PATH = "/opengraph-image";
+
 /** URL absolue pour Open Graph / Twitter (chemins relatifs → www). */
 export function toAbsoluteMediaUrl(
   url: string | null | undefined,
@@ -62,6 +65,8 @@ export function buildPageShareMetadata(input: ShareMetadataInput): Metadata {
       description: input.description,
       type: input.type ?? "website",
       url: absoluteUrl(canonical),
+      siteName: SITE.name,
+      locale: SITE.locale,
       ...(ogImages ? { images: ogImages } : {}),
       ...(input.publishedTime ? { publishedTime: input.publishedTime } : {}),
       ...(input.authors?.length ? { authors: input.authors } : {}),
@@ -122,6 +127,51 @@ export function lodgingBusinessJsonLd(input: {
   };
 }
 
+/** Fiche locale MooreaNews — accueil et à propos, pas les articles. */
+export function localBusinessJsonLd() {
+  const origin = getSiteOrigin();
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${origin}/#localbusiness`,
+    name: SITE.name,
+    description: SITE.description,
+    url: origin,
+    image: `${origin}/brand/logo.png`,
+    telephone: SOCIAL.whatsapp.replace(/\s/g, ""),
+    email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Moorea",
+      addressRegion: "Îles du Vent",
+      addressCountry: "PF",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -17.5333,
+      longitude: -149.8333,
+    },
+    areaServed: {
+      "@type": "Place",
+      name: "Moorea",
+    },
+    sameAs: [SOCIAL.facebook, SOCIAL.instagram, GOOGLE_BUSINESS_URL],
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
 export function googleSiteVerification(): string | undefined {
   return process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 }
@@ -163,32 +213,6 @@ export function webSiteJsonLd() {
           SOCIAL.instagram,
           GOOGLE_BUSINESS_URL,
         ],
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": `${origin}/#localbusiness`,
-        name: SITE.name,
-        description: SITE.description,
-        url: origin,
-        image: `${origin}/brand/logo.png`,
-        telephone: SOCIAL.whatsapp.replace(/\s/g, ""),
-        email: SITE.email,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Moorea",
-          addressRegion: "Îles du Vent",
-          addressCountry: "PF",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: -17.5333,
-          longitude: -149.8333,
-        },
-        areaServed: {
-          "@type": "Place",
-          name: "Moorea",
-        },
-        sameAs: [SOCIAL.facebook, SOCIAL.instagram, GOOGLE_BUSINESS_URL],
       },
       {
         "@type": "WebPage",
@@ -327,17 +351,15 @@ export function newsArticleJsonLd(article: {
   body: string;
   slug: string;
   publishedAt: string;
+  updatedAt?: string;
   author?: string;
   tags?: string[];
   imageUrl?: string | null;
 }) {
   const url = absoluteUrl(articlePath(article));
   const image =
-    article.imageUrl?.trim().startsWith("http")
-      ? article.imageUrl.trim()
-      : article.imageUrl?.trim()
-        ? absoluteUrl(article.imageUrl.trim())
-        : undefined;
+    toAbsoluteMediaUrl(article.imageUrl) ?? absoluteUrl(DEFAULT_OG_IMAGE_PATH);
+  const authorName = article.author?.trim();
 
   return {
     "@context": "https://schema.org",
@@ -345,11 +367,11 @@ export function newsArticleJsonLd(article: {
     headline: article.title,
     description: article.excerpt,
     datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
+    dateModified: article.updatedAt?.trim() || article.publishedAt,
     url,
     inLanguage: "fr-PF",
-    author: article.author
-      ? { "@type": "Person", name: article.author }
+    author: authorName
+      ? { "@type": "Person", name: authorName }
       : { "@type": "Organization", name: SITE.name },
     publisher: {
       "@type": "NewsMediaOrganization",
@@ -360,7 +382,7 @@ export function newsArticleJsonLd(article: {
       },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(image ? { image: [image] } : {}),
+    image: [image],
     articleBody: article.body.slice(0, 8000),
     keywords: article.tags?.join(", "),
   };
