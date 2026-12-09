@@ -10,6 +10,7 @@ import {
   type Direction,
 } from "@/lib/ferry-schedule";
 import { FerryDayBadge, FerryNextHint } from "@/components/ferries/FerryLive";
+import { FerrySourceNote } from "@/components/ferries/FerrySourceNote";
 
 const COMPANY_LINKS: { label: string; company: string }[] = [
   { label: "Aremiti Express", company: "Aremiti Express" },
@@ -26,16 +27,6 @@ export function FerryScheduleTables() {
       <div className="flex flex-col gap-4 rounded-3xl border border-ocean-100 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-ocean-700">
           Compagnies : {companies.join(", ")}. Les deux sens, toute la semaine.
-          Source :{" "}
-          <a
-            href="https://www.horaires-tahiti.com"
-            className="font-semibold text-ocean-800 underline decoration-ocean-200 underline-offset-2"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            horaires-tahiti.com
-          </a>
-          .
         </p>
         <ul className="flex flex-wrap gap-2">
           {COMPANY_LINKS.map((item) => (
@@ -90,18 +81,10 @@ export function FerryScheduleTables() {
         </section>
       ))}
 
+      <FerrySourceNote />
       <p className="text-xs leading-relaxed text-ocean-500">
-        Une compagnie absente un jour donné ne fait pas de rotation ce jour-là
-        (Vaeara&apos;i le samedi, par exemple). Horaires indicatifs. Source :{" "}
-        <a
-          href="https://www.horaires-tahiti.com"
-          className="underline decoration-ocean-200 underline-offset-2 hover:text-ocean-700"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          horaires-tahiti.com
-        </a>
-        . Vérifiez auprès de la compagnie avant d&apos;embarquer.{" "}
+        Une mention qui n&apos;est pas une heure (par exemple « aucune rotation »)
+        n&apos;est pas un départ.{" "}
         <Link href="/guides/ferry-tahiti-moorea" className="font-semibold text-lagon-700 hover:underline">
           Guide de la traversée
         </Link>

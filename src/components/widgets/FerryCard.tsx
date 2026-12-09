@@ -9,6 +9,7 @@ import {
   type TimedCrossing,
 } from "@/lib/ferry-schedule";
 import { useFerryLive } from "@/components/ferries/FerryLive";
+import { FerrySourceNote } from "@/components/ferries/FerrySourceNote";
 
 const VISIBLE = 4;
 
@@ -62,17 +63,7 @@ export function FerryCard() {
         />
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-ocean-500">
-        Heure de Tahiti, calculée dans votre navigateur. Source :{" "}
-        <a
-          href="https://www.horaires-tahiti.com"
-          className="underline decoration-ocean-200 underline-offset-2 hover:text-ocean-700"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          horaires-tahiti.com
-        </a>
-      </p>
+      <FerrySourceNote className="mt-4" />
     </div>
   );
 }

@@ -1,14 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import rawSchedules from "../../data/ferries-schedules.json";
+import scheduleMeta from "../../data/ferries-schedules.meta.json";
 import { computeNextDepartures, freshenFerryMinutes } from "./ferries";
 import {
   companyLabel,
   crossingsForDay,
+  ferryCopyStatus,
   formatMinutesUntil,
   scheduleCompanies,
   tahitiClock,
   upcomingForClock,
   weekSchedule,
+  type DayKey,
 } from "./ferry-schedule";
 
 /** Mardi 8 décembre 2026, 13:40 à Tahiti (UTC−10). */
@@ -107,9 +111,9 @@ describe("prochains départs", () => {
     assert.equal(live.isNextDay, true);
     assert.equal(live.calendarDay, "Dimanche");
     assert.equal(live.dayKey, "Lundi");
-    assert.equal(live.fromMoorea[0]?.time, "06h00");
-    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti Express");
-    assert.equal(live.fromMoorea[0]?.minutesUntil, 10 * 60 + 30);
+    assert.equal(live.fromMoorea[0]?.time, "05h00");
+    assert.equal(live.fromMoorea[0]?.companyLabel, "Vaeara'i");
+    assert.equal(live.fromMoorea[0]?.minutesUntil, 9 * 60 + 30);
   });
 });
 
@@ -157,5 +161,55 @@ describe("semaine complète", () => {
     );
     assert.equal(saturday.fromTahiti.length, 0);
     assert.equal(saturday.fromMoorea[0]?.time, "08h15");
+  });
+
+  it("reproduit exactement les heures du The.json embarqué", () => {
+    const week = weekSchedule();
+    const clockTimes = (values: string[] | undefined) =>
+      (values ?? [])
+        .filter((value) => /^\d{1,2}:\d{2}$/.test(value.trim()))
+        .map((value) => {
+          const [hour, minute] = value.trim().split(":");
+          return `${hour.padStart(2, "0")}h${minute}`;
+        });
+
+    for (const day of week) {
+      for (const [name, data] of Object.entries(rawSchedules.compagnies)) {
+        const shown = (direction: "fromTahiti" | "fromMoorea") =>
+          day[direction].filter((row) => row.company === name).map((row) => row.time);
+        assert.deepEqual(
+          shown("fromTahiti"),
+          clockTimes(data.TahitiVersMoorea?.[day.dayKey as DayKey]),
+          `${name} ${day.dayKey} Papeete → Moorea`,
+        );
+        assert.deepEqual(
+          shown("fromMoorea"),
+          clockTimes(data.MooreaVersTahiti?.[day.dayKey as DayKey]),
+          `${name} ${day.dayKey} Moorea → Papeete`,
+        );
+      }
+    }
+
+    assert.equal(
+      rawSchedules.compagnies["Aremiti Express"].TahitiVersMoorea.Lundi[0],
+      "05:15",
+    );
+  });
+});
+
+describe("fraîcheur de la copie", () => {
+  it("affiche la date et refuse de présenter une copie de plus de 7 jours comme celle du jour", () => {
+    const fresh = ferryCopyStatus(new Date(scheduleMeta.fetchedAt));
+    assert.equal(fresh.stale, false);
+    assert.match(fresh.label, /horaires-tahiti.com/);
+    assert.match(fresh.label, /relevé le/);
+    assert.doesNotMatch(fresh.label, /en direct|actuels/i);
+
+    const expired = ferryCopyStatus(
+      new Date(Date.parse(scheduleMeta.fetchedAt) + 8 * 24 * 60 * 60 * 1000),
+    );
+    assert.equal(expired.stale, true);
+    assert.match(expired.label, /plus de 7 jours/);
+    assert.match(expired.label, /pas le fichier en ligne du jour/);
   });
 });

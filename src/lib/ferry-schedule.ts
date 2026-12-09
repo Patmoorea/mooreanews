@@ -5,6 +5,7 @@
  */
 
 import bundledSchedules from "../../data/ferries-schedules.json";
+import scheduleMeta from "../../data/ferries-schedules.meta.json";
 
 export type Direction = "Tahiti to Moorea" | "Moorea to Tahiti";
 
@@ -279,6 +280,35 @@ export function upcomingForClock(
     fromTahiti: withRelative(tomorrow.fromTahiti, clock.nowMin, 24 * 60),
     isNextDay: true,
   };
+}
+
+export const FERRY_SCHEDULE_SOURCE_URL = "https://www.horaires-tahiti.com/The.json";
+const STALE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
+
+export type FerryCopyStatus = {
+  fetchedAt: string;
+  stale: boolean;
+  /** Texte public. Une copie ancienne n'est jamais présentée comme le fichier du jour. */
+  label: string;
+};
+
+export function ferryCopyStatus(now: Date = new Date()): FerryCopyStatus {
+  const fetchedAt = scheduleMeta.fetchedAt;
+  const fetched = Date.parse(fetchedAt);
+  const stale =
+    !Number.isFinite(fetched) || now.getTime() - fetched > STALE_AFTER_MS;
+  const when = Number.isFinite(fetched)
+    ? new Intl.DateTimeFormat("fr-FR", {
+        timeZone: "Pacific/Tahiti",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(fetched))
+    : "date inconnue";
+  const label = stale
+    ? `Copie du ${when}, plus de 7 jours. Ce n'est pas le fichier en ligne du jour.`
+    : `Source : horaires-tahiti.com, relevé le ${when}.`;
+  return { fetchedAt, stale, label };
 }
 
 export function nextPerCompany<T extends { company: string; minutesUntil: number }>(

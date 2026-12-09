@@ -7,7 +7,7 @@
 import bundledSchedules from "../../data/ferries-schedules.json";
 import { fetchFirebaseDepartures, type FerryFetchMode } from "@/lib/ferry-firebase";
 import type { FerryLiveStatus } from "@/lib/ferry-live-status";
-import { crossingsForDay, tahitiClock } from "@/lib/ferry-schedule";
+import { crossingsForDay, ferryCopyStatus, tahitiClock } from "@/lib/ferry-schedule";
 
 export { formatMinutesUntil } from "@/lib/ferry-schedule";
 
@@ -38,6 +38,10 @@ export type NextDepartures = {
   fetchedAt: string;
   /** Jour Tahiti utilisé pour construire les listes. */
   dayKey?: DayKey;
+  /** Date de récupération de la copie de The.json. */
+  scheduleUpdatedAt?: string;
+  /** Vrai si cette copie a plus de 7 jours. */
+  scheduleStale?: boolean;
   source:
     | "compagnies-direct"
     | "horaires-tahiti.com"
@@ -142,7 +146,13 @@ export function normalizeFerrySchedules(raw: RawData | null): RawSchedule[] {
     .filter((c) => Object.keys(c.schedule).length > 0);
 }
 
-/** Récupération live depuis horaires-tahiti.com (JSON officiel agrégé). */
+/**
+ * Récupération live depuis horaires-tahiti.com.
+ * Depuis un client HTTP (Vercel, curl, Node), Cloudflare répond 403
+ * « Just a moment… » (`cf-mitigated: challenge`). Le JSON n'est lisible
+ * qu'après le défi, donc ici on retombe sur la copie du dépôt.
+ * La mise à jour se fait dans GitHub Actions (`scripts/sync-ferry-schedules.mjs`).
+ */
 export async function fetchRawFerries(
   mode: FerryFetchMode = "live",
 ): Promise<RawData | null> {
@@ -176,10 +186,15 @@ function loadBundledFerries(): RawData {
  * (copie horaires-tahiti.com). Pas d'appel réseau.
  */
 export function getBundledNextDepartures(): NextDepartures {
-  return computeNextDepartures(
-    loadBundledFerries(),
-    "horaires-tahiti.com (cache)",
-  );
+  const copy = ferryCopyStatus();
+  return {
+    ...computeNextDepartures(
+      loadBundledFerries(),
+      "horaires-tahiti.com (cache)",
+    ),
+    scheduleUpdatedAt: copy.fetchedAt,
+    scheduleStale: copy.stale,
+  };
 }
 
 /**
