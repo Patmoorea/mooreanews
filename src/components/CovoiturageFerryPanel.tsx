@@ -1,30 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Ship, Car } from "lucide-react";
+import { useFerryLive } from "@/components/ferries/FerryLive";
 import {
   formatMinutesUntil,
-  freshenFerryMinutes,
-  type Departure,
-  type NextDepartures,
-} from "@/lib/ferries";
+  type TimedCrossing,
+} from "@/lib/ferry-schedule";
 
 export function CovoiturageFerryPanel() {
-  const [ferry, setFerry] = useState<NextDepartures | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/ferries")
-      .then((r) => r.json() as Promise<NextDepartures>)
-      .then((d) => {
-        if (!cancelled) setFerry(freshenFerryMinutes(d));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const ferry = useFerryLive();
 
   const nextMoorea = ferry?.fromMoorea[0];
   const nextTahiti = ferry?.fromTahiti[0];
@@ -41,19 +26,21 @@ export function CovoiturageFerryPanel() {
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
         <FerryLine
-          label="Moorea → Tahiti"
+          label="Moorea → Papeete"
           dep={nextMoorea}
+          ready={ferry !== null}
         />
         <FerryLine
-          label="Tahiti → Moorea"
+          label="Papeete → Moorea"
           dep={nextTahiti}
+          ready={ferry !== null}
         />
       </div>
       <Link
-        href="/guides/ferry-tahiti-moorea"
+        href="/horaires-ferry"
         className="mt-4 inline-block text-xs font-medium text-lagon-700 hover:underline"
       >
-        Guide ferry Tahiti–Moorea →
+        Tous les horaires ferry →
       </Link>
     </div>
   );
@@ -62,14 +49,23 @@ export function CovoiturageFerryPanel() {
 function FerryLine({
   label,
   dep,
+  ready,
 }: {
   label: string;
-  dep?: Departure;
+  dep?: TimedCrossing;
+  ready: boolean;
 }) {
-  if (!dep) {
+  if (!ready) {
     return (
       <div className="rounded-xl bg-white/80 px-3 py-2 text-ocean-500">
         {label} — horaires en chargement…
+      </div>
+    );
+  }
+  if (!dep) {
+    return (
+      <div className="rounded-xl bg-white/80 px-3 py-2 text-ocean-500">
+        {label} — plus de départ aujourd&apos;hui.
       </div>
     );
   }
@@ -77,7 +73,7 @@ function FerryLine({
     <div className="rounded-xl bg-white/80 px-3 py-2 border border-lagon-100">
       <div className="text-xs text-ocean-500">{label}</div>
       <div className="font-bold text-ocean-900">
-        {dep.time} · {dep.company}
+        {dep.time} · {dep.companyLabel}
       </div>
       <div className="text-xs text-lagon-700">
         {formatMinutesUntil(dep.minutesUntil)}

@@ -57,8 +57,8 @@ export default async function VisiteursPage() {
             <p className="font-semibold text-ocean-900">
               {ferry ? `${ferry.time} ${ferry.company}` : "Voir horaires"}
             </p>
-            <Link href="/#en-direct" className="text-xs text-lagon-700 hover:underline">
-              En direct →
+            <Link href="/horaires-ferry" className="text-xs text-lagon-700 hover:underline">
+              Tous les horaires →
             </Link>
           </div>
           <div className="rounded-2xl bg-white border border-ocean-100 p-4">

@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 export const metadata: Metadata = {
   title: "Ferry Tahiti ↔ Moorea — Guide",
   description:
-    "Horaires Aremiti, Tauati, Vaeara'i. Conseils pour traverser entre Papeete et Moorea.",
+    "Horaires Aremiti Express, Tauati Ferry et Vaeara'i. Conseils pour traverser entre Papeete et Moorea.",
   alternates: { canonical: "/guides/ferry-tahiti-moorea" },
 };
 
@@ -24,8 +24,8 @@ export default function FerryGuidePage() {
           <section>
             <h2 className="font-display text-2xl text-ocean-950">Les 3 compagnies</h2>
             <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li><strong>Aremiti</strong> — liaison régulière Papeete ↔ Vaiare</li>
-              <li><strong>Tauati (Terevau)</strong> — horaires variables selon saison</li>
+              <li><strong>Aremiti Express</strong> — liaison régulière Papeete ↔ Vaiare</li>
+              <li><strong>Tauati Ferry</strong> — car-ferry, environ 45 min</li>
               <li><strong>Vaeara&apos;i</strong> — alternative fréquente côté est</li>
             </ul>
           </section>
@@ -38,8 +38,8 @@ export default function FerryGuidePage() {
             </ul>
           </section>
           <p>
-            <Link href="/#en-direct" className="text-lagon-700 font-semibold hover:underline">
-              → Horaires ferries en direct sur MooreaNews
+            <Link href="/horaires-ferry" className="text-lagon-700 font-semibold hover:underline">
+              → Horaires ferry Tahiti Moorea
             </Link>
           </p>
           <p>

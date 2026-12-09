@@ -31,8 +31,8 @@ export const STATIC_MAP_MARKERS: MapMarker[] = [
     lat: -17.4946,
     lon: -149.7672,
     district: "Vaiare",
-    description: "Ferries Tahiti ↔ Moorea (Aremiti, Terevau)",
-    href: "/infos-pratiques",
+    description: "Ferries Tahiti ↔ Moorea (Aremiti Express, Tauati Ferry, Vaeara'i)",
+    href: "/horaires-ferry",
   },
   {
     id: "temae-airport",

@@ -1,179 +1,130 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Ship, ArrowRight, Clock, Ticket } from "lucide-react";
-import type { NextDepartures } from "@/lib/ferries";
-import { formatMinutesUntil, freshenFerryMinutes } from "@/lib/ferries";
-import {
-  ferryStatusClass,
-  ferryStatusLabel,
-  type FerryLiveStatus,
-} from "@/lib/ferry-live-status";
+import Link from "next/link";
+import { Ship, Ticket } from "lucide-react";
 import { ferryBookingUrl } from "@/lib/constants";
+import {
+  directionTitle,
+  formatMinutesUntil,
+  type TimedCrossing,
+} from "@/lib/ferry-schedule";
+import { useFerryLive } from "@/components/ferries/FerryLive";
+import { FerrySourceNote } from "@/components/ferries/FerrySourceNote";
+
+const VISIBLE = 4;
 
 export function FerryCard() {
-  const [data, setData] = useState<NextDepartures | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = () =>
-      fetch("/api/ferries")
-        .then((r) => r.json() as Promise<NextDepartures>)
-        .then((d) => {
-          if (!cancelled) setData(freshenFerryMinutes(d));
-        })
-        .catch(() => {});
-    load();
-    const id = setInterval(load, 10 * 60 * 1000);
-    return () => {
-      cancelled = true;
-      clearInterval(id);
-    };
-  }, []);
+  const live = useFerryLive();
+  const loading = live === null;
+  const moorea = (live?.fromMoorea ?? []).slice(0, VISIBLE);
+  const tahiti = (live?.fromTahiti ?? []).slice(0, VISIBLE);
 
   return (
-    <div className="rounded-3xl bg-white p-6 shadow-[var(--shadow-tropical)] border border-ocean-100">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-ocean-500 to-ocean-700 flex items-center justify-center text-white">
-            <Ship size={18} />
+    <div
+      id="ferries-du-jour"
+      className="flex h-full min-w-0 flex-col rounded-3xl border border-ocean-100 bg-white p-4 shadow-[var(--shadow-tropical)] sm:p-5"
+    >
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ocean-500 to-ocean-700 text-white">
+            <Ship size={18} aria-hidden />
           </div>
-          <div>
-            <h3 className="font-display text-lg text-ocean-900 leading-none">
-              Ferries en direct
-            </h3>
-            <p className="text-[10px] uppercase tracking-widest text-lagon-600 mt-0.5">
+          <div className="min-w-0">
+            <h3 className="font-display text-lg leading-none text-ocean-900">Ferries</h3>
+            <p className="mt-0.5 text-[10px] uppercase tracking-widest text-lagon-600">
               Tahiti ↔ Moorea
             </p>
           </div>
         </div>
-        <a
-          href="https://www.horaires-tahiti.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs text-ocean-600 hover:text-ocean-800"
+        <Link
+          href="/horaires-ferry"
+          className="shrink-0 text-xs font-semibold text-ocean-700 hover:text-ocean-900 hover:underline"
         >
           Tous les horaires →
-        </a>
+        </Link>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      {live?.isNextDay && (
+        <p className="mb-3 rounded-xl bg-ocean-50 px-3 py-2 text-xs text-ocean-700">
+          Plus de départ aujourd&apos;hui. Prochains : demain ({live.dayKey}).
+        </p>
+      )}
+
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <FerryDirection
-          label="Moorea → Tahiti"
-          icon={<ArrowRight size={16} className="text-lagon-600" />}
-          departures={data?.fromMoorea ?? []}
-          loading={data === null}
+          label={directionTitle("Moorea to Tahiti")}
+          departures={moorea}
+          loading={loading}
         />
         <FerryDirection
-          label="Tahiti → Moorea"
-          icon={<ArrowRight size={16} className="text-tiare-500" />}
-          departures={data?.fromTahiti ?? []}
-          loading={data === null}
+          label={directionTitle("Tahiti to Moorea")}
+          departures={tahiti}
+          loading={loading}
         />
       </div>
 
-      {data?.source === "compagnies-direct" && (
-        <p className="mt-4 text-[11px] text-ocean-500/80 leading-relaxed">
-          Aremiti &amp; Vaeara&apos;i : horaires en direct (sites officiels). Tauati
-          : horaires-tahiti.com.
-        </p>
-      )}
-      {data?.source === "horaires-tahiti.com (cache)" && (
-        <p className="mt-4 text-[11px] text-ocean-500/80 leading-relaxed">
-          Horaires depuis cache local. Source :{" "}
-          <a
-            href="https://www.horaires-tahiti.com"
-            className="underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            horaires-tahiti.com
-          </a>
-        </p>
-      )}
-      {data?.source === "unavailable" && (
-        <p className="mt-4 text-[11px] text-tiare-700 leading-relaxed">
-          Horaires indisponibles. Consultez{" "}
-          <a
-            href="https://www.horaires-tahiti.com"
-            className="underline font-medium"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            horaires-tahiti.com
-          </a>
-          .
-        </p>
-      )}
+      <FerrySourceNote className="mt-4" />
     </div>
   );
 }
 
 function FerryDirection({
   label,
-  icon,
   departures,
-  loading = false,
+  loading,
 }: {
   label: string;
-  loading?: boolean;
-  icon: React.ReactNode;
-  departures: {
-    time: string;
-    minutesUntil: number;
-    company: string;
-    liveStatus?: FerryLiveStatus | null;
-  }[];
+  departures: TimedCrossing[];
+  loading: boolean;
 }) {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-ocean-50 to-lagon-50 p-4 border border-ocean-100">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ocean-700 mb-3">
-        {icon}
-        <span>{label}</span>
-      </div>
+    <div className="min-w-0 rounded-2xl border border-ocean-100 bg-gradient-to-br from-ocean-50 to-lagon-50 p-3">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ocean-700">
+        {label}
+      </p>
       {loading ? (
-        <p className="text-sm text-ocean-500">Chargement des horaires…</p>
+        <ul className="space-y-2" aria-hidden>
+          <li className="h-11 animate-pulse rounded-lg bg-white/70" />
+          <li className="h-11 animate-pulse rounded-lg bg-white/70" />
+          <li className="h-11 animate-pulse rounded-lg bg-white/70" />
+        </ul>
       ) : departures.length === 0 ? (
-        <p className="text-sm text-ocean-500">Aucun départ prévu prochainement</p>
-      ) : null}
-      <ul className="space-y-2">
-        {departures.slice(0, 5).map((d, i) => (
-          <li
-            key={`${d.time}-${d.company}-${i}`}
-            className="flex items-center justify-between text-sm bg-white/70 rounded-lg px-3 py-2 gap-2"
-          >
-            <div className="min-w-0">
-              <span className="font-bold text-ocean-900">{d.time}</span>
-              {d.liveStatus && d.liveStatus !== "on_time" && (
-                <span
-                  className={`ml-2 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${ferryStatusClass(d.liveStatus)}`}
-                >
-                  {ferryStatusLabel(d.liveStatus)}
-                </span>
-              )}
-              <span className="block text-[10px] text-ocean-500 truncate">
-                {d.company}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs text-ocean-600 flex items-center gap-1">
-                <Clock size={12} />
-                {formatMinutesUntil(d.minutesUntil)}
-              </span>
-              <a
-                href={ferryBookingUrl(d.company)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 rounded-md text-ocean-600 hover:bg-ocean-100"
-                aria-label={`Réserver ${d.company}`}
-                title="Billetterie"
-              >
-                <Ticket size={14} />
-              </a>
-            </div>
-          </li>
-        ))}
-      </ul>
+        <p className="text-sm text-ocean-600">Plus de départ aujourd&apos;hui.</p>
+      ) : (
+        <ul className="space-y-2">
+          {departures.map((departure) => (
+            <li key={`${departure.time}-${departure.company}`}>
+              <DepartureRow departure={departure} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function DepartureRow({ departure }: { departure: TimedCrossing }) {
+  return (
+    <div className="grid grid-cols-[4.25rem_minmax(0,1fr)_1.75rem] items-center gap-x-2 rounded-lg bg-white/80 px-2 py-1.5">
+      <span className="font-bold tabular-nums text-ocean-950">{departure.time}</span>
+      <span className="min-w-0">
+        <span className="block truncate text-xs font-medium text-ocean-800" title={departure.company}>
+          {departure.companyLabel}
+        </span>
+        <span className="block text-[11px] text-ocean-600">
+          {formatMinutesUntil(departure.minutesUntil)}
+        </span>
+      </span>
+      <a
+        href={ferryBookingUrl(departure.company)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="justify-self-end rounded-md p-1 text-ocean-600 hover:bg-ocean-100"
+        aria-label={`Billetterie ${departure.companyLabel}`}
+        title={`Billetterie ${departure.companyLabel}`}
+      >
+        <Ticket size={14} aria-hidden />
+      </a>
     </div>
   );
 }

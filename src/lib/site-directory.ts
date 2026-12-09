@@ -102,6 +102,11 @@ export const SITE_DIRECTORY: SiteDirectoryCategory[] = [
         description: "Contenus permanents",
       },
       {
+        href: "/horaires-ferry",
+        label: "Horaires ferry Tahiti–Moorea",
+        description: "Aremiti Express, Tauati Ferry, Vaeara'i",
+      },
+      {
         href: "/trafic-ferry",
         label: "Trafic ferry Tahiti–Moorea",
         description: "Statistiques DPAM par navire",

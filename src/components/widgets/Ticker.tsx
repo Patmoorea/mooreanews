@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Sun,
   Ship,
@@ -12,8 +12,12 @@ import {
 import { MarqueeTrack } from "@/components/widgets/MarqueeTrack";
 import type { WeatherSummary } from "@/lib/weather";
 import type { SunMoonData } from "@/lib/sun";
-import type { Departure, NextDepartures } from "@/lib/ferries";
-import { formatMinutesUntil, freshenFerryMinutes, nextDeparturesPerCompany } from "@/lib/ferries";
+import { useFerryLive } from "@/components/ferries/FerryLive";
+import {
+  formatMinutesUntil,
+  nextPerCompany,
+  type TimedCrossing,
+} from "@/lib/ferry-schedule";
 import type { NextBusDepartures } from "@/lib/buses";
 import { formatBusLines, formatBusMinutesUntil, freshenBusMinutes } from "@/lib/buses";
 
@@ -22,20 +26,14 @@ type TickerItem = {
   label: string;
 };
 
-function shortCompany(name: string): string {
-  if (/aremiti/i.test(name)) return "Aremiti";
-  if (/tauati|tuatea|apetahi/i.test(name)) return "Tauati";
-  if (/vaeara/i.test(name)) return "Vaeara'i";
-  return name.split(/\s+/)[0] ?? name;
-}
-
 function ferryTickerItems(
   label: string,
-  departures: Departure[],
+  departures: TimedCrossing[],
+  nextDay: boolean,
 ): TickerItem[] {
-  return nextDeparturesPerCompany(departures).map((d) => ({
+  return nextPerCompany(departures).map((d) => ({
     icon: <Ship size={14} className="text-lagon-300" />,
-    label: `${label} : ${d.time} ${shortCompany(d.company)} (${formatMinutesUntil(d.minutesUntil)})`,
+    label: `${nextDay ? "Demain · " : ""}${label} : ${d.time} ${d.companyLabel} (${formatMinutesUntil(d.minutesUntil)})`,
   }));
 }
 
@@ -55,6 +53,7 @@ function TickerSegment({ item }: { item: TickerItem }) {
  * Bandeau défilant : ferries, météo, marées — sans coupures ni paquebots.
  */
 export function Ticker() {
+  const ferries = useFerryLive();
   const [items, setItems] = useState<TickerItem[]>([
     {
       icon: <Sun size={14} className="text-soleil-300" />,
@@ -67,10 +66,9 @@ export function Ticker() {
 
     async function load() {
       try {
-        const [weatherRes, sunRes, ferryRes, busRes] = await Promise.all([
+        const [weatherRes, sunRes, busRes] = await Promise.all([
           fetch("/api/weather").catch(() => null),
           fetch("/api/sun").catch(() => null),
-          fetch("/api/ferries").catch(() => null),
           fetch("/api/buses").catch(() => null),
         ]);
 
@@ -80,14 +78,6 @@ export function Ticker() {
           icon: <Sun size={14} className="text-soleil-300" />,
           label: "Ia ora na — bienvenue sur Moorea",
         });
-
-        if (ferryRes?.ok) {
-          const f = freshenFerryMinutes((await ferryRes.json()) as NextDepartures);
-          next.push(
-            ...ferryTickerItems("Moorea → Tahiti", f.fromMoorea ?? []),
-            ...ferryTickerItems("Tahiti → Moorea", f.fromTahiti ?? []),
-          );
-        }
 
         if (busRes?.ok) {
           const b = freshenBusMinutes((await busRes.json()) as NextBusDepartures);
@@ -155,14 +145,25 @@ export function Ticker() {
     };
   }, []);
 
+  const shown = useMemo(() => {
+    const [welcome, ...rest] = items;
+    const ferryItems = ferries
+      ? [
+          ...ferryTickerItems("Moorea → Papeete", ferries.fromMoorea, ferries.isNextDay),
+          ...ferryTickerItems("Papeete → Moorea", ferries.fromTahiti, ferries.isNextDay),
+        ]
+      : [];
+    return [welcome, ...ferryItems, ...rest].filter((item): item is TickerItem => Boolean(item));
+  }, [ferries, items]);
+
   return (
     <div
       role="region"
       aria-label="Informations en temps réel"
       className="relative z-30 overflow-hidden bg-gradient-to-r from-ocean-900 via-ocean-800 to-ocean-900 text-ocean-50 border-b border-ocean-700"
     >
-      <MarqueeTrack speed={48} itemCount={items.length} trackClassName="py-2">
-        {items.map((item, i) => (
+      <MarqueeTrack speed={48} itemCount={shown.length} trackClassName="py-2">
+        {shown.map((item, i) => (
           <TickerSegment key={`${item.label}-${i}`} item={item} />
         ))}
       </MarqueeTrack>
