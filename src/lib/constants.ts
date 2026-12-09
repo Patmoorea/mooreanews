@@ -266,6 +266,8 @@ export const FERRY_BOOKING_URLS: Record<string, string> = {
   aremiti: "https://www.aremiti.pf",
   térévau: "https://www.terevau.pf",
   terevau: "https://www.terevau.pf",
+  tauati: "https://www.terevau.pf",
+  tuatea: "https://www.terevau.pf",
   vaearai: "https://www.vaearai.pf",
   "vaeara'i": "https://www.vaearai.pf",
   default: "https://www.horaires-tahiti.com",

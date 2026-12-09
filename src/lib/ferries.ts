@@ -7,6 +7,9 @@
 import bundledSchedules from "../../data/ferries-schedules.json";
 import { fetchFirebaseDepartures, type FerryFetchMode } from "@/lib/ferry-firebase";
 import type { FerryLiveStatus } from "@/lib/ferry-live-status";
+import { crossingsForDay, tahitiClock } from "@/lib/ferry-schedule";
+
+export { formatMinutesUntil } from "@/lib/ferry-schedule";
 
 export type Direction = "Tahiti to Moorea" | "Moorea to Tahiti";
 export type DayKey =
@@ -23,6 +26,8 @@ export type Departure = {
   company: string;
   duration: string;
   minutesUntil: number;
+  /** Minutes depuis minuit, heure de Tahiti. Permet de recalculer `minutesUntil` côté client. */
+  timeMinutes?: number;
   liveStatus?: FerryLiveStatus | null;
   vessel?: string;
 };
@@ -31,6 +36,8 @@ export type NextDepartures = {
   fromMoorea: Departure[];
   fromTahiti: Departure[];
   fetchedAt: string;
+  /** Jour Tahiti utilisé pour construire les listes. */
+  dayKey?: DayKey;
   source:
     | "compagnies-direct"
     | "horaires-tahiti.com"
@@ -39,16 +46,6 @@ export type NextDepartures = {
 };
 
 const SOURCE_URL = "https://www.horaires-tahiti.com/The.json";
-
-const WEEKDAY_FROM_EN: Record<string, DayKey> = {
-  Mon: "Lundi",
-  Tue: "Mardi",
-  Wed: "Mercredi",
-  Thu: "Jeudi",
-  Fri: "Vendredi",
-  Sat: "Samedi",
-  Sun: "Dimanche",
-};
 
 type RawSchedule = {
   company: string;
@@ -76,36 +73,6 @@ type RawData = {
 };
 
 export type RawFerryData = RawData;
-
-function getTahitiClock(): { nowMin: number; dayKey: DayKey } {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Pacific/Tahiti",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "0";
-  const hour = Number(get("hour"));
-  const minute = Number(get("minute"));
-  const dayKey =
-    WEEKDAY_FROM_EN[get("weekday")] ??
-    WEEKDAY_FROM_EN[get("weekday").slice(0, 3)] ??
-    "Lundi";
-
-  return { nowMin: hour * 60 + minute, dayKey };
-}
-
-function timeToMinutes(t: string): number {
-  const [h, m] = t.split(":").map(Number);
-  return (h ?? 0) * 60 + (m ?? 0);
-}
-
-function formatTimeFR(t: string): string {
-  const [h, m] = t.split(":");
-  return `${h}h${m ?? "00"}`;
-}
 
 function parseDurationMinutes(raw?: string): number | undefined {
   if (!raw?.trim()) return undefined;
@@ -215,16 +182,37 @@ export function getBundledNextDepartures(): NextDepartures {
   );
 }
 
-/** Recale « dans X min » sur l'horloge locale quand le JSON CDN a vieilli. */
-export function freshenFerryMinutes(data: NextDepartures): NextDepartures {
+/**
+ * Recale les départs sur l'heure de Tahiti.
+ * `timeMinutes` (minutes depuis minuit) prime sur le décalage du cache :
+ * un JSON généré le matin reste juste l'après-midi, tant qu'il contient
+ * encore les départs du jour.
+ */
+export function freshenFerryMinutes(
+  data: NextDepartures,
+  now: Date = new Date(),
+): NextDepartures {
+  const clock = tahitiClock(now);
+  if (data.dayKey && data.dayKey !== clock.dayKey) {
+    return { ...data, fromMoorea: [], fromTahiti: [] };
+  }
+
   const fetched = Date.parse(data.fetchedAt);
-  if (!Number.isFinite(fetched)) return data;
-  const drift = Math.floor((Date.now() - fetched) / 60_000);
-  if (drift === 0) return data;
+  const drift = Number.isFinite(fetched)
+    ? Math.floor((now.getTime() - fetched) / 60_000)
+    : 0;
+
   const shift = (rows: Departure[]) =>
     rows
-      .map((row) => ({ ...row, minutesUntil: row.minutesUntil - drift }))
-      .filter((row) => row.minutesUntil > -15);
+      .map((row) => ({
+        ...row,
+        minutesUntil:
+          typeof row.timeMinutes === "number"
+            ? row.timeMinutes - clock.nowMin
+            : row.minutesUntil - drift,
+      }))
+      .filter((row) => row.minutesUntil >= 0);
+
   return {
     ...data,
     fromMoorea: shift(data.fromMoorea),
@@ -263,57 +251,41 @@ export function nextDeparturesPerCompany(departures: Departure[]): Departure[] {
 export function computeNextDepartures(
   raw: RawData | null,
   source: NextDepartures["source"] = "horaires-tahiti.com",
+  now: Date = new Date(),
 ): NextDepartures {
-  const { nowMin, dayKey } = getTahitiClock();
-  const companies = normalizeFerrySchedules(raw);
-
-  const fromMoorea: Departure[] = [];
-  const fromTahiti: Departure[] = [];
-
-  for (const company of companies) {
-    const times = company.schedule[dayKey] ?? [];
-    for (const t of times) {
-      const m = timeToMinutes(t);
-      if (m < nowMin) continue;
-      const dep: Departure = {
-        time: formatTimeFR(t),
-        company: company.company,
-        duration: company.durationMinutes
-          ? `${company.durationMinutes} min`
-          : "30 min",
-        minutesUntil: m - nowMin,
-      };
-      if (company.direction === "Moorea to Tahiti") fromMoorea.push(dep);
-      else if (company.direction === "Tahiti to Moorea") fromTahiti.push(dep);
-    }
-  }
-
-  fromMoorea.sort((a, b) => a.minutesUntil - b.minutesUntil);
-  fromTahiti.sort((a, b) => a.minutesUntil - b.minutesUntil);
+  const clock = tahitiClock(now);
+  const day = crossingsForDay(raw, clock.dayKey);
+  const toDeparture = (row: (typeof day.fromMoorea)[number]): Departure => ({
+    time: row.time,
+    company: row.company,
+    duration: row.duration,
+    minutesUntil: row.timeMinutes - clock.nowMin,
+    timeMinutes: row.timeMinutes,
+  });
+  const fromMoorea = day.fromMoorea
+    .filter((row) => row.timeMinutes >= clock.nowMin)
+    .map(toDeparture);
+  const fromTahiti = day.fromTahiti
+    .filter((row) => row.timeMinutes >= clock.nowMin)
+    .map(toDeparture);
 
   if (fromMoorea.length === 0 && fromTahiti.length === 0) {
     return {
       fromMoorea: [],
       fromTahiti: [],
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: now.toISOString(),
       source: "unavailable",
+      dayKey: clock.dayKey,
     };
   }
 
   return {
-    fromMoorea: fromMoorea.slice(0, 8),
-    fromTahiti: fromTahiti.slice(0, 8),
-    fetchedAt: new Date().toISOString(),
+    fromMoorea,
+    fromTahiti,
+    fetchedAt: now.toISOString(),
     source,
+    dayKey: clock.dayKey,
   };
-}
-
-export function formatMinutesUntil(min: number): string {
-  if (min <= 0) return "En cours";
-  if (min < 60) return `dans ${min} min`;
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return m === 0 ? `dans ${h}h` : `dans ${h}h${String(m).padStart(2, "0")}`;
 }
 
 function tauatiOnlyRaw(raw: RawData): RawData {
@@ -325,10 +297,7 @@ function tauatiOnlyRaw(raw: RawData): RawData {
 function mergeSortedDepartures(
   ...lists: Departure[][]
 ): Departure[] {
-  return lists
-    .flat()
-    .sort((a, b) => a.minutesUntil - b.minutesUntil)
-    .slice(0, 10);
+  return lists.flat().sort((a, b) => a.minutesUntil - b.minutesUntil);
 }
 
 /**

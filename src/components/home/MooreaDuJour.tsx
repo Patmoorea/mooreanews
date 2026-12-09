@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Calendar,
-  Ship,
   Sun,
   Waves,
   UtensilsCrossed,
@@ -12,7 +11,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { getMooreaDuJour } from "@/lib/moorea-du-jour";
 import { articlePath } from "@/lib/article-url";
-import { formatMinutesUntil } from "@/lib/ferries";
+import { MooreaDuJourFerries } from "@/components/home/MooreaDuJourFerries";
 
 function ReadMore({ href, label }: { href: string; label: string }) {
   return (
@@ -28,8 +27,6 @@ function ReadMore({ href, label }: { href: string; label: string }) {
 
 export async function MooreaDuJour() {
   const data = await getMooreaDuJour();
-  const fromMoorea = data.ferries.fromMoorea;
-  const fromTahiti = data.ferries.fromTahiti;
 
   return (
     <section
@@ -88,50 +85,7 @@ export async function MooreaDuJour() {
             </div>
           </article>
 
-          {/* Ferries */}
-          <article className="rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5">
-            <div className="flex items-center gap-2 text-lagon-200 text-xs font-semibold uppercase tracking-wider mb-3">
-              <Ship size={14} />
-              Prochains ferries
-            </div>
-            <div className="space-y-3 text-sm">
-              {fromMoorea.length > 0 && (
-                <div>
-                  <p className="text-ocean-300 mb-1">Moorea → Tahiti</p>
-                  <ul className="space-y-1.5">
-                    {fromMoorea.map((d) => (
-                      <li key={`m-${d.company}`}>
-                        <strong className="text-base">{d.company}</strong>{" "}
-                        {d.time}
-                        <span className="text-ocean-200 text-xs ml-1">
-                          ({formatMinutesUntil(d.minutesUntil)})
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {fromTahiti.length > 0 && (
-                <div>
-                  <p className="text-ocean-300 mb-1">Tahiti → Moorea</p>
-                  <ul className="space-y-1.5">
-                    {fromTahiti.map((d) => (
-                      <li key={`t-${d.company}`}>
-                        <strong className="text-base">{d.company}</strong>{" "}
-                        {d.time}
-                        <span className="text-ocean-200 text-xs ml-1">
-                          ({formatMinutesUntil(d.minutesUntil)})
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            <div className="mt-4">
-              <ReadMore href="/#en-direct" label="Horaires complets" />
-            </div>
-          </article>
+          <MooreaDuJourFerries />
 
           {/* Météo & lagon */}
           <article className="rounded-2xl bg-white/10 backdrop-blur border border-white/10 p-5">

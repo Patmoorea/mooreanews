@@ -38,8 +38,8 @@ export default function FerryGuidePage() {
             </ul>
           </section>
           <p>
-            <Link href="/#en-direct" className="text-lagon-700 font-semibold hover:underline">
-              → Horaires ferries en direct sur MooreaNews
+            <Link href="/horaires-ferry" className="text-lagon-700 font-semibold hover:underline">
+              → Horaires ferry Tahiti Moorea
             </Link>
           </p>
           <p>

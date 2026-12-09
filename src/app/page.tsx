@@ -25,7 +25,8 @@ import { localBusinessJsonLd } from "@/lib/seo";
  * publication (garde, articles, alertes, coupures).
  * `force-static` : le module de veille Facebook, importé mais pas appelé au rendu,
  * contient des fetch no-store qui sinon rendraient l'accueil dynamique.
- * Les prochains ferries sont sur /api/ferries (JSON embarqué, cache 1 h).
+ * Les prochains ferries du bloc accueil sont calculés dans le navigateur
+ * (grille embarquée, heure de Tahiti). /api/ferries reste le JSON cache 1 h.
  */
 export const dynamic = "force-static";
 export const revalidate = 3600;

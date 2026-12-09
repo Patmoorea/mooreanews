@@ -109,6 +109,7 @@ function tripToDeparture(
     company,
     duration: company.includes("Vaeara") ? "50 min" : "30 min",
     minutesUntil: tripMin - nowMin,
+    timeMinutes: tripMin,
     liveStatus,
     vessel: trip.vessel?.trim() || undefined,
   };

@@ -41,7 +41,7 @@ export function LiveDashboard() {
           <WeatherCard />
           <SunMoonCard />
           <TidesCard />
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <FerryCard />
           </div>
           <div id="bus-moorea" className="sm:col-span-2 lg:col-span-1 scroll-mt-36 md:scroll-mt-44">

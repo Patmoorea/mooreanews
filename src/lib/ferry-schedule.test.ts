@@ -1,0 +1,160 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { computeNextDepartures, freshenFerryMinutes } from "./ferries";
+import {
+  companyLabel,
+  crossingsForDay,
+  formatMinutesUntil,
+  scheduleCompanies,
+  tahitiClock,
+  upcomingForClock,
+  weekSchedule,
+} from "./ferry-schedule";
+
+/** Mardi 8 décembre 2026, 13:40 à Tahiti (UTC−10). */
+const TUESDAY_1340 = new Date("2026-12-08T23:40:00.000Z");
+
+describe("horloge Tahiti", () => {
+  it("place le 8 décembre 2026 23:40 UTC sur mardi 13h40", () => {
+    const clock = tahitiClock(TUESDAY_1340);
+    assert.equal(clock.dayKey, "Mardi");
+    assert.equal(clock.nowMin, 13 * 60 + 40);
+  });
+
+  it("passe au mercredi à minuit heure de Tahiti", () => {
+    const clock = tahitiClock(new Date("2026-12-09T10:00:00.000Z"));
+    assert.equal(clock.dayKey, "Mercredi");
+    assert.equal(clock.nowMin, 0);
+  });
+});
+
+describe("prochains départs", () => {
+  it("à 13h40 un mardi, ignore les départs du matin et garde l'après-midi", () => {
+    const live = upcomingForClock(tahitiClock(TUESDAY_1340));
+    const times = live.fromMoorea.map((row) => row.time);
+
+    assert.equal(live.isNextDay, false);
+    assert.equal(live.dayKey, "Mardi");
+    assert.equal(times.includes("06h15"), false);
+    assert.equal(times.includes("07h00"), false);
+    assert.equal(times.includes("09h00"), false);
+    assert.equal(times.includes("11h35"), false);
+    assert.equal(live.fromMoorea[0]?.time, "15h25");
+    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti");
+    assert.equal(live.fromMoorea[0]?.minutesUntil, 105);
+    assert.equal(formatMinutesUntil(105), "dans 1h45");
+
+    const tahitiTimes = live.fromTahiti.map((row) => row.time);
+    assert.equal(tahitiTimes[0], "14h25");
+    assert.equal(tahitiTimes.includes("08h00"), false);
+    assert.equal(tahitiTimes.includes("11h15"), false);
+    assert.equal(live.fromTahiti[0]?.minutesUntil, 45);
+  });
+
+  it("ne coupe plus la journée aux huit premiers départs du matin", () => {
+    const data = computeNextDepartures(null, "horaires-tahiti.com (cache)", TUESDAY_1340);
+    assert.equal(data.source, "unavailable");
+
+    const bundled = computeNextDepartures(
+      // null is covered above; the bundled file is the default of getBundled via week data
+      {
+        compagnies: {
+          Aremiti: {
+            MooreaVersTahiti: {
+              Mardi: ["06:15", "07:00", "09:00", "11:35", "13:25", "15:25", "16:15", "17:15", "18:00"],
+            },
+          },
+        },
+      },
+      "horaires-tahiti.com (cache)",
+      TUESDAY_1340,
+    );
+    const times = bundled.fromMoorea.map((row) => row.time);
+    assert.deepEqual(times, ["15h25", "16h15", "17h15", "18h00"]);
+    assert.equal(bundled.dayKey, "Mardi");
+
+    const staleMorning = freshenFerryMinutes(
+      {
+        ...bundled,
+        fromMoorea: [
+          {
+            time: "06h15",
+            company: "Aremiti Express",
+            duration: "30 min",
+            minutesUntil: 0,
+            timeMinutes: 6 * 60 + 15,
+          },
+          ...bundled.fromMoorea,
+        ],
+        fetchedAt: "2026-12-08T16:15:00.000Z",
+      },
+      TUESDAY_1340,
+    );
+    assert.equal(
+      staleMorning.fromMoorea.some((row) => row.time === "06h15"),
+      false,
+    );
+    assert.equal(staleMorning.fromMoorea[0]?.time, "15h25");
+    assert.equal(staleMorning.fromMoorea[0]?.minutesUntil, 105);
+  });
+
+  it("après le dernier bateau, propose le lendemain", () => {
+    const sundayNight = tahitiClock(new Date("2026-12-07T05:30:00.000Z"));
+    assert.equal(sundayNight.dayKey, "Dimanche");
+    assert.equal(sundayNight.nowMin, 19 * 60 + 30);
+
+    const live = upcomingForClock(sundayNight);
+    assert.equal(live.isNextDay, true);
+    assert.equal(live.calendarDay, "Dimanche");
+    assert.equal(live.dayKey, "Lundi");
+    assert.equal(live.fromMoorea[0]?.time, "06h00");
+    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti");
+    assert.equal(live.fromMoorea[0]?.minutesUntil, 10 * 60 + 30);
+  });
+});
+
+describe("semaine complète", () => {
+  it("couvre les deux sens et les compagnies du fichier local", () => {
+    const week = weekSchedule();
+    assert.deepEqual(
+      week.map((day) => day.dayKey),
+      ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+    );
+
+    const labels = scheduleCompanies();
+    assert.deepEqual(labels, ["Aremiti", "Terevau", "Vaeara'i"]);
+    assert.equal(companyLabel("Tauati Ferry"), "Terevau");
+
+    for (const day of week) {
+      assert.ok(day.fromTahiti.length > 0, `${day.dayKey} Papeete → Moorea`);
+      assert.ok(day.fromMoorea.length > 0, `${day.dayKey} Moorea → Papeete`);
+    }
+
+    const saturday = week.find((day) => day.dayKey === "Samedi");
+    assert.ok(saturday);
+    assert.equal(
+      saturday.fromTahiti.some((row) => row.companyLabel === "Vaeara'i"),
+      false,
+    );
+    assert.equal(
+      saturday.fromMoorea.some((row) => row.companyLabel === "Aremiti"),
+      true,
+    );
+  });
+
+  it("ne garde pas les mentions « pas de rotation »", () => {
+    const saturday = crossingsForDay(
+      {
+        compagnies: {
+          "Vaeara'i": {
+            TahitiVersMoorea: { Samedi: ["Pas de rotation"] },
+            MooreaVersTahiti: { Samedi: ["08:15"] },
+          },
+        },
+      },
+      "Samedi",
+    );
+    assert.equal(saturday.fromTahiti.length, 0);
+    assert.equal(saturday.fromMoorea[0]?.time, "08h15");
+  });
+});
