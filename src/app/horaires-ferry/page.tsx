@@ -21,12 +21,12 @@ const FAQ = [
   {
     question: "Quels sont les horaires ferry Tahiti Moorea ?",
     answer:
-      "La page liste tous les départs Aremiti, Terevau (Tauati) et Vaeara'i, de Papeete vers Moorea et de Moorea vers Papeete, du lundi au dimanche.",
+      "La page reprend les départs Aremiti Express, Tauati Ferry et Vaeara'i publiés par horaires-tahiti.com, de Papeete vers Moorea et de Moorea vers Papeete, du lundi au dimanche.",
   },
   {
     question: "À quelle heure sont affichés les prochains ferries ?",
     answer:
-      "Les prochains départs sont calculés dans le navigateur sur l'horloge de Tahiti (UTC−10), à partir de la grille horaire publiée sur MooreaNews.",
+      "Les prochains départs sont calculés dans le navigateur sur l'horloge de Tahiti (UTC−10), à partir de la grille horaires-tahiti.com embarquée sur MooreaNews.",
   },
 ] as const;
 
@@ -43,7 +43,7 @@ export default function HorairesFerryPage() {
       <PageHeader
         badge="Ferry"
         title="Horaires ferry Tahiti Moorea"
-        description="Tous les départs Papeete ↔ Moorea : Aremiti, Terevau et Vaeara'i, dans les deux sens, pour la semaine."
+        description="Départs Papeete ↔ Moorea repris de horaires-tahiti.com : Aremiti Express, Tauati Ferry et Vaeara'i, dans les deux sens, pour la semaine."
         variant="ocean"
       />
       <Container className="space-y-8 py-10 sm:py-14">

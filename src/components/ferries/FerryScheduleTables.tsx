@@ -12,8 +12,8 @@ import {
 import { FerryDayBadge, FerryNextHint } from "@/components/ferries/FerryLive";
 
 const COMPANY_LINKS: { label: string; company: string }[] = [
-  { label: "Aremiti", company: "Aremiti Express" },
-  { label: "Terevau", company: "Tauati Ferry" },
+  { label: "Aremiti Express", company: "Aremiti Express" },
+  { label: "Tauati Ferry", company: "Tauati Ferry" },
   { label: "Vaeara'i", company: "Vaeara'i" },
 ];
 
@@ -25,8 +25,17 @@ export function FerryScheduleTables() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 rounded-3xl border border-ocean-100 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-ocean-700">
-          Compagnies au fichier : {companies.join(", ")}. Les deux sens, toute
-          la semaine.
+          Compagnies : {companies.join(", ")}. Les deux sens, toute la semaine.
+          Source :{" "}
+          <a
+            href="https://www.horaires-tahiti.com"
+            className="font-semibold text-ocean-800 underline decoration-ocean-200 underline-offset-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            horaires-tahiti.com
+          </a>
+          .
         </p>
         <ul className="flex flex-wrap gap-2">
           {COMPANY_LINKS.map((item) => (

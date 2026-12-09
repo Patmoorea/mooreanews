@@ -104,7 +104,7 @@ export const SITE_DIRECTORY: SiteDirectoryCategory[] = [
       {
         href: "/horaires-ferry",
         label: "Horaires ferry Tahiti–Moorea",
-        description: "Aremiti, Terevau, Vaeara'i",
+        description: "Aremiti Express, Tauati Ferry, Vaeara'i",
       },
       {
         href: "/trafic-ferry",

@@ -40,7 +40,7 @@ describe("prochains départs", () => {
     assert.equal(times.includes("09h00"), false);
     assert.equal(times.includes("11h35"), false);
     assert.equal(live.fromMoorea[0]?.time, "15h25");
-    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti");
+    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti Express");
     assert.equal(live.fromMoorea[0]?.minutesUntil, 105);
     assert.equal(formatMinutesUntil(105), "dans 1h45");
 
@@ -108,7 +108,7 @@ describe("prochains départs", () => {
     assert.equal(live.calendarDay, "Dimanche");
     assert.equal(live.dayKey, "Lundi");
     assert.equal(live.fromMoorea[0]?.time, "06h00");
-    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti");
+    assert.equal(live.fromMoorea[0]?.companyLabel, "Aremiti Express");
     assert.equal(live.fromMoorea[0]?.minutesUntil, 10 * 60 + 30);
   });
 });
@@ -122,8 +122,9 @@ describe("semaine complète", () => {
     );
 
     const labels = scheduleCompanies();
-    assert.deepEqual(labels, ["Aremiti", "Terevau", "Vaeara'i"]);
-    assert.equal(companyLabel("Tauati Ferry"), "Terevau");
+    assert.deepEqual(labels, ["Aremiti Express", "Tauati Ferry", "Vaeara'i"]);
+    assert.equal(companyLabel("Tauati Ferry"), "Tauati Ferry");
+    assert.equal(companyLabel("Aremiti Express"), "Aremiti Express");
 
     for (const day of week) {
       assert.ok(day.fromTahiti.length > 0, `${day.dayKey} Papeete → Moorea`);
@@ -137,7 +138,7 @@ describe("semaine complète", () => {
       false,
     );
     assert.equal(
-      saturday.fromMoorea.some((row) => row.companyLabel === "Aremiti"),
+      saturday.fromMoorea.some((row) => row.companyLabel === "Aremiti Express"),
       true,
     );
   });

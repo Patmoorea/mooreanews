@@ -157,7 +157,7 @@ export const MOOREA_COMMUNITY_LINKS = [
   {
     title: "Horaires Tahiti — ferries",
     href: "https://www.horaires-tahiti.com",
-    description: "Aremiti, Terevau : Tahiti ↔ Moorea.",
+    description: "Aremiti Express, Tauati Ferry, Vaeara'i : Tahiti ↔ Moorea.",
   },
   {
     title: "RAI TAHITI — transport sanitaire (VSL)",
@@ -242,7 +242,7 @@ export const USEFUL_LINKS = [
   {
     title: "Horaires Tahiti",
     href: "https://www.horaires-tahiti.com",
-    description: "Ferries Aremiti, Terevau et autres",
+    description: "Ferries Aremiti Express, Tauati Ferry et Vaeara'i",
   },
   {
     title: "Météo France Polynésie",
@@ -264,10 +264,8 @@ export const USEFUL_LINKS = [
 /** Liens billetterie ferry (compagnies Tahiti ↔ Moorea) */
 export const FERRY_BOOKING_URLS: Record<string, string> = {
   aremiti: "https://www.aremiti.pf",
-  térévau: "https://www.terevau.pf",
-  terevau: "https://www.terevau.pf",
-  tauati: "https://www.terevau.pf",
-  tuatea: "https://www.terevau.pf",
+  tauati: "https://tuateaferries.com/fr/billetterie-en-ligne/",
+  tuatea: "https://tuateaferries.com/fr/billetterie-en-ligne/",
   vaearai: "https://www.vaearai.pf",
   "vaeara'i": "https://www.vaearai.pf",
   default: "https://www.horaires-tahiti.com",

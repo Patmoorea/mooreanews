@@ -112,10 +112,8 @@ export function nextDayKey(day: DayKey): DayKey {
   return DAY_KEYS[(index + 1) % DAY_KEYS.length] ?? "Lundi";
 }
 
+/** Nom tel qu'il figure dans horaires-tahiti.com, sans réécriture. */
 export function companyLabel(name: string): string {
-  if (/aremiti/i.test(name)) return "Aremiti";
-  if (/tauati|terevau|tuatea/i.test(name)) return "Terevau";
-  if (/vaeara/i.test(name)) return "Vaeara'i";
   return name;
 }
 

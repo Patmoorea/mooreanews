@@ -27,9 +27,9 @@ export const HOSPITAL_AFAREAITU_DESCRIPTION =
   "Hôpital d'Afareaitu à Moorea, PK 10 : urgences 24h/24, consultations et maternité. Tél. 40 55 22 22. Établissement hospitalier principal de l'île.";
 
 export const FERRY_SCHEDULE_TITLE =
-  "Horaires ferry Tahiti Moorea : Aremiti, Terevau";
+  "Horaires ferry Tahiti Moorea : Aremiti Express";
 export const FERRY_SCHEDULE_DESCRIPTION =
-  "Horaires ferry Tahiti Moorea : Aremiti, Terevau et Vaeara'i, Papeete–Vaiare, les deux sens, du lundi au dimanche. Prochains départs à l'heure de Tahiti.";
+  "Horaires ferry Tahiti Moorea : Aremiti Express, Tauati Ferry et Vaeara'i, Papeete–Vaiare, les deux sens, toute la semaine. Source : horaires-tahiti.com.";
 
 export const BUS_TITLE = "Horaires bus Moorea 2026 : lignes, tarifs, arrêts";
 export const BUS_DESCRIPTION =
