@@ -8,10 +8,13 @@ import {
   TAUATI_LIMITED_NOTE,
   addIsoDays,
   asSnapshot,
+  buildTauatiWeek,
   buildWeek,
   canonicalImageUrl,
   disruptionFromStatus,
   extractTauatiPosters,
+  isApetahiOnlyTitle,
+  parseTauatiDay,
   formatMinutesUntil,
   inForceTauatiGrid,
   readActiveNotices,
@@ -209,17 +212,87 @@ describe("Tauati Ferry", () => {
   });
 });
 
+describe("Tauati Ferry base", () => {
+  it("un jour null ne déclenche pas le repli affiche", () => {
+    const week = buildTauatiWeek({
+      year: 2026,
+      isoWeek: 52,
+      monday: "2026-12-21",
+      mooreaToTahiti: [null, null, null, null, null, [{ timeBegin: 8 * 3600 + 15 * 60, status: 0, vessel: "tauati-125-2" }], null],
+      tahitiToMoorea: [null, null, null, null, null, null, null],
+      posters: [
+        {
+          label: "A partir du 14 Décembre",
+          url: "https://tuateaferries.com/app/uploads/2026/12/Horaires-TF-14-dec.jpg",
+        },
+      ],
+    });
+    assert.equal(week?.source, "firebase");
+    assert.deepEqual(week?.days.Vendredi?.fromMoorea, []);
+    assert.deepEqual(week?.days.Vendredi?.fromTahiti, []);
+    assert.equal(week?.days.Samedi?.fromMoorea?.[0]?.time, "08:15");
+    assert.equal(
+      week?.days.Samedi?.fromMoorea?.some((trip) => trip.time === "05:45"),
+      false,
+    );
+  });
+
+  it("une semaine absente des deux sens reprend l'affiche, et le navire hydro garde la mention", () => {
+    const missing = buildTauatiWeek({
+      year: 2026,
+      isoWeek: 51,
+      monday: "2026-12-14",
+      mooreaToTahiti: null,
+      tahitiToMoorea: null,
+      posters: [
+        {
+          label: "A partir du 14 Décembre",
+          url: "https://tuateaferries.com/app/uploads/2026/12/Horaires-TF-14-dec.jpg",
+        },
+      ],
+    });
+    assert.equal(missing?.source, "posters");
+    assert.equal(missing?.days.Lundi?.fromMoorea?.[0]?.time, "05:00");
+    const hydro = parseTauatiDay({
+      timeBegin: 6 * 3600 + 10 * 60,
+      status: 0,
+      vessel: "tauati-hydro",
+    });
+    assert.equal(hydro[0]?.note, TAUATI_LIMITED_NOTE);
+    assert.equal(disruptionFromStatus(3), null);
+  });
+
+  it("ne présente pas une annonce seulement Apetahi Express comme Tauati Ferry", () => {
+    assert.equal(isApetahiOnlyTitle("APETAHI EXPRESS – Infos clients"), true);
+    assert.equal(isApetahiOnlyTitle("Nouveau planning Tauati Ferry"), false);
+    assert.equal(isApetahiOnlyTitle("Tauati Ferry et Apetahi Express"), false);
+    assert.equal(isApetahiOnlyTitle("Modification d'horaires"), false);
+  });
+});
+
 describe("copie embarquée", () => {
   it("contient les trois compagnies sans remplacer un horaire manquant", () => {
     const snapshot = asSnapshot(bundledSnapshot);
     assert.equal(snapshot.companies.aremiti?.name, "Aremiti Express");
     assert.equal(snapshot.companies.tauati?.name, "Tauati Ferry");
     assert.equal(snapshot.companies.vaearai?.name, "Vaeara'i");
-    assert.ok((snapshot.companies.aremiti?.weeks?.length ?? 0) > 0);
-    assert.ok((snapshot.companies.vaearai?.weeks?.length ?? 0) > 0);
-    assert.ok((snapshot.companies.tauati?.posters?.length ?? 0) > 0);
-    assert.equal(snapshot.companies.tauati?.notices, undefined);
-    assert.equal(snapshot.companies.tauati?.weeks, undefined);
+    assert.ok((snapshot.companies.aremiti?.weeks?.length ?? 0) >= 3);
+    assert.ok((snapshot.companies.vaearai?.weeks?.length ?? 0) >= 3);
+    const tauati = snapshot.companies.tauati;
+    assert.ok((tauati?.weeks?.length ?? 0) >= 3);
+    assert.equal(tauati?.weeks?.every((week) => week.source === "firebase"), true);
+    const week50 = tauati?.weeks?.find((week) => week.isoWeek === 50);
+    const sunday = week50?.days.Dimanche?.fromTahiti?.map((trip) => trip.time);
+    assert.ok(sunday?.includes("19:30"));
+    const week52 = tauati?.weeks?.find((week) => week.isoWeek === 52);
+    assert.deepEqual(week52?.days.Vendredi?.fromTahiti, []);
+    assert.deepEqual(week52?.days.Vendredi?.fromMoorea, []);
+    const saturdayMoorea = week52?.days.Samedi?.fromMoorea?.map((trip) => trip.time) ?? [];
+    assert.equal(saturdayMoorea.includes("05:45"), false);
+    assert.equal(saturdayMoorea.includes("15:00"), false);
+    const titles = (tauati?.notices ?? []).map((notice) => notice.title);
+    assert.ok(titles.some((title) => title.includes("Nouveau planning Tauati Ferry")));
+    assert.equal(titles.some((title) => isApetahiOnlyTitle(title)), false);
   });
 });
 

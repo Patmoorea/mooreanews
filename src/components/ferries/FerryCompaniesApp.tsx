@@ -87,7 +87,7 @@ export function FerryCompaniesApp() {
     const block = snapshot.companies[id];
     if (!block?.notices || block.notices.length === 0) return [];
     return block.notices.map((notice) => ({ id, name: block.name, notice }));
-  });
+  }).sort((a, b) => b.notice.dateMs - a.notice.dateMs);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-ocean-900 to-ocean-950 text-white">
@@ -313,7 +313,14 @@ function CompanyPanel({
       </div>
 
       {companyId === "tauati" ? (
-        <TauatiPanel block={block} isoDate={isoDate} todayKey={todayKey} sails={sails} />
+        <TauatiPanel
+          block={block}
+          isoDate={isoDate}
+          todayKey={todayKey}
+          weekMonday={weekMonday}
+          onWeekMonday={onWeekMonday}
+          sails={sails}
+        />
       ) : (
         <WeekPanel
           block={block}
@@ -380,6 +387,17 @@ function WeekPanel({
           })}
         </div>
       )}
+      {week.source === "posters" && (
+        <p className="text-sm text-ocean-100">
+          Cette semaine n&apos;est pas dans la base. Horaires repris de l&apos;affiche
+          officielle.
+        </p>
+      )}
+      {week.source === "mixed" && (
+        <p className="text-sm text-ocean-100">
+          Un sens manque dans la base. Ce sens est repris de l&apos;affiche officielle.
+        </p>
+      )}
       {DAY_KEYS.map((dayKey, index) => {
         const day = week.days[dayKey];
         if (!day) return null;
@@ -395,21 +413,49 @@ function WeekPanel({
           />
         );
       })}
+      {block.id === "tauati" && <LimitedNote days={Object.values(week.days)} />}
     </div>
   );
+}
+
+function LimitedNote({ days }: { days: DayDirections[] }) {
+  const hasLimited = days.some((day) =>
+    [...(day.fromTahiti ?? []), ...(day.fromMoorea ?? [])].some(
+      (trip) => trip.note === TAUATI_LIMITED_NOTE,
+    ),
+  );
+  if (!hasLimited) return null;
+  return <p className="text-xs text-ocean-200">* {TAUATI_LIMITED_NOTE}</p>;
 }
 
 function TauatiPanel({
   block,
   isoDate,
   todayKey,
+  weekMonday,
+  onWeekMonday,
   sails,
 }: {
   block: CompanyBlock;
   isoDate: string | null;
   todayKey: DayKey | null;
+  weekMonday: string | null;
+  onWeekMonday: (monday: string) => void;
   sails: UpcomingSail[];
 }) {
+  const weeks = block.weeks ?? [];
+  if (weeks.length > 0) {
+    return (
+      <WeekPanel
+        block={block}
+        isoDate={isoDate}
+        weekMonday={weekMonday}
+        onWeekMonday={onWeekMonday}
+        sails={sails}
+      />
+    );
+  }
+
   const posters = block.posters ?? [];
   const grids = tauatiGrids(posters, isoDate);
   const gridUrls = new Set(grids.map((grid) => grid.url));
@@ -629,7 +675,7 @@ function SourceLine({
         rel="noopener noreferrer"
         className="underline decoration-white/30 underline-offset-2"
       >
-        {block.id === "tauati" ? "Page horaires" : "Données du calendrier"}
+        {block.sourceLabel.startsWith("Calendrier") ? "Calendrier" : "Page horaires"}
       </a>
       {block.publicSite && block.publicSite !== block.sourceUrl && (
         <>
