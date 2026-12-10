@@ -54,11 +54,15 @@ export type DayDirections = {
   fromMoorea?: ScheduledTrip[];
 };
 
+export type WeekSource = "firebase" | "posters" | "mixed";
+
 export type WeekBlock = {
   year: number;
   isoWeek: number;
   monday: string;
   days: Partial<Record<DayKey, DayDirections>>;
+  /** Absent pour Aremiti Express et Vaeara'i : la semaine vient de leur base. */
+  source?: WeekSource;
 };
 
 export type Notice = {
@@ -131,6 +135,8 @@ export type TauatiGrid = {
 const AREMITI_DB =
   "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app";
 const VAEARAI_DB = "https://terevaupiti-default-rtdb.firebaseio.com";
+const TAUATI_DB =
+  "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app";
 const TAUATI_PAGE =
   "https://tuateaferries.com/wp-json/wp/v2/pages?slug=horaires&_fields=modified,link,content";
 const TAUATI_PUBLIC = "https://tuateaferries.com/fr/horaires/";
@@ -558,6 +564,29 @@ export function buildWeek(input: {
   };
 }
 
+function foldLabel(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+/**
+ * La base Tauati Ferry publie aussi Apetahi Express (îles Sous-le-Vent).
+ * Une annonce dont le titre cite Apetahi et pas Tauati n'est pas une info Tauati Ferry.
+ * Un titre qui cite les deux, ou aucun des deux, est conservé.
+ */
+export function isApetahiOnlyTitle(title: string): boolean {
+  const folded = foldLabel(title);
+  return folded.includes("apetahi") && !folded.includes("tauati");
+}
+
+export function readCompanyNotices(node: unknown, id: FerryCompanyId): Notice[] {
+  const notices = readActiveNotices(node);
+  if (id !== "tauati") return notices;
+  return notices.filter((notice) => !isApetahiOnlyTitle(notice.title));
+}
+
 export function readActiveNotices(node: unknown): Notice[] {
   const list = Array.isArray(node)
     ? node
@@ -840,15 +869,140 @@ async function fetchJson(url: string): Promise<unknown | undefined> {
   }
 }
 
-function weeksAround(now: Date): { year: number; isoWeek: number; monday: string }[] {
+/** Semaine en cours et les deux suivantes (Noël est couvert depuis le 10 décembre). */
+export function weeksAround(now: Date): { year: number; isoWeek: number; monday: string }[] {
   const civil = tahitiCivil(now);
   const monday = addIsoDays(civil.isoDate, -civil.mondayIndex);
-  return [0, 7].map((offset) => {
+  return [0, 7, 14].map((offset) => {
     const start = addIsoDays(monday, offset);
     const [year, month, day] = start.split("-").map(Number);
     const parts = isoWeekParts(year ?? 0, month ?? 1, day ?? 1);
     return { year: parts.isoWeekYear, isoWeek: parts.isoWeek, monday: start };
   });
+}
+
+function tripFromTauati(raw: RawTrip): ScheduledTrip | null {
+  if (typeof raw.timeBegin !== "number") return null;
+  const time = secondsToTime(raw.timeBegin);
+  if (!time) return null;
+  const trip: ScheduledTrip = { time };
+  if (typeof raw.status === "number") trip.status = raw.status;
+  const vessel = typeof raw.vessel === "string" ? raw.vessel.trim() : "";
+  if (/hydro/i.test(vessel)) trip.note = TAUATI_LIMITED_NOTE;
+  return trip;
+}
+
+/** `null` ou liste vide : le jour est publié sans trajet. */
+export function parseTauatiDay(day: unknown): ScheduledTrip[] {
+  if (day == null) return [];
+  const rows = Array.isArray(day)
+    ? day
+    : day && typeof day === "object"
+      ? "timeBegin" in day || "dateBegin" in day
+        ? [day]
+        : Object.values(day)
+      : [];
+  const trips: ScheduledTrip[] = [];
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue;
+    const trip = tripFromTauati(row as RawTrip);
+    if (trip) trips.push(trip);
+  }
+  trips.sort((a, b) => (sailMinutes(a.time) ?? 0) - (sailMinutes(b.time) ?? 0));
+  return trips;
+}
+
+/** `null` si la semaine n'est pas dans la base. Un jour `null` dans la liste vaut aucun trajet. */
+export function parseTauatiDirectionWeek(node: unknown): (ScheduledTrip[] | null)[] | null {
+  if (node == null) return null;
+  if (!Array.isArray(node)) return null;
+  const days: (ScheduledTrip[] | null)[] = [];
+  for (let index = 0; index < DAY_KEYS.length; index += 1) {
+    if (!(index in node)) {
+      days.push(null);
+      continue;
+    }
+    days.push(parseTauatiDay(node[index]));
+  }
+  return days;
+}
+
+function posterWeek(input: {
+  year: number;
+  isoWeek: number;
+  monday: string;
+  posters: Poster[];
+}): WeekBlock | null {
+  const days: Partial<Record<DayKey, DayDirections>> = {};
+  for (let index = 0; index < DAY_KEYS.length; index += 1) {
+    const dayKey = DAY_KEYS[index];
+    if (!dayKey) continue;
+    const date = addIsoDays(input.monday, index);
+    const grid = inForceTauatiGrid(input.posters, date);
+    const posterDay = grid?.days[dayKey];
+    if (!posterDay) continue;
+    days[dayKey] = {
+      fromTahiti: posterDay.fromTahiti,
+      fromMoorea: posterDay.fromMoorea,
+    };
+  }
+  if (Object.keys(days).length === 0) return null;
+  return {
+    year: input.year,
+    isoWeek: input.isoWeek,
+    monday: input.monday,
+    days,
+    source: "posters",
+  };
+}
+
+export function buildTauatiWeek(input: {
+  year: number;
+  isoWeek: number;
+  monday: string;
+  /** `/Calendar/MOZ/PPT` : Moorea → Papeete. `null` = semaine absente. */
+  mooreaToTahiti: unknown;
+  /** `/Calendar/PPT/MOZ` : Papeete → Moorea. `null` = semaine absente. */
+  tahitiToMoorea: unknown;
+  posters?: Poster[];
+}): WeekBlock | null {
+  const fromMoorea = parseTauatiDirectionWeek(input.mooreaToTahiti);
+  const fromTahiti = parseTauatiDirectionWeek(input.tahitiToMoorea);
+  const posters = input.posters ?? [];
+  if (fromMoorea == null && fromTahiti == null) {
+    return posterWeek({ ...input, posters });
+  }
+  const days: Partial<Record<DayKey, DayDirections>> = {};
+  for (let index = 0; index < DAY_KEYS.length; index += 1) {
+    const dayKey = DAY_KEYS[index];
+    if (!dayKey) continue;
+    const date = addIsoDays(input.monday, index);
+    const posterDay = inForceTauatiGrid(posters, date)?.days[dayKey];
+    const day: DayDirections = {};
+    if (fromMoorea) {
+      const slot = fromMoorea[index];
+      if (slot != null) day.fromMoorea = slot;
+    } else if (posterDay?.fromMoorea) {
+      day.fromMoorea = posterDay.fromMoorea;
+    }
+    if (fromTahiti) {
+      const slot = fromTahiti[index];
+      if (slot != null) day.fromTahiti = slot;
+    } else if (posterDay?.fromTahiti) {
+      day.fromTahiti = posterDay.fromTahiti;
+    }
+    if (day.fromMoorea || day.fromTahiti) days[dayKey] = day;
+  }
+  if (Object.keys(days).length === 0) return null;
+  const source: WeekSource =
+    fromMoorea && fromTahiti ? "firebase" : "mixed";
+  return {
+    year: input.year,
+    isoWeek: input.isoWeek,
+    monday: input.monday,
+    days,
+    source,
+  };
 }
 
 async function loadFirebaseCompany(
@@ -891,26 +1045,93 @@ async function loadFirebaseCompany(
   return block;
 }
 
-async function loadTauatiCompany(): Promise<CompanyBlock | null> {
+async function loadTauatiPosters(): Promise<{
+  posters: Poster[];
+  pageModifiedAt?: string;
+}> {
   const payload = await fetchJson(TAUATI_PAGE);
   const page = Array.isArray(payload) ? payload[0] : null;
-  if (!page || typeof page !== "object") return null;
+  if (!page || typeof page !== "object") return { posters: [] };
   const record = page as { modified?: unknown; content?: { rendered?: unknown } };
   const html =
     typeof record.content?.rendered === "string" ? record.content.rendered : "";
   const posters = extractTauatiPosters(html);
-  if (posters.length === 0) return null;
   const modified =
     typeof record.modified === "string" ? tahitiWallToIso(record.modified) : null;
+  return {
+    posters,
+    ...(modified ? { pageModifiedAt: modified } : {}),
+  };
+}
+
+async function loadTauatiCompany(now: Date): Promise<CompanyBlock | null> {
+  const weeks = weeksAround(now);
+  const [fetchedWeeks, noticesRaw, posterFile] = await Promise.all([
+    Promise.all(
+      weeks.map(async (week) => {
+        const [mooreaToTahiti, tahitiToMoorea] = await Promise.all([
+          fetchJson(
+            `${TAUATI_DB}/Calendar/MOZ/PPT/${week.year}/${week.isoWeek}.json`,
+          ),
+          fetchJson(
+            `${TAUATI_DB}/Calendar/PPT/MOZ/${week.year}/${week.isoWeek}.json`,
+          ),
+        ]);
+        return { week, mooreaToTahiti, tahitiToMoorea };
+      }),
+    ),
+    fetchJson(`${TAUATI_DB}/notifications.json`),
+    loadTauatiPosters(),
+  ]);
+
+  const built: WeekBlock[] = [];
+  let databaseFailed = false;
+  for (const item of fetchedWeeks) {
+    if (item.mooreaToTahiti === undefined || item.tahitiToMoorea === undefined) {
+      databaseFailed = true;
+      continue;
+    }
+    const week = buildTauatiWeek({
+      ...item.week,
+      mooreaToTahiti: item.mooreaToTahiti,
+      tahitiToMoorea: item.tahitiToMoorea,
+      posters: posterFile.posters,
+    });
+    if (week) built.push(week);
+  }
+  if (built.length === 0 && databaseFailed && posterFile.posters.length > 0) {
+    for (const week of weeks) {
+      const fallback = buildTauatiWeek({
+        ...week,
+        mooreaToTahiti: null,
+        tahitiToMoorea: null,
+        posters: posterFile.posters,
+      });
+      if (fallback) built.push(fallback);
+    }
+  }
+  if (built.length === 0 && posterFile.posters.length === 0) return null;
+
+  const fromDatabase = built.some((week) => week.source !== "posters");
+  const needsPosters = built.some((week) => week.source !== "firebase");
   const block: CompanyBlock = {
     id: "tauati",
     name: FERRY_COMPANY_NAMES.tauati,
-    sourceUrl: TAUATI_PUBLIC,
-    sourceLabel: "Page officielle des horaires",
+    sourceUrl: fromDatabase ? TAUATI_DB : TAUATI_PUBLIC,
+    sourceLabel: fromDatabase
+      ? "Calendrier public Tauati Ferry"
+      : "Page officielle des horaires",
+    publicSite: TAUATI_PUBLIC,
     fetchedAt: new Date().toISOString(),
-    posters,
+    weeks: built,
   };
-  if (modified) block.pageModifiedAt = modified;
+  if (needsPosters && posterFile.posters.length > 0) block.posters = posterFile.posters;
+  if (!fromDatabase && posterFile.pageModifiedAt) {
+    block.pageModifiedAt = posterFile.pageModifiedAt;
+  }
+  if (noticesRaw !== undefined) {
+    block.notices = readCompanyNotices(noticesRaw, "tauati");
+  }
   return block;
 }
 
@@ -920,7 +1141,7 @@ export async function loadCompanyBlocks(
   const [aremiti, vaearai, tauati] = await Promise.all([
     loadFirebaseCompany("aremiti", now),
     loadFirebaseCompany("vaearai", now),
-    loadTauatiCompany(),
+    loadTauatiCompany(now),
   ]);
   const blocks: Partial<Record<FerryCompanyId, CompanyBlock>> = {};
   if (aremiti) blocks.aremiti = aremiti;
