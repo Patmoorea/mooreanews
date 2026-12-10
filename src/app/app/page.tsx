@@ -51,7 +51,7 @@ export default async function AppPage() {
 
         {/* Ferries */}
         <AppCard
-          href={`${base}/#en-direct`}
+          href="/app/ferries"
           icon={<Ship size={20} className="text-lagon-300" />}
           title="Prochains ferries"
         >

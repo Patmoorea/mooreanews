@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
@@ -48,6 +49,13 @@ export default function HorairesFerryPage() {
       />
       <Container className="space-y-8 py-10 sm:py-14">
         <FerryNextBanner />
+        <p className="text-sm text-ocean-700">
+          <Link href="/app/ferries" className="font-semibold text-lagon-700 hover:underline">
+            Appli ferries
+          </Link>
+          {" "}
+          — prochains départs, horaires des trois compagnies et annonces, à l&apos;heure de Tahiti.
+        </p>
         <FerryScheduleTables />
       </Container>
     </>

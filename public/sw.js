@@ -1,7 +1,7 @@
 /* Service worker MooreaNews — cache shell + APIs utilitaires */
 
-const CACHE = "mooreanews-v2";
-const PRECACHE = ["/", "/app", "/manifest.webmanifest", "/brand/logo.png"];
+const CACHE = "mooreanews-v3";
+const PRECACHE = ["/", "/app", "/app/ferries", "/manifest.webmanifest", "/brand/logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

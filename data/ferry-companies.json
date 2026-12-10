@@ -1,0 +1,1940 @@
+{
+  "generatedAt": "2026-12-10T18:13:30.815Z",
+  "companies": {
+    "aremiti": {
+      "id": "aremiti",
+      "name": "Aremiti Express",
+      "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
+      "sourceLabel": "Calendrier public Aremiti Express",
+      "publicSite": "https://www.aremiti.pf",
+      "fetchedAt": "2026-12-10T18:13:30.030Z",
+      "weeks": [
+        {
+          "year": 2026,
+          "isoWeek": 50,
+          "monday": "2026-12-07",
+          "days": {
+            "Lundi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Mardi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Mercredi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-5v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 3,
+                  "vessel": "Aremiti 6-4V"
+                },
+                {
+                  "time": "14:25",
+                  "status": 3,
+                  "vessel": "Aremiti 6-4V"
+                },
+                {
+                  "time": "16:10",
+                  "status": 3,
+                  "vessel": "Aremiti 6-2v"
+                },
+                {
+                  "time": "17:50",
+                  "status": 3,
+                  "vessel": "Aremiti 6-3v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 3,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 3,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-4V"
+                },
+                {
+                  "time": "09:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ]
+            },
+            "Jeudi": {
+              "fromTahiti": [
+                {
+                  "time": "05:40",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-5v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-4V"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-4V"
+                },
+                {
+                  "time": "16:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "17:50",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 3,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "06:30",
+                  "status": 3,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ]
+            },
+            "Vendredi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:45",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ]
+            },
+            "Samedi": {
+              "fromTahiti": [
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "09:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "18:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "06:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Dimanche": {
+              "fromTahiti": [
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "09:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "19:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "06:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "18:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "year": 2026,
+          "isoWeek": 51,
+          "monday": "2026-12-14",
+          "days": {
+            "Lundi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-1v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Mardi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Mercredi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Jeudi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Vendredi": {
+              "fromTahiti": [
+                {
+                  "time": "05:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "15:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-3v"
+                },
+                {
+                  "time": "17:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:10",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "06:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "09:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:45",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                },
+                {
+                  "time": "16:30",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 6-6v"
+                }
+              ]
+            },
+            "Samedi": {
+              "fromTahiti": [
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "09:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "18:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "06:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "10:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "13:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:25",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            },
+            "Dimanche": {
+              "fromTahiti": [
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "09:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "12:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "15:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "17:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "19:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "06:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "08:00",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "11:35",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "14:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "16:15",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                },
+                {
+                  "time": "18:10",
+                  "status": 0,
+                  "vessel": "Aremiti 5-26v"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "notices": [
+        {
+          "title": "📢 INFO HORAIRES – ARRÊT TECHNIQUE AREMITI 5 🚢",
+          "text": "🌺 Ia ora na chers passagers et abonnés !\n\nPour rappel l’AREMITI 5 sera en arrêt technique à compter de demain mercredi 9 décembre, après son premier aller-retour. 🔧\n\n🔄 L’AREMITI 6 prendra le relais pour assurer les rotations entre Tahiti et Moorea.\n\n📅 MERCREDI 9 DÉCEMBRE\n\n🔴 15h30 PPT : annulé\n\n🕒 16h25 PPT : avancé à 16h10\n\n🕒 17h15 MOZ : avancé à 17h00\n\n🕒 17h30 PPT : décalé à 17h50\n\n📅 JEUDI 10 DÉCEMBRE\n\n🕒 05h10 MOZ : avancé à 05h00\n\n🕒 05h15 PPT : décalé à 05h40\n\n🕒 06h15 MOZ : décalé à 06h30\n\n🔴 06h10 PPT : annulé\n\n🔴 07h00 MOZ : annulé\n\n🔴 15h30 PPT : annulé\n\n🕒 16h25 PPT : avancé à 16h10\n\n🕒 17h15 MOZ : avancé à 17h00\n\n🕒 17h30 PPT : décalé à 17h50\n\n📲 Retrouvez les horaires actualisés sur notre application AREMITI et sur notre site internet.\n\n💛 Merci pour votre compréhension et votre fidélité.\n\n🌺 Mauruuru roa et belles traversées à tous !",
+          "dateMs": 1796790177114
+        }
+      ]
+    },
+    "tauati": {
+      "id": "tauati",
+      "name": "Tauati Ferry",
+      "sourceUrl": "https://tuateaferries.com/fr/horaires/",
+      "sourceLabel": "Page officielle des horaires",
+      "fetchedAt": "2026-12-10T18:13:30.815Z",
+      "posters": [
+        {
+          "label": "Horaires habituels",
+          "url": "https://tuateaferries.com/app/uploads/2026/01/Horaires-Tauati-9-Fev.jpg"
+        },
+        {
+          "label": "A partir du 14 Décembre",
+          "url": "https://tuateaferries.com/app/uploads/2026/12/Horaires-TF-14-dec.jpg"
+        }
+      ],
+      "pageModifiedAt": "2026-12-09T09:36:15-10:00"
+    },
+    "vaearai": {
+      "id": "vaearai",
+      "name": "Vaeara'i",
+      "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
+      "sourceLabel": "Calendrier public Vaeara'i",
+      "publicSite": "https://www.vaearai.pf",
+      "fetchedAt": "2026-12-10T18:13:29.675Z",
+      "weeks": [
+        {
+          "year": 2026,
+          "isoWeek": 50,
+          "monday": "2026-12-07",
+          "days": {
+            "Lundi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "09:45",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 3,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 3,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "13:30",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Mardi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 3,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Mercredi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 3,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 3,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Jeudi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Vendredi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "18:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Samedi": {
+              "fromTahiti": [],
+              "fromMoorea": [
+                {
+                  "time": "20:25",
+                  "status": 0,
+                  "vessel": "VAEARAI PPT_HHN"
+                }
+              ]
+            },
+            "Dimanche": {
+              "fromTahiti": [
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "16:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "18:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "15:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "year": 2026,
+          "isoWeek": 51,
+          "monday": "2026-12-14",
+          "days": {
+            "Lundi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Mardi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Mercredi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Jeudi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI MOZ0"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Vendredi": {
+              "fromTahiti": [
+                {
+                  "time": "06:10",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "09:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "12:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "14:35",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:00",
+                  "status": 0,
+                  "vessel": "VAEARAI 5h"
+                },
+                {
+                  "time": "07:50",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "11:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "18:15",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            },
+            "Samedi": {
+              "fromTahiti": [],
+              "fromMoorea": []
+            },
+            "Dimanche": {
+              "fromTahiti": [
+                {
+                  "time": "07:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "13:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "16:05",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "18:45",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ],
+              "fromMoorea": [
+                {
+                  "time": "05:30",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "08:20",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "15:00",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                },
+                {
+                  "time": "17:40",
+                  "status": 0,
+                  "vessel": "VAEARAI"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "notices": [
+        {
+          "title": "⛴️ Cartes DGEE : recharges ouvertes 🪪",
+          "text": "La recharge des cartes DGEE pour le mois de décembre est ouverte dès aujourd'hui et jusqu'au 15 décembre.\nDisponible aux :\n📍 Guichets ;\n💬 Messenger ;\n📩 E-mail ;\n📲 Téléphone.",
+          "dateMs": 1795567596013
+        }
+      ]
+    }
+  }
+}
