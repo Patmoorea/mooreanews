@@ -1,14 +1,17 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ferryBookingUrl } from "@/lib/constants";
+import { displayedWeek, displayedWeekAnchor, type DisplayDay } from "@/lib/aremiti-schedule";
 import {
   DAY_KEYS,
   directionTitle,
-  scheduleCompanies,
-  weekSchedule,
   type Crossing,
   type DayKey,
   type Direction,
 } from "@/lib/ferry-schedule";
+import { FerryDisruptionBadge } from "@/components/ferries/FerryDisruption";
 import { FerryDayBadge, FerryNextHint } from "@/components/ferries/FerryLive";
 import { FerrySourceNote } from "@/components/ferries/FerrySourceNote";
 
@@ -19,8 +22,16 @@ const COMPANY_LINKS: { label: string; company: string }[] = [
 ];
 
 export function FerryScheduleTables() {
-  const days = weekSchedule();
-  const companies = scheduleCompanies();
+  const [days, setDays] = useState<DisplayDay[]>(() => displayedWeekAnchor());
+  useEffect(() => {
+    const update = () => setDays(displayedWeek(new Date()));
+    update();
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const companies = [...new Set(days.flatMap((day) =>
+    [...day.fromMoorea, ...day.fromTahiti].map((row) => row.companyLabel),
+  ))].sort((a, b) => a.localeCompare(b, "fr"));
 
   return (
     <div className="space-y-8">
@@ -64,6 +75,9 @@ export function FerryScheduleTables() {
         >
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <h2 className="font-display text-2xl text-ocean-950">{day.dayKey}</h2>
+            {day.dateLabel ? (
+              <span className="text-sm font-medium text-ocean-600">{day.dateLabel}</span>
+            ) : null}
             <FerryDayBadge dayKey={day.dayKey} />
           </div>
           <div className="grid gap-6 md:grid-cols-2">
@@ -133,13 +147,16 @@ function DirectionTable({
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rows.map((row, index) => (
                 <tr
-                  key={`${row.time}-${row.company}`}
+                  key={`${row.time}-${row.company}-${index}`}
                   className="border-b border-ocean-50 last:border-0"
                 >
                   <td className="py-2 pr-3 font-bold tabular-nums text-ocean-950">
-                    {row.time}
+                    <span className={row.disruption === "cancelled" ? "line-through" : undefined}>
+                      {row.time}
+                    </span>
+                    <FerryDisruptionBadge disruption={row.disruption} />
                     <FerryNextHint
                       dayKey={dayKey}
                       direction={direction}

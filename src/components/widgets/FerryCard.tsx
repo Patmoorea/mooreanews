@@ -8,6 +8,7 @@ import {
   formatMinutesUntil,
   type TimedCrossing,
 } from "@/lib/ferry-schedule";
+import { FerryDisruptionBadge } from "@/components/ferries/FerryDisruption";
 import { useFerryLive } from "@/components/ferries/FerryLive";
 import { FerrySourceNote } from "@/components/ferries/FerrySourceNote";
 
@@ -106,13 +107,24 @@ function FerryDirection({
 function DepartureRow({ departure }: { departure: TimedCrossing }) {
   return (
     <div className="grid grid-cols-[4.25rem_minmax(0,1fr)_1.75rem] items-center gap-x-2 rounded-lg bg-white/80 px-2 py-1.5">
-      <span className="font-bold tabular-nums text-ocean-950">{departure.time}</span>
+      <span
+        className={`font-bold tabular-nums text-ocean-950${
+          departure.disruption === "cancelled" ? " line-through" : ""
+        }`}
+      >
+        {departure.time}
+      </span>
       <span className="min-w-0">
         <span className="block truncate text-xs font-medium text-ocean-800" title={departure.company}>
           {departure.companyLabel}
         </span>
         <span className="block text-[11px] text-ocean-600">
-          {formatMinutesUntil(departure.minutesUntil)}
+          {departure.disruption === "cancelled"
+            ? "Annulé"
+            : formatMinutesUntil(departure.minutesUntil)}
+          {departure.disruption && departure.disruption !== "cancelled" ? (
+            <FerryDisruptionBadge disruption={departure.disruption} />
+          ) : null}
         </span>
       </span>
       <a

@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ferries-schedules.json data/ferries-schedules.meta.json
+          git add data/ferries-schedules.json data/ferries-schedules.meta.json data/aremiti-schedules.json
           if git diff --cached --quiet; then
             echo "The.json inchangé"
             exit 0

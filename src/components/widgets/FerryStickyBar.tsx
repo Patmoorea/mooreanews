@@ -14,8 +14,8 @@ export function FerryStickyBar() {
 
   if (dismissed || !data || pathname === "/horaires-ferry") return null;
 
-  const moorea = data.fromMoorea[0];
-  const tahiti = data.fromTahiti[0];
+  const moorea = data.fromMoorea.find((row) => row.disruption !== "cancelled") ?? data.fromMoorea[0];
+  const tahiti = data.fromTahiti.find((row) => row.disruption !== "cancelled") ?? data.fromTahiti[0];
   if (!moorea && !tahiti) return null;
 
   const next = moorea ?? tahiti;
@@ -35,14 +35,18 @@ export function FerryStickyBar() {
                 <p className="truncate">
                   <span className="text-ocean-300">M→P</span>{" "}
                   <strong>{moorea.companyLabel}</strong> {moorea.time}
-                  <span className="text-ocean-300 ml-1">({moorea.minutesUntil}m)</span>
+                  <span className="text-ocean-300 ml-1">
+                    ({moorea.disruption === "cancelled" ? "annulé" : `${moorea.minutesUntil}m`})
+                  </span>
                 </p>
               )}
               {tahiti && (
                 <p className="truncate mt-0.5">
                   <span className="text-ocean-300">P→M</span>{" "}
                   <strong>{tahiti.companyLabel}</strong> {tahiti.time}
-                  <span className="text-ocean-300 ml-1">({tahiti.minutesUntil}m)</span>
+                  <span className="text-ocean-300 ml-1">
+                    ({tahiti.disruption === "cancelled" ? "annulé" : `${tahiti.minutesUntil}m`})
+                  </span>
                 </p>
               )}
             </div>

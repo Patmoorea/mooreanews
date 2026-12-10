@@ -98,3 +98,6 @@ mkdirSync(dirname(META_PATH), { recursive: true });
 writeFileSync(META_PATH, `${JSON.stringify(meta, null, 2)}\n`);
 console.log(`écrit ${JSON_PATH}`);
 console.log(`écrit ${META_PATH} ${meta.fetchedAt}`);
+
+const { writeAremitiSnapshot } = await import("./sync-aremiti-schedules.mjs");
+await writeAremitiSnapshot();

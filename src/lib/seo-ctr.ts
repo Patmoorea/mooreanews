@@ -29,7 +29,7 @@ export const HOSPITAL_AFAREAITU_DESCRIPTION =
 export const FERRY_SCHEDULE_TITLE =
   "Horaires ferry Tahiti Moorea : Aremiti Express";
 export const FERRY_SCHEDULE_DESCRIPTION =
-  "Horaires ferry Tahiti Moorea : Aremiti Express, Tauati Ferry et Vaeara'i, Papeete–Vaiare, les deux sens, toute la semaine. Source : horaires-tahiti.com.";
+  "Horaires ferry Tahiti Moorea : Aremiti Express (base Aremiti), Tauati Ferry et Vaeara'i (horaires-tahiti.com). Papeete–Vaiare, deux sens, toute la semaine.";
 
 export const BUS_TITLE = "Horaires bus Moorea 2026 : lignes, tarifs, arrêts";
 export const BUS_DESCRIPTION =

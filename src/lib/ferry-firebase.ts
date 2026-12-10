@@ -4,6 +4,7 @@
  */
 
 import type { Departure } from "@/lib/ferries";
+import { tahitiCalendar } from "@/lib/ferry-day-index";
 import {
   ferryStatusFromFirebaseCode,
 } from "@/lib/ferry-live-status";
@@ -23,63 +24,22 @@ type FirebaseTrip = {
   day?: number;
 };
 
-function tahitiParts(now = new Date()): {
-  year: number;
-  month: number;
-  day: number;
-  jsDay: number;
-  nowMin: number;
-  isoWeek: number;
-  mondayIndex: number;
-} {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Pacific/Tahiti",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(now);
-
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "0";
-  const weekday = get("weekday");
-  const jsDayMap: Record<string, number> = {
-    Sun: 0,
-    Mon: 1,
-    Tue: 2,
-    Wed: 3,
-    Thu: 4,
-    Fri: 5,
-    Sat: 6,
-  };
-  const jsDay = jsDayMap[weekday] ?? 0;
-  const hour = Number(get("hour"));
-  const minute = Number(get("minute"));
-  const year = Number(get("year"));
-  const month = Number(get("month"));
-  const day = Number(get("day"));
-
-  const isoWeek = isoWeekNumber(year, month, day);
-
+/**
+ * URLs du jour Aremiti. Le segment de jour est lundi = 0 … dimanche = 6,
+ * le même index que Vaeara'i (`vaearaiDayIndex`).
+ */
+export function aremitiDayUrls(now = new Date()): { toMoorea: string; toTahiti: string } {
+  const cal = tahitiCalendar(now);
+  const root = `${AREMITI_DB}/Calendar/${cal.isoYear}/${cal.isoWeek}`;
   return {
-    year,
-    month,
-    day,
-    jsDay,
-    nowMin: hour * 60 + minute,
-    isoWeek,
-    mondayIndex: (jsDay + 6) % 7,
+    toMoorea: `${root}/MOZ/${cal.dayIndex}.json`,
+    toTahiti: `${root}/PPT/${cal.dayIndex}.json`,
   };
 }
 
-function isoWeekNumber(year: number, month: number, day: number): number {
-  const d = new Date(Date.UTC(year, month - 1, day));
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+/** Vaeara'i range sa semaine dans le même ordre que Aremiti (lundi = 0). */
+export function vaearaiDayIndex(now = new Date()): number {
+  return tahitiCalendar(now).dayIndex;
 }
 
 function formatTimeFR(secondsFromMidnight: number): string {
@@ -168,16 +128,12 @@ async function fetchAremitiToday(mode: FerryFetchMode): Promise<{
   fromMoorea: Departure[];
   fromTahiti: Departure[];
 }> {
-  const { year, isoWeek, jsDay, nowMin } = tahitiParts();
+  const now = new Date();
+  const { nowMin } = tahitiCalendar(now);
+  const urls = aremitiDayUrls(now);
   const [toMoorea, toTahiti] = await Promise.all([
-    fetchJson<Record<string, FirebaseTrip>>(
-      `${AREMITI_DB}/Calendar/${year}/${isoWeek}/MOZ/${jsDay}.json`,
-      mode,
-    ),
-    fetchJson<Record<string, FirebaseTrip>>(
-      `${AREMITI_DB}/Calendar/${year}/${isoWeek}/PPT/${jsDay}.json`,
-      mode,
-    ),
+    fetchJson<Record<string, FirebaseTrip>>(urls.toMoorea, mode),
+    fetchJson<Record<string, FirebaseTrip>>(urls.toTahiti, mode),
   ]);
 
   const fromTahiti: Departure[] = [];
@@ -205,27 +161,29 @@ async function fetchVaearaiToday(mode: FerryFetchMode): Promise<{
   fromMoorea: Departure[];
   fromTahiti: Departure[];
 }> {
-  const { year, isoWeek, mondayIndex, nowMin } = tahitiParts();
+  const now = new Date();
+  const cal = tahitiCalendar(now);
+  const dayIndex = vaearaiDayIndex(now);
   const [mozWeek, pptWeek] = await Promise.all([
-    fetchJson<unknown>(`${VAEARAI_DB}/Calendar/${year}/${isoWeek}/MOZ.json`, mode),
-    fetchJson<unknown>(`${VAEARAI_DB}/Calendar/${year}/${isoWeek}/PPT.json`, mode),
+    fetchJson<unknown>(`${VAEARAI_DB}/Calendar/${cal.isoYear}/${cal.isoWeek}/MOZ.json`, mode),
+    fetchJson<unknown>(`${VAEARAI_DB}/Calendar/${cal.isoYear}/${cal.isoWeek}/PPT.json`, mode),
   ]);
 
-  const mozDay = Array.isArray(mozWeek) ? mozWeek[mondayIndex] : null;
-  const pptDay = Array.isArray(pptWeek) ? pptWeek[mondayIndex] : null;
+  const mozDay = Array.isArray(mozWeek) ? mozWeek[dayIndex] : null;
+  const pptDay = Array.isArray(pptWeek) ? pptWeek[dayIndex] : null;
 
   const fromTahiti: Departure[] = [];
   const fromMoorea: Departure[] = [];
 
   for (const trip of collectTrips(mozDay)) {
     if (trip.origin === "PPT" && trip.destination === "MOZ") {
-      const d = tripToDeparture(trip, "Vaeara'i", nowMin);
+      const d = tripToDeparture(trip, "Vaeara'i", cal.nowMin);
       if (d) fromTahiti.push(d);
     }
   }
   for (const trip of collectTrips(pptDay)) {
     if (trip.origin === "MOZ" && trip.destination === "PPT") {
-      const d = tripToDeparture(trip, "Vaeara'i", nowMin);
+      const d = tripToDeparture(trip, "Vaeara'i", cal.nowMin);
       if (d) fromMoorea.push(d);
     }
   }
