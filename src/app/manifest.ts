@@ -26,8 +26,9 @@ export default function manifest(): MetadataRoute.Manifest {
         url: "/alertes",
       },
       {
-        name: "Ferries",
-        url: "/#en-direct",
+        name: "Ferries Tahiti–Moorea",
+        url: "/app/ferries",
+        description: "Aremiti Express, Tauati Ferry et Vaeara'i",
       },
     ],
     icons: [
