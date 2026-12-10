@@ -1,6 +1,8 @@
 /**
  * Statut live des traversées (Firebase Aremiti / Vaeara'i).
- * Codes observés sur les apps officielles — affichage prudent si inconnu.
+ * Au 10 décembre 2026, tous les départs déjà passés sont en statut 3
+ * et les départs à venir en statut 0 : 3 veut dire « effectué », pas « retard ».
+ * 4, 5 et 99 restent les codes d'annulation. 1 = retard, 2 = embarquement.
  */
 
 export type FerryLiveStatus = "on_time" | "boarding" | "delayed" | "cancelled";
@@ -10,9 +12,10 @@ export function ferryStatusFromFirebaseCode(
 ): FerryLiveStatus | null {
   if (status == null || Number.isNaN(status)) return null;
   if (status === 4 || status === 5 || status === 99) return "cancelled";
-  if (status === 3 || status === 1) return "delayed";
+  if (status === 1) return "delayed";
   if (status === 2) return "boarding";
   if (status === 0) return "on_time";
+  if (status === 3) return null;
   return null;
 }
 

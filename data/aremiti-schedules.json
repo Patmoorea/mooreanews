@@ -1,0 +1,998 @@
+{
+  "ok": true,
+  "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
+  "fetchedAt": "2026-12-10T18:02:33.348Z",
+  "anchorWeek": "2026-W50",
+  "weeks": {
+    "2026-W50": {
+      "Lundi": {
+        "date": "2026-12-07",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 3
+          },
+          {
+            "time": "06:10",
+            "status": 3
+          },
+          {
+            "time": "08:00",
+            "status": 3
+          },
+          {
+            "time": "10:30",
+            "status": 3
+          },
+          {
+            "time": "12:25",
+            "status": 3
+          },
+          {
+            "time": "14:25",
+            "status": 3
+          },
+          {
+            "time": "15:30",
+            "status": 3
+          },
+          {
+            "time": "16:25",
+            "status": 3
+          },
+          {
+            "time": "17:30",
+            "status": 3
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 3
+          },
+          {
+            "time": "06:15",
+            "status": 3
+          },
+          {
+            "time": "07:00",
+            "status": 3
+          },
+          {
+            "time": "09:00",
+            "status": 3
+          },
+          {
+            "time": "11:35",
+            "status": 3
+          },
+          {
+            "time": "13:25",
+            "status": 3
+          },
+          {
+            "time": "15:25",
+            "status": 3
+          },
+          {
+            "time": "16:15",
+            "status": 3
+          },
+          {
+            "time": "17:15",
+            "status": 3
+          }
+        ]
+      },
+      "Mardi": {
+        "date": "2026-12-08",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 3
+          },
+          {
+            "time": "06:10",
+            "status": 3
+          },
+          {
+            "time": "08:00",
+            "status": 3
+          },
+          {
+            "time": "10:30",
+            "status": 3
+          },
+          {
+            "time": "12:25",
+            "status": 3
+          },
+          {
+            "time": "14:25",
+            "status": 3
+          },
+          {
+            "time": "15:30",
+            "status": 3
+          },
+          {
+            "time": "16:25",
+            "status": 3
+          },
+          {
+            "time": "17:30",
+            "status": 3
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 3
+          },
+          {
+            "time": "06:15",
+            "status": 3
+          },
+          {
+            "time": "07:00",
+            "status": 3
+          },
+          {
+            "time": "09:00",
+            "status": 3
+          },
+          {
+            "time": "11:35",
+            "status": 3
+          },
+          {
+            "time": "13:25",
+            "status": 3
+          },
+          {
+            "time": "15:25",
+            "status": 3
+          },
+          {
+            "time": "16:15",
+            "status": 3
+          },
+          {
+            "time": "17:15",
+            "status": 3
+          }
+        ]
+      },
+      "Mercredi": {
+        "date": "2026-12-09",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 3
+          },
+          {
+            "time": "06:10",
+            "status": 3
+          },
+          {
+            "time": "08:00",
+            "status": 3
+          },
+          {
+            "time": "10:30",
+            "status": 3
+          },
+          {
+            "time": "12:25",
+            "status": 3
+          },
+          {
+            "time": "14:25",
+            "status": 3
+          },
+          {
+            "time": "16:10",
+            "status": 3
+          },
+          {
+            "time": "17:50",
+            "status": 3
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 3
+          },
+          {
+            "time": "06:15",
+            "status": 3
+          },
+          {
+            "time": "07:00",
+            "status": 3
+          },
+          {
+            "time": "09:00",
+            "status": 3
+          },
+          {
+            "time": "11:35",
+            "status": 3
+          },
+          {
+            "time": "13:25",
+            "status": 3
+          },
+          {
+            "time": "15:25",
+            "status": 3
+          },
+          {
+            "time": "17:00",
+            "status": 3
+          }
+        ]
+      },
+      "Jeudi": {
+        "date": "2026-12-10",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:40",
+            "status": 3
+          },
+          {
+            "time": "08:00",
+            "status": 3
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "16:10",
+            "status": 0
+          },
+          {
+            "time": "17:50",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:00",
+            "status": 3
+          },
+          {
+            "time": "06:30",
+            "status": 3
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "17:00",
+            "status": 0
+          }
+        ]
+      },
+      "Vendredi": {
+        "date": "2026-12-11",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:35",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:45",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:30",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Samedi": {
+        "date": "2026-12-12",
+        "TahitiVersMoorea": [
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:15",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "18:25",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "06:00",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:15",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "17:25",
+            "status": 0
+          }
+        ]
+      },
+      "Dimanche": {
+        "date": "2026-12-13",
+        "TahitiVersMoorea": [
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:15",
+            "status": 0
+          },
+          {
+            "time": "12:35",
+            "status": 0
+          },
+          {
+            "time": "15:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          },
+          {
+            "time": "19:00",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "06:00",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "14:15",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "18:10",
+            "status": 0
+          }
+        ]
+      }
+    },
+    "2026-W51": {
+      "Lundi": {
+        "date": "2026-12-14",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Mardi": {
+        "date": "2026-12-15",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Mercredi": {
+        "date": "2026-12-16",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Jeudi": {
+        "date": "2026-12-17",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Vendredi": {
+        "date": "2026-12-18",
+        "TahitiVersMoorea": [
+          {
+            "time": "05:15",
+            "status": 0
+          },
+          {
+            "time": "06:10",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:30",
+            "status": 0
+          },
+          {
+            "time": "12:35",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "15:30",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "17:30",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "05:10",
+            "status": 0
+          },
+          {
+            "time": "06:15",
+            "status": 0
+          },
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "13:45",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "16:30",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          }
+        ]
+      },
+      "Samedi": {
+        "date": "2026-12-19",
+        "TahitiVersMoorea": [
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:15",
+            "status": 0
+          },
+          {
+            "time": "12:25",
+            "status": 0
+          },
+          {
+            "time": "14:25",
+            "status": 0
+          },
+          {
+            "time": "16:25",
+            "status": 0
+          },
+          {
+            "time": "18:25",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "06:00",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "10:15",
+            "status": 0
+          },
+          {
+            "time": "13:25",
+            "status": 0
+          },
+          {
+            "time": "15:25",
+            "status": 0
+          },
+          {
+            "time": "17:25",
+            "status": 0
+          }
+        ]
+      },
+      "Dimanche": {
+        "date": "2026-12-20",
+        "TahitiVersMoorea": [
+          {
+            "time": "07:00",
+            "status": 0
+          },
+          {
+            "time": "09:15",
+            "status": 0
+          },
+          {
+            "time": "12:35",
+            "status": 0
+          },
+          {
+            "time": "15:15",
+            "status": 0
+          },
+          {
+            "time": "17:15",
+            "status": 0
+          },
+          {
+            "time": "19:00",
+            "status": 0
+          }
+        ],
+        "MooreaVersTahiti": [
+          {
+            "time": "06:00",
+            "status": 0
+          },
+          {
+            "time": "08:00",
+            "status": 0
+          },
+          {
+            "time": "11:35",
+            "status": 0
+          },
+          {
+            "time": "14:15",
+            "status": 0
+          },
+          {
+            "time": "16:15",
+            "status": 0
+          },
+          {
+            "time": "18:10",
+            "status": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -2,8 +2,8 @@
  * Appli ferries : Aremiti Express, Tauati Ferry, Vaeara'i.
  *
  * Les calendriers Aremiti et Vaeara'i sont lus sur leurs bases publiques.
- * Le jour 0 est le lundi (vérifié le 10 décembre 2026 : la clé 3 est le jeudi).
- * Ce module ne modifie pas `ferry-firebase.ts`.
+ * L'index de jour est celui de `ferry-day-index` (lundi = 0), le même que
+ * l'accueil et /horaires-ferry. Ce module ne remplace pas ce relevé.
  *
  * Le code 3 n'est pas affiché comme un retard : le 10 décembre 2026, toutes les
  * traversées déjà passées étaient en code 3 et toutes les traversées à venir
@@ -12,6 +12,8 @@
  * Tauati Ferry publie ses horaires en images. Une grille chiffrée n'est
  * utilisée que si l'URL de l'affiche est encore celle lue le 10 décembre 2026.
  */
+
+import { isoWeekOf, tahitiCalendar } from "./ferry-day-index.ts";
 
 export const DAY_KEYS = [
   "Lundi",
@@ -132,26 +134,6 @@ const VAEARAI_DB = "https://terevaupiti-default-rtdb.firebaseio.com";
 const TAUATI_PAGE =
   "https://tuateaferries.com/wp-json/wp/v2/pages?slug=horaires&_fields=modified,link,content";
 const TAUATI_PUBLIC = "https://tuateaferries.com/fr/horaires/";
-
-const WEEKDAY_FROM_EN: Record<string, DayKey> = {
-  Mon: "Lundi",
-  Tue: "Mardi",
-  Wed: "Mercredi",
-  Thu: "Jeudi",
-  Fri: "Vendredi",
-  Sat: "Samedi",
-  Sun: "Dimanche",
-};
-
-const JS_DAY_FROM_EN: Record<string, number> = {
-  Sun: 0,
-  Mon: 1,
-  Tue: 2,
-  Wed: 3,
-  Thu: 4,
-  Fri: 5,
-  Sat: 6,
-};
 
 /** Mention imprimée sur les affiches Tauati Ferry, réservée aux horaires marqués *. */
 export const TAUATI_LIMITED_NOTE =
@@ -404,52 +386,24 @@ export function isoWeekParts(
   month: number,
   day: number,
 ): { isoWeek: number; isoWeekYear: number } {
-  const date = new Date(Date.UTC(year, month - 1, day));
-  const dayNum = date.getUTCDay() || 7;
-  date.setUTCDate(date.getUTCDate() + 4 - dayNum);
-  const isoWeekYear = date.getUTCFullYear();
-  const yearStart = new Date(Date.UTC(isoWeekYear, 0, 1));
-  const isoWeek = Math.ceil(
-    ((date.getTime() - yearStart.getTime()) / 86400000 + 1) / 7,
-  );
-  return { isoWeek, isoWeekYear };
+  const { isoYear, isoWeek } = isoWeekOf(year, month, day);
+  return { isoWeek, isoWeekYear: isoYear };
 }
 
 export function tahitiCivil(now = new Date()): TahitiCivil {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Pacific/Tahiti",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const get = (type: string) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-  let hour = Number(get("hour"));
-  const minute = Number(get("minute"));
-  if (!Number.isFinite(hour) || hour === 24) hour = 0;
-  const year = Number(get("year"));
-  const month = Number(get("month"));
-  const day = Number(get("day"));
-  const weekday = get("weekday").slice(0, 3);
-  const dayKey = WEEKDAY_FROM_EN[weekday] ?? "Lundi";
-  const jsDay = JS_DAY_FROM_EN[weekday] ?? 1;
-  const mondayIndex = (jsDay + 6) % 7;
-  const { isoWeek, isoWeekYear } = isoWeekParts(year, month, day);
-  const isoDate = `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const cal = tahitiCalendar(now);
+  const dayKey = DAY_KEYS[cal.dayIndex] ?? "Lundi";
+  const isoDate = `${String(cal.year).padStart(4, "0")}-${String(cal.month).padStart(2, "0")}-${String(cal.day).padStart(2, "0")}`;
   return {
-    year,
-    month,
-    day,
+    year: cal.year,
+    month: cal.month,
+    day: cal.day,
     isoDate,
     dayKey,
-    mondayIndex,
-    isoWeek,
-    isoWeekYear,
-    nowMin: hour * 60 + (Number.isFinite(minute) ? minute : 0),
+    mondayIndex: cal.dayIndex,
+    isoWeek: cal.isoWeek,
+    isoWeekYear: cal.isoYear,
+    nowMin: cal.nowMin,
   };
 }
 

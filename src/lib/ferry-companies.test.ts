@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import bundledSnapshot from "../../data/ferry-companies.json";
+import { firebaseDayIndex } from "./ferry-day-index";
 import {
   DAY_KEYS,
   FERRY_COMPANY_NAMES,
@@ -38,6 +39,7 @@ describe("calendrier de Tahiti", () => {
     assert.equal(civil.nowMin, 8 * 60 + 2);
     assert.equal(civil.isoDate, "2026-12-10");
     assert.equal(civil.mondayIndex, 3);
+    assert.equal(civil.mondayIndex, firebaseDayIndex(THURSDAY_0802));
     assert.equal(civil.isoWeek, 50);
     assert.equal(civil.isoWeekYear, 2026);
     assert.equal(addIsoDays(civil.isoDate, -civil.mondayIndex), "2026-12-07");

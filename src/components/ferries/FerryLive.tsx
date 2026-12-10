@@ -1,10 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { displayedUpcoming } from "@/lib/aremiti-schedule";
 import {
   formatMinutesUntil,
-  tahitiClock,
-  upcomingForClock,
   type DayKey,
   type Direction,
   type UpcomingFerries,
@@ -17,7 +16,7 @@ export function FerryLiveProvider({ children }: { children: React.ReactNode }) {
   const [live, setLive] = useState<UpcomingFerries | null>(null);
 
   useEffect(() => {
-    const update = () => setLive(upcomingForClock(tahitiClock(new Date())));
+    const update = () => setLive(displayedUpcoming(new Date()));
     update();
     const id = window.setInterval(update, 30_000);
     const onVisible = () => {
@@ -71,7 +70,7 @@ export function FerryNextHint({
   const live = useFerryLive();
   if (!live || live.dayKey !== dayKey) return null;
   const list = direction === "Moorea to Tahiti" ? live.fromMoorea : live.fromTahiti;
-  const next = list[0];
+  const next = list.find((row) => row.disruption !== "cancelled");
   if (!next || next.time !== time || next.company !== company) return null;
   return (
     <span className="mt-1 flex w-fit items-center rounded-full bg-lagon-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-lagon-800">

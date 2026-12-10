@@ -11,8 +11,10 @@ import {
 
 export function MooreaDuJourFerries() {
   const live = useFerryLive();
-  const moorea = live ? nextPerCompany(live.fromMoorea) : [];
-  const tahiti = live ? nextPerCompany(live.fromTahiti) : [];
+  const running = (rows: NonNullable<typeof live>["fromMoorea"]) =>
+    nextPerCompany(rows.filter((row) => row.disruption !== "cancelled"));
+  const moorea = live ? running(live.fromMoorea) : [];
+  const tahiti = live ? running(live.fromTahiti) : [];
 
   return (
     <article className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">

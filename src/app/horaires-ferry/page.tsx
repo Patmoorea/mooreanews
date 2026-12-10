@@ -12,7 +12,8 @@ import {
 } from "@/lib/seo-ctr";
 
 /**
- * Grille embarquée au build (data/ferries-schedules.json).
+ * Grille embarquée (copie GitHub). Aremiti Express vient de la base Aremiti.
+ * Tauati Ferry et Vaeara'i viennent de horaires-tahiti.com.
  * Le bandeau « prochain départ » se calcule dans le navigateur, heure de Tahiti.
  * Pas de fonction à la requête.
  */
@@ -22,12 +23,12 @@ const FAQ = [
   {
     question: "Quels sont les horaires ferry Tahiti Moorea ?",
     answer:
-      "La page reprend les départs Aremiti Express, Tauati Ferry et Vaeara'i publiés par horaires-tahiti.com, de Papeete vers Moorea et de Moorea vers Papeete, du lundi au dimanche.",
+      "Aremiti Express est repris de la base horaire Aremiti. Tauati Ferry et Vaeara'i sont repris de horaires-tahiti.com. Les deux sens, du lundi au dimanche. La date de chaque relevé est indiquée sous la grille.",
   },
   {
     question: "À quelle heure sont affichés les prochains ferries ?",
     answer:
-      "Les prochains départs sont calculés dans le navigateur sur l'horloge de Tahiti (UTC−10), à partir de la grille horaires-tahiti.com embarquée sur MooreaNews.",
+      "Les prochains départs sont calculés dans le navigateur sur l'horloge de Tahiti (UTC−10), à partir de cette grille embarquée.",
   },
 ] as const;
 
@@ -44,7 +45,7 @@ export default function HorairesFerryPage() {
       <PageHeader
         badge="Ferry"
         title="Horaires ferry Tahiti Moorea"
-        description="Départs Papeete ↔ Moorea repris de horaires-tahiti.com : Aremiti Express, Tauati Ferry et Vaeara'i, dans les deux sens, pour la semaine."
+        description="Aremiti Express vient de la base Aremiti. Tauati Ferry et Vaeara'i viennent de horaires-tahiti.com. Les deux sens, toute la semaine."
         variant="ocean"
       />
       <Container className="space-y-8 py-10 sm:py-14">
