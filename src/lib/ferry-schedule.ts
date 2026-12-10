@@ -62,6 +62,8 @@ export type Crossing = {
   companyLabel: string;
   duration: string;
   direction: Direction;
+  /** Uniquement si la base Aremiti indique une annulation, un retard ou un embarquement. */
+  disruption?: "cancelled" | "delayed" | "boarding";
 };
 
 export type TimedCrossing = Crossing & { minutesUntil: number };

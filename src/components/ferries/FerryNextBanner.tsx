@@ -1,12 +1,13 @@
 "use client";
 
 import { Ship } from "lucide-react";
+import { FerryDisruptionBadge } from "@/components/ferries/FerryDisruption";
+import { useFerryLive } from "@/components/ferries/FerryLive";
 import {
   directionTitle,
   formatMinutesUntil,
   type TimedCrossing,
 } from "@/lib/ferry-schedule";
-import { useFerryLive } from "@/components/ferries/FerryLive";
 
 export function FerryNextBanner() {
   const live = useFerryLive();
@@ -18,8 +19,8 @@ export function FerryNextBanner() {
     );
   }
 
-  const moorea = live.fromMoorea[0];
-  const tahiti = live.fromTahiti[0];
+  const moorea = nextRunning(live.fromMoorea);
+  const tahiti = nextRunning(live.fromTahiti);
 
   return (
     <div className="rounded-3xl border border-lagon-200 bg-gradient-to-br from-ocean-800 to-lagon-800 p-5 text-white sm:p-6">
@@ -33,6 +34,10 @@ export function FerryNextBanner() {
       </div>
     </div>
   );
+}
+
+function nextRunning(rows: TimedCrossing[]): TimedCrossing | undefined {
+  return rows.find((row) => row.disruption !== "cancelled") ?? rows[0];
 }
 
 function NextLine({
@@ -57,7 +62,12 @@ function NextLine({
         <span className="text-lg font-sans font-semibold">{departure.companyLabel}</span>
       </span>
       <span className="mt-1 block text-sm text-ocean-100">
-        {formatMinutesUntil(departure.minutesUntil)}
+        {departure.disruption === "cancelled"
+          ? "Annulé"
+          : formatMinutesUntil(departure.minutesUntil)}
+        {departure.disruption && departure.disruption !== "cancelled" ? (
+          <FerryDisruptionBadge disruption={departure.disruption} />
+        ) : null}
       </span>
     </p>
   );

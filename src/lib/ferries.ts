@@ -7,6 +7,7 @@
 import bundledSchedules from "../../data/ferries-schedules.json";
 import { fetchFirebaseDepartures, type FerryFetchMode } from "@/lib/ferry-firebase";
 import type { FerryLiveStatus } from "@/lib/ferry-live-status";
+import { aremitiOverlayRaw } from "@/lib/aremiti-schedule";
 import { crossingsForDay, ferryCopyStatus, tahitiClock } from "@/lib/ferry-schedule";
 
 export { formatMinutesUntil } from "@/lib/ferry-schedule";
@@ -185,12 +186,13 @@ function loadBundledFerries(): RawData {
  * Prochains départs calculés sur le JSON embarqué au build
  * (copie horaires-tahiti.com). Pas d'appel réseau.
  */
-export function getBundledNextDepartures(): NextDepartures {
-  const copy = ferryCopyStatus();
+export function getBundledNextDepartures(now: Date = new Date()): NextDepartures {
+  const copy = ferryCopyStatus(now);
   return {
     ...computeNextDepartures(
-      loadBundledFerries(),
+      aremitiOverlayRaw(now),
       "horaires-tahiti.com (cache)",
+      now,
     ),
     scheduleUpdatedAt: copy.fetchedAt,
     scheduleStale: copy.stale,
