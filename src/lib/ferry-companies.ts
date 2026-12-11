@@ -13,6 +13,7 @@
  * utilisée que si l'URL de l'affiche est encore celle lue le 10 décembre 2026.
  */
 
+import { aremitiShipName } from "./aremiti-vessel.ts";
 import { isoWeekOf, tahitiCalendar } from "./ferry-day-index.ts";
 
 export const DAY_KEYS = [
@@ -509,6 +510,28 @@ function slotAt(
   return { present: false, value: undefined };
 }
 
+function withPublicAremitiVessel(trip: ScheduledTrip): ScheduledTrip {
+  const ship = aremitiShipName(trip.vessel);
+  if (!ship || ship === trip.vessel) return trip;
+  return { ...trip, vessel: ship };
+}
+
+/** Suffixes Firebase (`Aremiti 6-4V`, `Aremiti 5-26v`) → nom public. Vaeara'i n'y passe pas. */
+export function publicAremitiWeeks(weeks: WeekBlock[]): WeekBlock[] {
+  return weeks.map((week) => {
+    const days: WeekBlock["days"] = {};
+    for (const dayKey of DAY_KEYS) {
+      const day = week.days[dayKey];
+      if (!day) continue;
+      const next: DayDirections = {};
+      if (day.fromTahiti) next.fromTahiti = day.fromTahiti.map(withPublicAremitiVessel);
+      if (day.fromMoorea) next.fromMoorea = day.fromMoorea.map(withPublicAremitiVessel);
+      days[dayKey] = next;
+    }
+    return { ...week, days };
+  });
+}
+
 function tripsForDirection(
   node: unknown,
   origin: string,
@@ -851,7 +874,10 @@ export function asSnapshot(value: unknown): FerrySnapshot {
     if (!block || typeof block !== "object") continue;
     const source = block as CompanyBlock;
     if (source.name !== FERRY_COMPANY_NAMES[id]) continue;
-    companies[id] = source;
+    companies[id] =
+      id === "aremiti" && source.weeks
+        ? { ...source, weeks: publicAremitiWeeks(source.weeks) }
+        : source;
   }
   return { generatedAt, companies };
 }
@@ -1037,7 +1063,7 @@ async function loadFirebaseCompany(
     publicSite:
       id === "aremiti" ? "https://www.aremiti.pf" : "https://www.vaearai.pf",
     fetchedAt: new Date().toISOString(),
-    weeks: loaded,
+    weeks: id === "aremiti" ? publicAremitiWeeks(loaded) : loaded,
   };
   if (noticesRaw !== undefined) {
     block.notices = readActiveNotices(noticesRaw);

@@ -3,6 +3,7 @@
  * (même source que les sites aremitiexpress.com et vaearai.com).
  */
 
+import { aremitiShipName } from "@/lib/aremiti-vessel";
 import type { Departure } from "@/lib/ferries";
 import { tahitiCalendar } from "@/lib/ferry-day-index";
 import {
@@ -71,7 +72,10 @@ function tripToDeparture(
     minutesUntil: tripMin - nowMin,
     timeMinutes: tripMin,
     liveStatus,
-    vessel: trip.vessel?.trim() || undefined,
+    vessel:
+      company === "Aremiti Express"
+        ? (aremitiShipName(trip.vessel) ?? undefined)
+        : trip.vessel?.trim() || undefined,
   };
 }
 

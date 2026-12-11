@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import rawSchedules from "../../data/ferries-schedules.json";
 import scheduleMeta from "../../data/ferries-schedules.meta.json";
-import { computeNextDepartures, freshenFerryMinutes } from "./ferries";
+import { computeNextDepartures, departureLabel, freshenFerryMinutes } from "./ferries";
 import {
   companyLabel,
   crossingsForDay,
@@ -129,6 +129,36 @@ describe("semaine complète", () => {
     assert.deepEqual(labels, ["Aremiti Express", "Tauati Ferry", "Vaeara'i"]);
     assert.equal(companyLabel("Tauati Ferry"), "Tauati Ferry");
     assert.equal(companyLabel("Aremiti Express"), "Aremiti Express");
+    assert.equal(
+      departureLabel({
+        time: "10h30",
+        company: "Aremiti Express",
+        duration: "30 min",
+        minutesUntil: 10,
+        vessel: "Aremiti 6",
+      }),
+      "Aremiti 6",
+    );
+    assert.equal(
+      departureLabel({
+        time: "10h30",
+        company: "Tauati Ferry",
+        duration: "45 min",
+        minutesUntil: 10,
+        vessel: "tauati-hydro",
+      }),
+      "Tauati Ferry",
+    );
+    assert.equal(
+      departureLabel({
+        time: "06h10",
+        company: "Vaeara'i",
+        duration: "50 min",
+        minutesUntil: 10,
+        vessel: "VAEARAI MOZ0",
+      }),
+      "Vaeara'i",
+    );
 
     for (const day of week) {
       assert.ok(day.fromTahiti.length > 0, `${day.dayKey} Papeete → Moorea`);

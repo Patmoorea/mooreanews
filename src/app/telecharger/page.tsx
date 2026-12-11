@@ -33,7 +33,7 @@ export default function TelechargerPage() {
           MooreaNews sur votre téléphone
         </h1>
         <p className="mt-4 text-ocean-700 text-lg">
-          Ferries, alertes et météo en un coup d&apos;œil — puis le site complet
+          Horaires des bateaux, alertes et météo en un coup d&apos;œil — puis le site complet
           en un clic.
         </p>
 

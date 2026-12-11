@@ -7,8 +7,13 @@
 import bundledSchedules from "../../data/ferries-schedules.json";
 import { fetchFirebaseDepartures, type FerryFetchMode } from "@/lib/ferry-firebase";
 import type { FerryLiveStatus } from "@/lib/ferry-live-status";
-import { aremitiOverlayRaw } from "@/lib/aremiti-schedule";
-import { crossingsForDay, ferryCopyStatus, tahitiClock } from "@/lib/ferry-schedule";
+import { AREMITI_COMPANY, aremitiOverlayRaw, displayedUpcoming } from "@/lib/aremiti-schedule";
+import {
+  crossingsForDay,
+  ferryCopyStatus,
+  tahitiClock,
+  type TimedCrossing,
+} from "@/lib/ferry-schedule";
 
 export { formatMinutesUntil } from "@/lib/ferry-schedule";
 
@@ -182,18 +187,46 @@ function loadBundledFerries(): RawData {
   return bundledSchedules as RawData;
 }
 
+function withAremitiShip(rows: Departure[], ships: TimedCrossing[]): Departure[] {
+  return rows.map((row) => {
+    if (row.company !== AREMITI_COMPANY) return row;
+    const ship = ships.find(
+      (item) =>
+        item.company === row.company &&
+        item.time === row.time &&
+        item.disruption !== "cancelled",
+    );
+    if (!ship || ship.companyLabel === row.company) return row;
+    return { ...row, vessel: ship.companyLabel };
+  });
+}
+
+/** Nom affiché : le navire Aremiti quand on le connaît, sinon la compagnie. */
+export function departureLabel(departure: Departure): string {
+  if (departure.company === AREMITI_COMPANY && departure.vessel) return departure.vessel;
+  return departure.company;
+}
+
 /**
  * Prochains départs calculés sur le JSON embarqué au build
  * (copie horaires-tahiti.com). Pas d'appel réseau.
+ * Le champ `vessel` porte le nom public du navire Aremiti quand on le connaît.
  */
 export function getBundledNextDepartures(now: Date = new Date()): NextDepartures {
   const copy = ferryCopyStatus(now);
+  const base = computeNextDepartures(
+    aremitiOverlayRaw(now),
+    "horaires-tahiti.com (cache)",
+    now,
+  );
+  const live = displayedUpcoming(now);
+  const today = live.isNextDay
+    ? { fromMoorea: [] as TimedCrossing[], fromTahiti: [] as TimedCrossing[] }
+    : live;
   return {
-    ...computeNextDepartures(
-      aremitiOverlayRaw(now),
-      "horaires-tahiti.com (cache)",
-      now,
-    ),
+    ...base,
+    fromMoorea: withAremitiShip(base.fromMoorea, today.fromMoorea),
+    fromTahiti: withAremitiShip(base.fromTahiti, today.fromTahiti),
     scheduleUpdatedAt: copy.fetchedAt,
     scheduleStale: copy.stale,
   };
