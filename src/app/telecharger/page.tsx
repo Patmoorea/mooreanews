@@ -87,8 +87,8 @@ export default function TelechargerPage() {
               <li>Installez, puis ouvrez MooreaNews</li>
             </ol>
             <p className="mt-3 text-xs text-ocean-300">
-              APK de test (debug). Google Play à venir. L&apos;app charge le
-              résumé quotidien puis mooreanews.com pour le détail.
+              Google Play à venir. L&apos;app charge le résumé quotidien puis
+              mooreanews.com pour le détail.
             </p>
           </div>
         </section>
