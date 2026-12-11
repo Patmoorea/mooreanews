@@ -227,7 +227,7 @@ describe("Armistice 2026 — férié du mercredi, raté le 10 novembre", () => {
         pharmacy: null,
       },
       ocr,
-    );
+    ) as GardeMooreaSnapshot;
     assert.equal(snap.validFrom, "2026-11-11");
     assert.equal(snap.validTo, "2026-11-11");
     assert.equal(snap.doctor?.name, "Dr GAUDARD Franck");
@@ -339,7 +339,7 @@ describe("erratum SEM46 — capture d'écran du 14 novembre 2026", () => {
         pharmacy: null,
       },
       noHeader,
-    );
+    ) as GardeMooreaSnapshot;
     assert.deepEqual(validateGardeBeforePublish(snap, saturday).issues, []);
   });
 
@@ -353,7 +353,7 @@ describe("erratum SEM46 — capture d'écran du 14 novembre 2026", () => {
         pharmacy: null,
       },
       noHeader,
-    );
+    ) as GardeMooreaSnapshot;
     assert.deepEqual(validateGardeBeforePublish(snap, saturday).issues, []);
     assert.equal(snap.validFrom, "2026-11-14");
     assert.equal(snap.validTo, "2026-11-15");
@@ -422,7 +422,7 @@ describe("capture Samsung du 14/11/2026 — OCR réel et en-tête abîmé", () =
         pharmacy: null,
       },
       withoutHeader,
-    );
+    ) as GardeMooreaSnapshot;
     assert.deepEqual(validateGardeBeforePublish(snap, saturday).issues, []);
   });
 
@@ -443,7 +443,7 @@ describe("capture Samsung du 14/11/2026 — OCR réel et en-tête abîmé", () =
         pharmacy: null,
       },
       bare,
-    );
+    ) as GardeMooreaSnapshot;
     const settled = ensureGardeDates(snap, saturday);
     assert.match(settled.warning ?? "", /période attendue/);
     assert.equal(settled.snap.validFrom, "2026-11-14");
