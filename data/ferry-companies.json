@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:45:58.863Z",
+  "generatedAt": "2026-12-11T08:00:21.972Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-10T18:45:57.195Z",
+      "fetchedAt": "2026-12-11T08:00:21.023Z",
       "weeks": [
         {
           "year": 2026,
@@ -306,28 +306,28 @@
                 },
                 {
                   "time": "10:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6-5v"
+                  "status": 3,
+                  "vessel": "Aremiti 6-6v"
                 },
                 {
                   "time": "12:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-4V"
                 },
                 {
                   "time": "14:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-4V"
                 },
                 {
                   "time": "16:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-3v"
                 },
                 {
                   "time": "17:50",
-                  "status": 0,
-                  "vessel": "Aremiti 6-3v"
+                  "status": 3,
+                  "vessel": "Aremiti 6-2v"
                 }
               ],
               "fromMoorea": [
@@ -343,27 +343,27 @@
                 },
                 {
                   "time": "09:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-6v"
                 },
                 {
                   "time": "11:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-6v"
                 },
                 {
                   "time": "13:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-6v"
                 },
                 {
                   "time": "15:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-6v"
                 },
                 {
                   "time": "17:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6-6v"
                 }
               ]
@@ -655,7 +655,7 @@
                 {
                   "time": "05:10",
                   "status": 0,
-                  "vessel": "Aremiti 6-1v"
+                  "vessel": "Aremiti 6-2v"
                 },
                 {
                   "time": "06:15",
@@ -751,7 +751,7 @@
                 {
                   "time": "05:10",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-2v"
                 },
                 {
                   "time": "06:15",
@@ -761,7 +761,7 @@
                 {
                   "time": "07:00",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-3v"
                 },
                 {
                   "time": "09:00",
@@ -847,7 +847,7 @@
                 {
                   "time": "05:10",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-2v"
                 },
                 {
                   "time": "06:15",
@@ -857,7 +857,7 @@
                 {
                   "time": "07:00",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-3v"
                 },
                 {
                   "time": "09:00",
@@ -943,7 +943,7 @@
                 {
                   "time": "05:10",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-2v"
                 },
                 {
                   "time": "06:15",
@@ -953,7 +953,7 @@
                 {
                   "time": "07:00",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-3v"
                 },
                 {
                   "time": "09:00",
@@ -1039,7 +1039,7 @@
                 {
                   "time": "05:10",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-2v"
                 },
                 {
                   "time": "06:15",
@@ -1049,7 +1049,7 @@
                 {
                   "time": "07:00",
                   "status": 0,
-                  "vessel": "Aremiti 6-6v"
+                  "vessel": "Aremiti 6-3v"
                 },
                 {
                   "time": "09:00",
@@ -1831,7 +1831,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-10T18:45:58.863Z",
+      "fetchedAt": "2026-12-11T08:00:21.971Z",
       "weeks": [
         {
           "year": 2026,
@@ -1854,7 +1854,7 @@
                 },
                 {
                   "time": "16:15",
-                  "status": 0
+                  "status": 3
                 }
               ],
               "fromTahiti": [
@@ -1962,15 +1962,15 @@
                 },
                 {
                   "time": "10:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "12:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "16:15",
-                  "status": 0
+                  "status": 3
                 }
               ],
               "fromTahiti": [
@@ -1980,15 +1980,15 @@
                 },
                 {
                   "time": "08:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "11:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "15:00",
-                  "status": 0
+                  "status": 3
                 }
               ]
             },
@@ -2605,10 +2605,6 @@
                 {
                   "time": "15:00",
                   "status": 0
-                },
-                {
-                  "time": "17:15",
-                  "status": 0
                 }
               ]
             },
@@ -2649,10 +2645,6 @@
             "Dimanche": {
               "fromMoorea": [
                 {
-                  "time": "13:30",
-                  "status": 0
-                },
-                {
                   "time": "16:00",
                   "status": 0
                 },
@@ -2664,10 +2656,6 @@
               "fromTahiti": [
                 {
                   "time": "07:00",
-                  "status": 0
-                },
-                {
-                  "time": "14:45",
                   "status": 0
                 },
                 {
@@ -2698,7 +2686,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-10T18:45:57.009Z",
+      "fetchedAt": "2026-12-11T08:00:20.828Z",
       "weeks": [
         {
           "year": 2026,
@@ -2877,12 +2865,12 @@
               "fromTahiti": [
                 {
                   "time": "06:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI MOZ0"
                 },
                 {
                   "time": "09:45",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
@@ -2904,12 +2892,12 @@
               "fromMoorea": [
                 {
                   "time": "05:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI 5h"
                 },
                 {
                   "time": "07:50",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {

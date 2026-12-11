@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
-  "fetchedAt": "2026-12-10T18:02:33.348Z",
+  "fetchedAt": "2026-12-11T08:00:19.364Z",
   "anchorWeek": "2026-W50",
   "weeks": {
     "2026-W50": {
@@ -247,23 +247,23 @@
           },
           {
             "time": "10:30",
-            "status": 0
+            "status": 3
           },
           {
             "time": "12:25",
-            "status": 0
+            "status": 3
           },
           {
             "time": "14:25",
-            "status": 0
+            "status": 3
           },
           {
             "time": "16:10",
-            "status": 0
+            "status": 3
           },
           {
             "time": "17:50",
-            "status": 0
+            "status": 3
           }
         ],
         "MooreaVersTahiti": [
@@ -277,23 +277,23 @@
           },
           {
             "time": "09:00",
-            "status": 0
+            "status": 3
           },
           {
             "time": "11:35",
-            "status": 0
+            "status": 3
           },
           {
             "time": "13:25",
-            "status": 0
+            "status": 3
           },
           {
             "time": "15:25",
-            "status": 0
+            "status": 3
           },
           {
             "time": "17:00",
-            "status": 0
+            "status": 3
           }
         ]
       },
