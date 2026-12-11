@@ -4,7 +4,6 @@ import {
   METEO_VIGILANCE_MAP_URL,
   vigilanceCardTitle,
   vigilanceLocalLevel,
-  vigilanceNationalFootnote,
 } from "@/lib/meteo-vigilance";
 
 const LEVEL_STYLES: Record<
@@ -62,7 +61,6 @@ export async function MeteoVigilanceCard() {
 
   const level = vigilanceLocalLevel(snapshot);
   const style = LEVEL_STYLES[level] ?? LEVEL_STYLES[1];
-  const nationalNote = vigilanceNationalFootnote(snapshot);
 
   return (
     <div
@@ -86,14 +84,8 @@ export async function MeteoVigilanceCard() {
           ? snapshot.publicSummary
           : vigilanceCardTitle(snapshot)}
       </p>
-      {nationalNote && snapshot.activePhenomena.length === 0 ? (
-        <p className="mt-2 text-xs text-ocean-700">{nationalNote}</p>
-      ) : null}
       <p className="mt-2 text-xs text-ocean-600">
-        Tahiti–Moorea : niveau {snapshot.mooreaMaxColorId}
-        {snapshot.nationalMaxColorId > snapshot.mooreaMaxColorId
-          ? ` · Polynésie : ${snapshot.nationalMaxColorId}`
-          : null}
+        Tahiti–Moorea : niveau {level}
       </p>
       <div className="mt-4">
         <a

@@ -7,6 +7,8 @@ import {
   INFOSCYCLONES_URL,
   fetchMeteoVigilance,
   CYCLONE_ALERT_LABEL,
+  vigilanceLocalLevel,
+  vigilanceZonePhrase,
 } from "@/lib/meteo-vigilance";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/PageHeader";
@@ -43,8 +45,8 @@ export default async function VigilanceCyclonePage() {
   }
 
   const cycloneLevel = snapshot?.cycloneMaxColorId ?? 0;
-  const mooreaLevel = snapshot?.mooreaMaxColorId ?? 0;
-  const active = cycloneLevel >= 2 || mooreaLevel >= 3;
+  const mooreaLevel = snapshot ? vigilanceLocalLevel(snapshot) : 0;
+  const active = mooreaLevel >= 2;
 
   return (
     <>
@@ -66,8 +68,13 @@ export default async function VigilanceCyclonePage() {
             Niveau max Moorea
           </p>
           <p className="mt-2 font-display text-3xl text-ocean-950">
-            {mooreaLevel === 0 ? "Vert — pas de vigilance" : `Niveau ${mooreaLevel}`}
+            {mooreaLevel < 2 ? "Vert — pas de vigilance" : `Niveau ${mooreaLevel}`}
           </p>
+          {mooreaLevel >= 2 && snapshot ? (
+            <p className="mt-2 text-sm text-ocean-800">
+              Zone : {vigilanceZonePhrase(snapshot)}
+            </p>
+          ) : null}
           {cycloneLevel >= 2 && (
             <p className="mt-2 text-sm text-tiare-800">
               {CYCLONE_ALERT_LABEL} : niveau {cycloneLevel}
