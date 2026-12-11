@@ -110,6 +110,10 @@ export type ActivePhenomenon = {
 export type MeteoVigilanceSnapshot = {
   updateTime: number;
   endValidityTime: number;
+  /**
+   * Max de toute la Polynésie (VIGI987). Informatif seulement :
+   * le niveau affiché et l'alerte Moorea n'en dépendent pas.
+   */
   nationalMaxColorId: number;
   mooreaMaxColorId: number;
   mooreaZones: { id: string; label: string; maxColorId: number }[];
@@ -119,7 +123,7 @@ export type MeteoVigilanceSnapshot = {
   levelName: string;
   severity: "info" | "warning" | "alert";
   urgent: boolean;
-  /** Une ligne pour bandeau / carte : phénomène + niveau + validité. */
+  /** Une ligne pour bandeau / carte : phénomène + niveau + zone + validité. */
   publicSummary: string;
   details: string;
   sourceUrl: string;
@@ -144,6 +148,27 @@ const COLOR_NAMES: Record<number, string> = {
   4: "rouge",
   5: "rouge",
 };
+
+function capitalizeWord(value: string): string {
+  if (!value) return value;
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/** Îles du Vent et sous-zones Tahiti–Moorea — pas les autres archipels. */
+export function isMooreaVigilanceDomain(
+  domainId: string | null | undefined,
+): boolean {
+  if (!domainId) return false;
+  return domainId === "VIGI987-14" || domainId.startsWith("VIGI987-14-");
+}
+
+/** Même découpage pour l'alerte cyclone : CYCL987-14 = Îles du Vent. */
+export function isMooreaCycloneDomain(
+  domainId: string | null | undefined,
+): boolean {
+  if (!domainId) return false;
+  return domainId === "CYCL987-14" || domainId.startsWith("CYCL987-14-");
+}
 
 function rot13(value: string): string {
   return value.replace(/[a-zA-Z]/g, (char) => {
@@ -216,21 +241,6 @@ function maxForZones(
   return { max, zones };
 }
 
-function mergeActivePhenomena(
-  lists: ActivePhenomenon[][],
-): ActivePhenomenon[] {
-  const byId = new Map<number, ActivePhenomenon>();
-  for (const list of lists) {
-    for (const p of list) {
-      const prev = byId.get(p.id);
-      if (!prev || p.colorId > prev.colorId) {
-        byId.set(p.id, p);
-      }
-    }
-  }
-  return [...byId.values()].sort((a, b) => b.colorId - a.colorId);
-}
-
 function formatValidity(endValidityTime: number): string {
   return new Date(endValidityTime * 1000).toLocaleString("fr-FR", {
     timeZone: "Pacific/Tahiti",
@@ -243,36 +253,34 @@ function buildPublicSummary(
   activePhenomena: ActivePhenomenon[],
   levelId: number,
   endValidityTime: number,
-  mooreaMaxColorId: number,
+  zonePhrase: string,
 ): string {
   const validity = formatValidity(endValidityTime);
-  const levelWord =
-    (COLOR_NAMES[levelId] ?? "colorée").charAt(0).toUpperCase() +
-    (COLOR_NAMES[levelId]?.slice(1) ?? "");
+  const levelWord = capitalizeWord(COLOR_NAMES[levelId] ?? "colorée");
+
+  if (levelId < 2) {
+    return "Pas de vigilance particulière — Tahiti et Moorea.";
+  }
 
   if (activePhenomena.length > 0) {
     const phen = activePhenomena
       .map((p) => `${p.label} (${COLOR_NAMES[p.colorId] ?? "niveau " + p.colorId})`)
       .join(" · ");
-    const localNote =
-      mooreaMaxColorId < 2
-        ? " — carte locale Tahiti–Moorea verte, vigilance surtout maritime / archipel"
-        : "";
-    return `Vigilance ${levelWord} : ${phen} — valable jusqu'au ${validity}${localNote}.`;
+    return `Vigilance ${levelWord} : ${phen} — ${zonePhrase} — valable jusqu'au ${validity}.`;
   }
 
-  return `Vigilance ${levelWord} — ${LEVEL_META[levelId]?.label ?? "vigilance"} jusqu'au ${validity}.`;
+  return `Vigilance ${levelWord} — ${zonePhrase} — ${LEVEL_META[levelId]?.label ?? "vigilance"} jusqu'au ${validity}.`;
 }
 
 function buildDetails(
   snapshot: {
     mooreaZones: { id: string; label: string; maxColorId: number }[];
-    mooreaMaxColorId: number;
-    nationalMax: number;
     endValidityTime: number;
     activePhenomena: ActivePhenomenon[];
     levelLabel: string;
+    levelId: number;
     publicSummary: string;
+    zonePhrase: string;
     cycloneMaxColorId: number | null;
   },
 ): string {
@@ -287,18 +295,16 @@ function buildDetails(
     `Validité jusqu'au ${formatValidity(snapshot.endValidityTime)} (heure de Tahiti).`,
   );
 
+  if (snapshot.levelId >= 2) {
+    lines.push(`Zone : ${snapshot.zonePhrase}.`);
+  }
+
   if (snapshot.activePhenomena.length > 0) {
     lines.push("");
-    lines.push("Phénomènes en vigilance (source meteo.pf) :");
+    lines.push(`Phénomènes en vigilance sur ${snapshot.zonePhrase} :`);
     for (const p of snapshot.activePhenomena) {
       lines.push(
         `• ${p.label} — niveau ${COLOR_NAMES[p.colorId] ?? p.colorId} (${LEVEL_META[p.colorId]?.label ?? "vigilance"})`,
-      );
-    }
-    if (snapshot.mooreaMaxColorId < 2 && snapshot.nationalMax >= 2) {
-      lines.push("");
-      lines.push(
-        "À Tahiti et Moorea, la carte terrestre peut rester verte alors qu’une vigilance houle / littoral est active au niveau de la Polynésie.",
       );
     }
   } else if (snapshot.mooreaZones.length > 0) {
@@ -314,17 +320,12 @@ function buildDetails(
     lines.push(
       "Consultez la carte officielle pour le détail vent / pluie / houle / cyclone.",
     );
-  } else if (snapshot.nationalMax > 1) {
-    lines.push("");
-    lines.push(
-      "Vigilance en cours en Polynésie — le détail par phénomène n’a pas pu être récupéré automatiquement.",
-    );
   }
 
   if (snapshot.cycloneMaxColorId !== null && snapshot.cycloneMaxColorId >= 2) {
     lines.push("");
     lines.push(
-      `${CYCLONE_ALERT_LABEL} (alerte dédiée) : niveau ${COLOR_NAMES[snapshot.cycloneMaxColorId] ?? snapshot.cycloneMaxColorId} — Infos Cyclones (Facebook officiel).`,
+      `${CYCLONE_ALERT_LABEL} — ${snapshot.zonePhrase} : niveau ${COLOR_NAMES[snapshot.cycloneMaxColorId] ?? snapshot.cycloneMaxColorId} — Infos Cyclones (Facebook officiel).`,
     );
   }
 
@@ -337,101 +338,105 @@ function buildDetails(
   return lines.join("\n");
 }
 
-async function fetchActivePhenomena(
-  token: string,
-  domain: string,
+/**
+ * Phénomènes réellement en cours sur un timelaps.
+ * Un domaine autre que VIGI987-14 (ex. VIGI987, max national) est ignoré :
+ * le jaune Orages des Marquises ne doit pas devenir une alerte Moorea.
+ */
+export function activePhenomenaFromTimelaps(
+  data: VigilanceTimelapsResponse | null,
   nowSec: number,
-): Promise<ActivePhenomenon[]> {
-  try {
-    const data = await meteoApiGet<VigilanceTimelapsResponse>(
-      token,
-      "warning/timelaps",
-      {
-        warning_type: "vigilance",
-        domain,
-      },
-    );
+): ActivePhenomenon[] {
+  if (!data || !isMooreaVigilanceDomain(data.domain_id)) return [];
 
-    const active: ActivePhenomenon[] = [];
-    for (const block of data.timelaps ?? []) {
-      const label =
-        PHENOMENON_LABELS[block.phenomenon_id] ??
-        `Phénomène ${block.phenomenon_id}`;
-      let maxColor = 0;
-      for (const item of block.timelaps_items ?? []) {
-        if (nowSec >= item.begin_time && nowSec < item.end_time) {
-          maxColor = Math.max(maxColor, item.color_id);
-        }
-      }
-      if (maxColor >= 2) {
-        active.push({
-          id: block.phenomenon_id,
-          label,
-          colorId: maxColor,
-          colorName: COLOR_NAMES[maxColor] ?? String(maxColor),
-        });
+  const active: ActivePhenomenon[] = [];
+  for (const block of data.timelaps ?? []) {
+    const label =
+      PHENOMENON_LABELS[block.phenomenon_id] ??
+      `Phénomène ${block.phenomenon_id}`;
+    let maxColor = 0;
+    for (const item of block.timelaps_items ?? []) {
+      if (nowSec >= item.begin_time && nowSec < item.end_time) {
+        maxColor = Math.max(maxColor, item.color_id);
       }
     }
-    return active.sort((a, b) => b.colorId - a.colorId);
-  } catch {
-    return [];
+    if (maxColor >= 2) {
+      active.push({
+        id: block.phenomenon_id,
+        label,
+        colorId: maxColor,
+        colorName: COLOR_NAMES[maxColor] ?? String(maxColor),
+      });
+    }
   }
+  return active.sort((a, b) => b.colorId - a.colorId);
 }
 
-/** Récupère l'état actuel de la vigilance pour Moorea / Tahiti. */
-export async function fetchMeteoVigilance(): Promise<MeteoVigilanceSnapshot> {
-  const token = await fetchMeteoToken();
-  const nowSec = Math.floor(Date.now() / 1000);
+/**
+ * Niveau cyclone qui concerne Moorea / Îles du Vent.
+ * Le max national CYCL987 (autre archipel) ne compte pas.
+ */
+export function mooreaCycloneColor(
+  cyclone: VigilanceMaxColorResponse | null,
+): number | null {
+  if (!cyclone) return null;
 
-  const [vigi, cyclone, phenomenaNational, phenomenaLocal] = await Promise.all([
-    meteoApiGet<VigilanceMaxColorResponse>(token, "warning/maxcolor", {
-      warning_type: "vigilance",
-      domain: "VIGI987",
-      depth: 1,
-    }),
-    meteoApiGet<VigilanceMaxColorResponse>(token, "warning/maxcolor", {
-      warning_type: "alerte_cyclone",
-      domain: "CYCL987",
-      depth: 1,
-    }).catch(() => null),
-    fetchActivePhenomena(token, "VIGI987", nowSec),
-    fetchActivePhenomena(token, "VIGI987-14", nowSec),
-  ]);
+  const localSubs = (cyclone.subdomains_max_color ?? []).filter((z) =>
+    isMooreaCycloneDomain(z.domain_id),
+  );
+  if (localSubs.length > 0) {
+    return localSubs.reduce((m, z) => Math.max(m, z.max_color_id), 1);
+  }
+  if (isMooreaCycloneDomain(cyclone.domain_id)) {
+    return cyclone.max_color_id;
+  }
+  return null;
+}
 
+export type VigilanceBuildInput = {
+  nowSec: number;
+  vigilance: VigilanceMaxColorResponse;
+  /** Timelaps de VIGI987-14 uniquement. Tout autre domain_id est ignoré. */
+  localTimelaps: VigilanceTimelapsResponse | null;
+  cyclone: VigilanceMaxColorResponse | null;
+};
+
+/** Interprète les réponses meteo.pf en ne retenant que Moorea / Îles du Vent. */
+export function buildMeteoVigilanceSnapshot(
+  input: VigilanceBuildInput,
+): MeteoVigilanceSnapshot {
+  const { vigilance } = input;
   const { max: mooreaMax, zones: mooreaZones } = maxForZones(
-    vigi.subdomains_max_color ?? [],
+    vigilance.subdomains_max_color ?? [],
     MOOREA_VIGILANCE_ZONE_IDS,
   );
-
-  const cycloneLevel = cyclone?.max_color_id ?? null;
-
-  const activePhenomena = mergeActivePhenomena([
-    phenomenaNational,
-    phenomenaLocal,
-  ]);
-  const phenMax = activePhenomena.reduce((m, p) => Math.max(m, p.colorId), 1);
-
-  const levelId = Math.max(
-    mooreaMax,
-    vigi.max_color_id,
-    phenMax,
-    cycloneLevel !== null && cycloneLevel >= 4 ? cycloneLevel : 0,
+  const activePhenomena = activePhenomenaFromTimelaps(
+    input.localTimelaps,
+    input.nowSec,
   );
-  const meta = LEVEL_META[levelId] ?? LEVEL_META[4];
+  const phenMax = activePhenomena.reduce((m, p) => Math.max(m, p.colorId), 1);
+  const cycloneLevel = mooreaCycloneColor(input.cyclone);
+  const cycloneContributes =
+    cycloneLevel !== null && cycloneLevel >= 2 ? cycloneLevel : 1;
+  const levelId = Math.max(mooreaMax, phenMax, cycloneContributes);
+  const meta = LEVEL_META[levelId] ?? LEVEL_META[1];
   const colorName = COLOR_NAMES[levelId] ?? "inconnue";
-
+  const zonePhrase = vigilanceZonePhrase({
+    mooreaZones,
+    mooreaMaxColorId: mooreaMax,
+  });
   const publicSummary = buildPublicSummary(
     activePhenomena,
     levelId,
-    vigi.end_validity_time,
-    mooreaMax,
+    vigilance.end_validity_time,
+    zonePhrase,
   );
-  const syncFingerprint = `${vigi.update_time}|${levelId}|${cycloneLevel}|${activePhenomena.map((p) => `${p.id}:${p.colorId}`).join(",")}`;
+  const syncFingerprint = `${vigilance.update_time}|${levelId}|${cycloneLevel}|${activePhenomena.map((p) => `${p.id}:${p.colorId}`).join(",")}`;
 
   return {
-    updateTime: vigi.update_time,
-    endValidityTime: vigi.end_validity_time,
-    nationalMaxColorId: vigi.max_color_id,
+    updateTime: vigilance.update_time,
+    endValidityTime: vigilance.end_validity_time,
+    nationalMaxColorId: vigilance.max_color_id,
     mooreaMaxColorId: mooreaMax,
     mooreaZones,
     cycloneMaxColorId: cycloneLevel,
@@ -443,12 +448,12 @@ export async function fetchMeteoVigilance(): Promise<MeteoVigilanceSnapshot> {
     publicSummary,
     details: buildDetails({
       mooreaZones,
-      mooreaMaxColorId: mooreaMax,
-      nationalMax: vigi.max_color_id,
-      endValidityTime: vigi.end_validity_time,
+      endValidityTime: vigilance.end_validity_time,
       activePhenomena,
       levelLabel: meta.label,
+      levelId,
       publicSummary,
+      zonePhrase,
       cycloneMaxColorId: cycloneLevel,
     }),
     sourceUrl: METEO_VIGILANCE_MOOREA_PAGE,
@@ -456,9 +461,56 @@ export async function fetchMeteoVigilance(): Promise<MeteoVigilanceSnapshot> {
   };
 }
 
+/** Récupère l'état actuel de la vigilance pour Moorea / Îles du Vent. */
+export async function fetchMeteoVigilance(): Promise<MeteoVigilanceSnapshot> {
+  const token = await fetchMeteoToken();
+  const nowSec = Math.floor(Date.now() / 1000);
+
+  const [vigi, cyclone, localTimelaps] = await Promise.all([
+    meteoApiGet<VigilanceMaxColorResponse>(token, "warning/maxcolor", {
+      warning_type: "vigilance",
+      domain: "VIGI987",
+      depth: 1,
+    }),
+    meteoApiGet<VigilanceMaxColorResponse>(token, "warning/maxcolor", {
+      warning_type: "alerte_cyclone",
+      domain: "CYCL987",
+      depth: 1,
+    }).catch(() => null),
+    meteoApiGet<VigilanceTimelapsResponse>(token, "warning/timelaps", {
+      warning_type: "vigilance",
+      domain: "VIGI987-14",
+    }).catch(() => null),
+  ]);
+
+  return buildMeteoVigilanceSnapshot({
+    nowSec,
+    vigilance: vigi,
+    localTimelaps,
+    cyclone,
+  });
+}
+
+/** Zone citée dans le titre : archipel entier, ou sous-zones réellement colorées. */
+export function vigilanceZonePhrase(
+  snapshot: Pick<MeteoVigilanceSnapshot, "mooreaZones" | "mooreaMaxColorId">,
+): string {
+  const elevated = snapshot.mooreaZones.filter((z) => z.maxColorId >= 2);
+  const coversArchipelago = elevated.some(
+    (z) => z.id === "VIGI987-14" || z.id === "VIGI987-14-01",
+  );
+  if (coversArchipelago || elevated.length === 0) {
+    return "Îles du Vent (Tahiti et Moorea)";
+  }
+  return elevated
+    .slice(0, 4)
+    .map((z) => z.label)
+    .join(", ");
+}
+
 export function vigilanceAlertTitle(snapshot: MeteoVigilanceSnapshot): string {
-  const color =
-    snapshot.levelName.charAt(0).toUpperCase() + snapshot.levelName.slice(1);
+  const color = capitalizeWord(snapshot.levelName);
+  const zone = vigilanceZonePhrase(snapshot);
 
   const vigilancePhen =
     snapshot.activePhenomena.length > 0
@@ -471,34 +523,27 @@ export function vigilanceAlertTitle(snapshot: MeteoVigilanceSnapshot): string {
       : null;
 
   if (vigilancePhen) {
-    if (snapshot.mooreaMaxColorId < 2 && snapshot.nationalMaxColorId >= 2) {
-      return `Vigilance ${color} — ${vigilancePhen}`;
-    }
-    return `Vigilance ${color} — ${vigilancePhen}`;
+    return `Vigilance ${color} — ${vigilancePhen} — ${zone}`;
   }
 
   if (snapshot.cycloneMaxColorId !== null && snapshot.cycloneMaxColorId >= 2) {
-    return `Alerte ${CYCLONE_ALERT_LABEL.toLowerCase()} — ${snapshot.levelLabel}`;
+    return `Alerte ${CYCLONE_ALERT_LABEL.toLowerCase()} — ${zone} — ${snapshot.levelLabel}`;
   }
 
-  if (
-    snapshot.mooreaMaxColorId < 2 &&
-    snapshot.nationalMaxColorId >= 2
-  ) {
-    const nat =
-      COLOR_NAMES[snapshot.nationalMaxColorId]?.charAt(0).toUpperCase() +
-      (COLOR_NAMES[snapshot.nationalMaxColorId]?.slice(1) ?? "");
-    return `Vigilance ${nat} en Polynésie — détail phénomène indisponible`;
+  if (snapshot.mooreaMaxColorId >= 2) {
+    return `Vigilance météo ${color} — ${zone}`;
   }
 
-  return `Vigilance météo ${color} — Tahiti & Moorea`;
+  return `Vigilance météo ${color} — Tahiti et Moorea`;
 }
 
-/** Alerte site si vigilance Tahiti–Moorea, Polynésie ou phénomène actif. */
+/**
+ * Alerte site uniquement si Moorea / Îles du Vent (ou le cyclone local) est en vigilance.
+ * Une vigilance aux Marquises, Tuamotu ou Australes ne crée pas d'alerte.
+ */
 export function vigilanceNeedsAlert(snapshot: MeteoVigilanceSnapshot): boolean {
   if (snapshot.mooreaMaxColorId >= 2) return true;
   if (snapshot.activePhenomena.length > 0) return true;
-  if (snapshot.nationalMaxColorId >= 2) return true;
   if (snapshot.cycloneMaxColorId !== null && snapshot.cycloneMaxColorId >= 2) {
     return true;
   }
@@ -518,43 +563,22 @@ export function vigilanceLocalLevel(snapshot: MeteoVigilanceSnapshot): number {
   return level;
 }
 
-/** Titre court pour la carte météo accueil (priorité locale). */
+/** Titre court pour la carte météo accueil (Moorea / Îles du Vent seulement). */
 export function vigilanceCardTitle(snapshot: MeteoVigilanceSnapshot): string {
   const local = vigilanceLocalLevel(snapshot);
-  const colorName = COLOR_NAMES[local] ?? "inconnue";
-  const color =
-    colorName.charAt(0).toUpperCase() + colorName.slice(1);
-  const meta = LEVEL_META[local] ?? LEVEL_META[1];
+  const zone = vigilanceZonePhrase(snapshot);
 
+  if (local < 2) {
+    return "Pas de vigilance particulière — Tahiti et Moorea";
+  }
   if (snapshot.activePhenomena.length > 0) {
-    return snapshot.activePhenomena.map((p) => p.label).join(" · ");
+    return `${snapshot.activePhenomena.map((p) => p.label).join(" · ")} — ${zone}`;
   }
-  if (snapshot.publicSummary && local >= 2) {
-    return snapshot.publicSummary.split(" — valable")[0] ?? snapshot.publicSummary;
+  if (snapshot.cycloneMaxColorId !== null && snapshot.cycloneMaxColorId >= 2) {
+    return `Alerte ${CYCLONE_ALERT_LABEL.toLowerCase()} — ${zone}`;
   }
-  if (local >= 2) {
-    return `Vigilance ${color} — ${meta.label}`;
-  }
-  return "Pas de vigilance particulière — Tahiti & Moorea";
-}
-
-/** Note si vigilance ailleurs en Polynésie alors que Moorea est verte. */
-export function vigilanceNationalFootnote(
-  snapshot: MeteoVigilanceSnapshot,
-): string | null {
-  if (snapshot.activePhenomena.length > 0 && snapshot.mooreaMaxColorId < 2) {
-    return snapshot.publicSummary;
-  }
-  if (
-    snapshot.nationalMaxColorId >= 2 &&
-    snapshot.mooreaMaxColorId < 2 &&
-    snapshot.activePhenomena.length === 0 &&
-    (snapshot.cycloneMaxColorId ?? 1) < 2
-  ) {
-    const nat = COLOR_NAMES[snapshot.nationalMaxColorId] ?? "colorée";
-    return `Vigilance ${nat} sur d'autres archipels de Polynésie.`;
-  }
-  return null;
+  const color = capitalizeWord(COLOR_NAMES[local] ?? "inconnue");
+  return `Vigilance ${color} — ${zone}`;
 }
 
 /** Niveau affiché sur l’accueil (0 = vert, 2 = jaune, …). */
