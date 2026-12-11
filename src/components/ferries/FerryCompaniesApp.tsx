@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Ship } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { aremitiShipName } from "@/lib/aremiti-vessel";
 import { ferryBookingUrl } from "@/lib/constants";
 import bundledRaw from "../../../data/ferry-companies.json";
 import {
@@ -38,6 +39,14 @@ import {
 } from "@/lib/ferry-companies";
 
 const BUNDLED = asSnapshot(bundledRaw);
+
+function shownVessel(
+  companyId: FerryCompanyId,
+  vessel: string | undefined,
+): string | undefined {
+  if (companyId !== "aremiti") return vessel;
+  return aremitiShipName(vessel) ?? undefined;
+}
 
 export function FerryCompaniesApp() {
   const [live, setLive] = useState<Partial<Record<FerryCompanyId, CompanyBlock>>>({});
@@ -260,7 +269,11 @@ function DirectionNext({
         <ul className="mt-3 space-y-3">
           {sails.map((sail) => (
             <li key={`${sail.companyId}-${sail.direction}`}>
-              <p className="text-sm text-lagon-100">{sail.companyName}</p>
+              <p className="text-sm text-lagon-100">
+                {sail.companyId === "aremiti"
+                  ? (aremitiShipName(sail.vessel) ?? sail.companyName)
+                  : sail.companyName}
+              </p>
               <p className="font-sans text-3xl font-semibold leading-none tracking-tight">
                 {formatSailTime(sail.time)}
               </p>
@@ -625,6 +638,7 @@ function TripList({
                 sail.time === trip.time &&
                 (sail.isoDate === date || sail.dayKey === date),
             );
+            const vessel = shownVessel(companyId, trip.vessel);
             return (
               <li key={`${direction}-${trip.time}`} className="text-sm">
                 <span className={disruption === "cancelled" ? "font-sans line-through" : "font-sans font-semibold"}>
@@ -646,8 +660,8 @@ function TripList({
                     Prochain
                   </span>
                 )}
-                {trip.vessel && (
-                  <span className="mt-0.5 block text-xs text-ocean-500">{trip.vessel}</span>
+                {vessel && (
+                  <span className="mt-0.5 block text-xs text-ocean-500">{vessel}</span>
                 )}
               </li>
             );

@@ -30,7 +30,7 @@ export function FerryScheduleTables() {
     return () => window.clearInterval(id);
   }, []);
   const companies = [...new Set(days.flatMap((day) =>
-    [...day.fromMoorea, ...day.fromTahiti].map((row) => row.companyLabel),
+    [...day.fromMoorea, ...day.fromTahiti].map((row) => row.company),
   ))].sort((a, b) => a.localeCompare(b, "fr"));
 
   return (

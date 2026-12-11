@@ -145,7 +145,7 @@ export function Hero() {
                     Télécharger l&apos;appli MooreaNews
                   </span>
                   <span className="mt-0.5 block text-xs leading-snug text-white/85 sm:text-sm">
-                    Ferries, météo, marées, alertes et actus · Android gratuit
+                    Horaires des bateaux, météo, marées, alertes et actus · Android gratuit
                   </span>
                 </span>
               </span>

@@ -132,8 +132,8 @@ function DepartureRow({ departure }: { departure: TimedCrossing }) {
         target="_blank"
         rel="noopener noreferrer"
         className="justify-self-end rounded-md p-1 text-ocean-600 hover:bg-ocean-100"
-        aria-label={`Billetterie ${departure.companyLabel}`}
-        title={`Billetterie ${departure.companyLabel}`}
+        aria-label={`Billetterie ${departure.company}`}
+        title={`Billetterie ${departure.company}`}
       >
         <Ticket size={14} aria-hidden />
       </a>

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import snapshotFile from "../../data/aremiti-schedules.json";
 import { DAY_KEYS } from "./ferry-schedule";
 import { ferryStatusFromFirebaseCode } from "./ferry-live-status";
+import { aremitiShipName } from "./aremiti-vessel";
 import {
   AREMITI_COMPANY,
   displayedUpcoming,
@@ -50,11 +51,11 @@ const FIREBASE = snapshot({
     Jeudi: {
       date: "2026-12-10",
       TahitiVersMoorea: [
-        { time: "09:40", status: 0 },
-        { time: "11:00", status: 4 },
-        { time: "12:00", status: 3 },
+        { time: "09:40", status: 0, vessel: "Aremiti 5-26v" },
+        { time: "11:00", status: 4, vessel: "Aremiti 6-6v" },
+        { time: "12:00", status: 3, vessel: "Aremiti 6-4V" },
       ],
-      MooreaVersTahiti: [{ time: "10:05", status: 1 }],
+      MooreaVersTahiti: [{ time: "10:05", status: 1, vessel: " Aremiti 5 " }],
     },
     Dimanche: {
       date: "2026-12-13",
@@ -87,10 +88,14 @@ describe("horaires Aremiti depuis la base", () => {
     assert.deepEqual(tahiti, [
       "06h25|Tauati Ferry|-",
       "06h10|Vaeara'i|-",
-      "09h40|Aremiti Express|-",
-      "11h00|Aremiti Express|cancelled",
-      "12h00|Aremiti Express|-",
+      "09h40|Aremiti 5|-",
+      "11h00|Aremiti 6|cancelled",
+      "12h00|Aremiti 6|-",
     ].sort());
+    assert.equal(
+      thursday.fromTahiti.find((row) => row.time === "09h40")?.company,
+      AREMITI_COMPANY,
+    );
     assert.equal(tahiti.includes("05h40|Aremiti Express|-"), false);
     assert.equal(
       thursday.fromTahiti.some((row) => row.companyLabel === "Terevau"),
@@ -107,10 +112,12 @@ describe("horaires Aremiti depuis la base", () => {
   it("revient à horaires-tahiti.com si la base est injoignable", () => {
     const missed = snapshot({}, false);
     const thursday = displayedWeek(THURSDAY, missed, RAW).find((day) => day.dayKey === "Jeudi");
+    const fallback = thursday?.fromTahiti.filter((row) => row.company === AREMITI_COMPANY) ?? [];
     assert.deepEqual(
-      thursday?.fromTahiti.filter((row) => row.company === AREMITI_COMPANY).map((row) => row.time),
+      fallback.map((row) => row.time),
       ["05h40", "08h00"],
     );
+    assert.equal(fallback.every((row) => row.companyLabel === "Aremiti Express"), true);
     const note = ferrySourceNote(THURSDAY, missed);
     assert.equal(note.aremiti, "horaires-tahiti");
     assert.match(note.label, /base Aremiti injoignable/);
@@ -143,6 +150,19 @@ describe("horaires Aremiti depuis la base", () => {
   });
 });
 
+describe("nom public du navire", () => {
+  it("suit la règle officielle : Aremiti 6 si le champ le contient, sinon Aremiti 5", () => {
+    assert.equal(aremitiShipName("Aremiti 6-6v"), "Aremiti 6");
+    assert.equal(aremitiShipName("Aremiti 6-3v"), "Aremiti 6");
+    assert.equal(aremitiShipName("Aremiti 6-4V"), "Aremiti 6");
+    assert.equal(aremitiShipName(" Aremiti 6 "), "Aremiti 6");
+    assert.equal(aremitiShipName("Aremiti 5-26v"), "Aremiti 5");
+    assert.equal(aremitiShipName("autre"), "Aremiti 5");
+    assert.equal(aremitiShipName(""), null);
+    assert.equal(aremitiShipName(undefined), null);
+  });
+});
+
 describe("copie Aremiti embarquée", () => {
   it("ne contient pas le nom Terevau et, si elle est lisible, couvre sept jours", () => {
     const file = snapshotFile as AremitiSnapshot;
@@ -150,9 +170,20 @@ describe("copie Aremiti embarquée", () => {
     if (!file.ok || !file.anchorWeek) return;
     const week = file.weeks[file.anchorWeek];
     assert.ok(week);
+    const ships = new Set<string>();
     for (const day of DAY_KEYS) {
       assert.ok(week?.[day], day);
       assert.match(week?.[day]?.date ?? "", /^\d{4}-\d{2}-\d{2}$/);
+      const trips = [
+        ...(week?.[day]?.TahitiVersMoorea ?? []),
+        ...(week?.[day]?.MooreaVersTahiti ?? []),
+      ];
+      for (const trip of trips) {
+        assert.match(trip.vessel ?? "", /^Aremiti [56]$/, `${day} ${trip.time}`);
+        if (trip.vessel) ships.add(trip.vessel);
+      }
     }
+    assert.equal(ships.has("Aremiti 5"), true);
+    assert.equal(ships.has("Aremiti 6"), true);
   });
 });

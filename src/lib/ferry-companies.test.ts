@@ -20,6 +20,7 @@ import {
   readActiveNotices,
   tahitiCivil,
   tauatiGrids,
+  publicAremitiWeeks,
   upcomingSails,
   type FerrySnapshot,
   type ScheduledTrip,
@@ -293,6 +294,101 @@ describe("copie embarquée", () => {
     const titles = (tauati?.notices ?? []).map((notice) => notice.title);
     assert.ok(titles.some((title) => title.includes("Nouveau planning Tauati Ferry")));
     assert.equal(titles.some((title) => isApetahiOnlyTitle(title)), false);
+  });
+});
+
+describe("navires Aremiti", () => {
+  it("ramène les suffixes au nom public et ne touche pas Vaeara'i", () => {
+    const snapshot = asSnapshot({
+      generatedAt: THURSDAY_0802.toISOString(),
+      companies: {
+        aremiti: {
+          id: "aremiti",
+          name: FERRY_COMPANY_NAMES.aremiti,
+          sourceUrl: "https://example.test",
+          sourceLabel: "test",
+          fetchedAt: THURSDAY_0802.toISOString(),
+          weeks: [
+            {
+              year: 2026,
+              isoWeek: 50,
+              monday: "2026-12-07",
+              days: {
+                Jeudi: {
+                  fromTahiti: [
+                    trip("05:40", 3, "Aremiti 5-26v"),
+                    trip("10:30", 0, "Aremiti 6-4V"),
+                  ],
+                  fromMoorea: [trip("09:00", 0, "Aremiti 6-3v")],
+                },
+              },
+            },
+          ],
+        },
+        vaearai: {
+          id: "vaearai",
+          name: FERRY_COMPANY_NAMES.vaearai,
+          sourceUrl: "https://example.test",
+          sourceLabel: "test",
+          fetchedAt: THURSDAY_0802.toISOString(),
+          weeks: [
+            {
+              year: 2026,
+              isoWeek: 50,
+              monday: "2026-12-07",
+              days: {
+                Jeudi: {
+                  fromTahiti: [trip("06:10", 0, "VAEARAI MOZ0")],
+                },
+              },
+            },
+          ],
+        },
+      },
+    });
+    const thursday = snapshot.companies.aremiti?.weeks?.[0]?.days.Jeudi;
+    assert.equal(thursday?.fromTahiti?.[0]?.vessel, "Aremiti 5");
+    assert.equal(thursday?.fromTahiti?.[1]?.vessel, "Aremiti 6");
+    assert.equal(thursday?.fromMoorea?.[0]?.vessel, "Aremiti 6");
+    assert.equal(
+      snapshot.companies.vaearai?.weeks?.[0]?.days.Jeudi?.fromTahiti?.[0]?.vessel,
+      "VAEARAI MOZ0",
+    );
+    const next = upcomingSails(snapshot, THURSDAY_0802).find(
+      (sail) => sail.companyId === "aremiti" && sail.direction === "tahiti-moorea",
+    );
+    assert.equal(next?.companyName, "Aremiti Express");
+    assert.equal(next?.time, "10:30");
+    assert.equal(next?.vessel, "Aremiti 6");
+    assert.equal(
+      publicAremitiWeeks([
+        {
+          year: 2026,
+          isoWeek: 50,
+          monday: "2026-12-07",
+          days: { Lundi: { fromTahiti: [trip("05:15", 0, "Aremiti 6-6v")] } },
+        },
+      ])[0]?.days.Lundi?.fromTahiti?.[0]?.vessel,
+      "Aremiti 6",
+    );
+  });
+
+  it("la copie embarquée n'affiche plus de suffixe technique Aremiti", () => {
+    const snapshot = asSnapshot(bundledSnapshot);
+    const ships = new Set<string>();
+    for (const week of snapshot.companies.aremiti?.weeks ?? []) {
+      for (const day of Object.values(week.days)) {
+        for (const row of [...(day?.fromTahiti ?? []), ...(day?.fromMoorea ?? [])]) {
+          if (!row.vessel) continue;
+          assert.match(row.vessel, /^Aremiti [56]$/, row.vessel);
+          ships.add(row.vessel);
+        }
+      }
+    }
+    assert.equal(ships.has("Aremiti 5"), true);
+    assert.equal(ships.has("Aremiti 6"), true);
+    const vaearai = snapshot.companies.vaearai?.weeks?.[0]?.days.Lundi?.fromTahiti?.[0]?.vessel;
+    assert.match(vaearai ?? "", /VAEARAI/);
   });
 });
 

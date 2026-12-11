@@ -128,13 +128,24 @@ function emptyWeek(isoYear, isoWeek) {
   return days;
 }
 
+/** Même règle que src/lib/aremiti-vessel.ts et aremitiexpress.com. */
+function aremitiShipName(vessel) {
+  if (typeof vessel !== "string") return undefined;
+  const text = vessel.trim();
+  if (!text) return undefined;
+  return text.includes("Aremiti 6") ? "Aremiti 6" : "Aremiti 5";
+}
+
 function pushTrip(days, trip, direction) {
   if (typeof trip.dateBegin !== "number") return false;
   const when = stamp(trip.dateBegin);
   const day = Object.values(days).find((item) => item.date === when.date);
   if (!day || when.dayKey == null) return false;
   const status = typeof trip.status === "number" ? trip.status : null;
-  day[direction].push({ time: when.time, status });
+  const row = { time: when.time, status };
+  const vessel = aremitiShipName(trip.vessel);
+  if (vessel) row.vessel = vessel;
+  day[direction].push(row);
   return true;
 }
 

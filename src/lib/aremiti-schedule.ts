@@ -21,6 +21,7 @@ import {
   type UpcomingFerries,
 } from "@/lib/ferry-schedule";
 import { nextTahitiNoon, tahitiCalendar } from "@/lib/ferry-day-index";
+import { aremitiShipName } from "@/lib/aremiti-vessel";
 import { ferryStatusFromFirebaseCode } from "@/lib/ferry-live-status";
 
 export const AREMITI_COMPANY = "Aremiti Express";
@@ -28,6 +29,8 @@ export const AREMITI_COMPANY = "Aremiti Express";
 export type AremitiTrip = {
   time: string;
   status: number | null;
+  /** Nom public du navire : « Aremiti 5 » ou « Aremiti 6 ». */
+  vessel?: string;
 };
 
 export type AremitiDayFile = {
@@ -68,6 +71,16 @@ function isTrip(value: unknown): value is AremitiTrip {
   return typeof trip.time === "string";
 }
 
+function readTrip(value: AremitiTrip): AremitiTrip {
+  const trip: AremitiTrip = {
+    time: value.time,
+    status: typeof value.status === "number" ? value.status : null,
+  };
+  const vessel = aremitiShipName(value.vessel);
+  if (vessel) trip.vessel = vessel;
+  return trip;
+}
+
 function normalizeSnapshot(value: unknown): AremitiSnapshot {
   const empty: AremitiSnapshot = {
     ok: false,
@@ -87,8 +100,8 @@ function normalizeSnapshot(value: unknown): AremitiSnapshot {
         if (!isDayKey(day) || !file || typeof file !== "object") continue;
         days[day] = {
           date: typeof file.date === "string" ? file.date : "",
-          TahitiVersMoorea: (file.TahitiVersMoorea ?? []).filter(isTrip),
-          MooreaVersTahiti: (file.MooreaVersTahiti ?? []).filter(isTrip),
+          TahitiVersMoorea: (file.TahitiVersMoorea ?? []).filter(isTrip).map(readTrip),
+          MooreaVersTahiti: (file.MooreaVersTahiti ?? []).filter(isTrip).map(readTrip),
         };
       }
       weeks[key] = days;
@@ -154,10 +167,11 @@ function toAremitiCrossing(
 ): Crossing | null {
   const parsed = clock(trip.time);
   if (!parsed) return null;
+  const ship = aremitiShipName(trip.vessel);
   return {
     ...parsed,
     company: AREMITI_COMPANY,
-    companyLabel: AREMITI_COMPANY,
+    companyLabel: ship ?? AREMITI_COMPANY,
     duration,
     direction,
     disruption: disruptionOf(trip.status),

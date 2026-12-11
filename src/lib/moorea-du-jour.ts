@@ -8,7 +8,7 @@ import {
   getRestaurants,
   restaurantToOpenMeta,
 } from "@/lib/content";
-import { getBundledNextDepartures, nextDeparturesPerCompany } from "@/lib/ferries";
+import { departureLabel, getBundledNextDepartures, nextDeparturesPerCompany } from "@/lib/ferries";
 import {
   listOpenRestaurantsNow,
   type OpenRestaurantNow,
@@ -140,12 +140,12 @@ export async function getMooreaDuJour(): Promise<MooreaDuJour> {
     ferries: {
       fromMoorea: nextDeparturesPerCompany(ferries.fromMoorea).map((d) => ({
         time: d.time,
-        company: d.company,
+        company: departureLabel(d),
         minutesUntil: d.minutesUntil,
       })),
       fromTahiti: nextDeparturesPerCompany(ferries.fromTahiti).map((d) => ({
         time: d.time,
-        company: d.company,
+        company: departureLabel(d),
         minutesUntil: d.minutesUntil,
       })),
     },
