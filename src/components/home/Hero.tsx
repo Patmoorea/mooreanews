@@ -132,28 +132,46 @@ export function Hero() {
         <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-[1fr_auto] lg:gap-10 lg:items-center">
           {/* Carte glass principale */}
           <div className="rounded-3xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_24px_80px_-20px_rgba(8,59,102,0.65)] p-6 sm:p-10">
-            <Link
-              href="/telecharger"
-              className="mb-5 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-[var(--hero-action)] to-lagon-600 px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-[var(--shadow-tropical)] hover:-translate-y-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-            >
-              <span className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
-                  <Download size={22} aria-hidden />
-                </span>
-                <span className="min-w-0 text-left">
-                  <span className="block font-semibold text-base leading-tight">
-                    Télécharger l&apos;appli
+            <div className="mb-5 flex flex-col gap-2.5">
+              <Link
+                href="/telecharger"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-[var(--hero-action)] to-lagon-600 px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-[var(--shadow-tropical)] hover:-translate-y-0.5 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                    <Download size={22} aria-hidden />
                   </span>
-                  <span className="mt-0.5 block text-xs text-white/85 sm:text-sm">
-                    Android gratuit
+                  <span className="min-w-0 text-left">
+                    <span className="block font-semibold text-base leading-tight">
+                      Télécharger l&apos;appli MooreaNews
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-white/85 sm:text-sm">
+                      Ferries, météo, marées, alertes et actus · Android gratuit
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold">
-                <span className="hidden sm:inline">Télécharger</span>
-                <ArrowRight size={18} aria-hidden />
-              </span>
-            </Link>
+                <ArrowRight size={18} className="shrink-0" aria-hidden />
+              </Link>
+              <Link
+                href="/app/ferries"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-white/30 bg-white/15 px-4 py-3 sm:px-5 sm:py-3.5 text-white backdrop-blur-md hover:bg-white/25 hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                    <Ship size={22} aria-hidden />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="block font-semibold text-base leading-tight">
+                      Appli horaires des bateaux
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-white/85 sm:text-sm">
+                      Aremiti Express, Tauati Ferry et Vaeara&apos;i · prochains départs
+                    </span>
+                  </span>
+                </span>
+                <ArrowRight size={18} className="shrink-0" aria-hidden />
+              </Link>
+            </div>
             <div className="flex flex-col gap-2.5 sm:gap-3">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-xs uppercase tracking-widest font-semibold">
