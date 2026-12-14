@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T06:21:15.139Z",
+  "generatedAt": "2026-12-14T06:19:05.973Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-13T06:21:14.276Z",
+      "fetchedAt": "2026-12-14T06:19:03.267Z",
       "weeks": [
         {
           "year": 2026,
@@ -534,64 +534,64 @@
               "fromTahiti": [
                 {
                   "time": "07:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "09:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "12:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "15:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "17:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "19:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 }
               ],
               "fromMoorea": [
                 {
                   "time": "06:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "08:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "11:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "14:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "16:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "18:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 }
               ]
@@ -626,12 +626,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:25",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:25",
+                  "time": "14:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -641,7 +641,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "16:25",
+                  "time": "16:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -678,12 +678,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "13:25",
+                  "time": "13:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:25",
+                  "time": "15:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -693,7 +693,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "17:15",
+                  "time": "17:20",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -722,12 +722,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:25",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:25",
+                  "time": "14:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -737,7 +737,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "16:25",
+                  "time": "16:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -774,12 +774,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "13:25",
+                  "time": "13:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:25",
+                  "time": "15:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -789,7 +789,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "17:15",
+                  "time": "17:20",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -818,12 +818,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:25",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:25",
+                  "time": "14:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -833,7 +833,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "16:25",
+                  "time": "16:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -870,12 +870,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "13:25",
+                  "time": "13:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:25",
+                  "time": "15:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -885,7 +885,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "17:15",
+                  "time": "17:20",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -914,12 +914,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:25",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:25",
+                  "time": "14:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -929,7 +929,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "16:25",
+                  "time": "16:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -966,12 +966,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "13:25",
+                  "time": "13:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:25",
+                  "time": "15:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -981,7 +981,7 @@
                   "vessel": "Aremiti 6"
                 },
                 {
-                  "time": "17:15",
+                  "time": "17:20",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -1010,12 +1010,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:35",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:25",
+                  "time": "14:30",
                   "status": 0,
                   "vessel": "Aremiti 6"
                 },
@@ -1025,7 +1025,7 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "16:25",
+                  "time": "16:30",
                   "status": 0,
                   "vessel": "Aremiti 6"
                 },
@@ -1062,12 +1062,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "13:45",
+                  "time": "14:00",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:25",
+                  "time": "15:30",
                   "status": 0,
                   "vessel": "Aremiti 6"
                 },
@@ -1162,12 +1162,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "12:35",
+                  "time": "12:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "15:15",
+                  "time": "15:00",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -1177,7 +1177,7 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "19:00",
+                  "time": "19:20",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -1194,12 +1194,12 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "11:35",
+                  "time": "11:30",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "14:15",
+                  "time": "14:00",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 },
@@ -1209,7 +1209,7 @@
                   "vessel": "Aremiti 5"
                 },
                 {
-                  "time": "18:10",
+                  "time": "18:15",
                   "status": 0,
                   "vessel": "Aremiti 5"
                 }
@@ -1817,13 +1817,7 @@
           }
         }
       ],
-      "notices": [
-        {
-          "title": "📢 INFO HORAIRES – ARRÊT TECHNIQUE AREMITI 5 🚢",
-          "text": "🌺 Ia ora na chers passagers et abonnés !\n\nPour rappel l’AREMITI 5 sera en arrêt technique à compter de demain mercredi 9 décembre, après son premier aller-retour. 🔧\n\n🔄 L’AREMITI 6 prendra le relais pour assurer les rotations entre Tahiti et Moorea.\n\n📅 MERCREDI 9 DÉCEMBRE\n\n🔴 15h30 PPT : annulé\n\n🕒 16h25 PPT : avancé à 16h10\n\n🕒 17h15 MOZ : avancé à 17h00\n\n🕒 17h30 PPT : décalé à 17h50\n\n📅 JEUDI 10 DÉCEMBRE\n\n🕒 05h10 MOZ : avancé à 05h00\n\n🕒 05h15 PPT : décalé à 05h40\n\n🕒 06h15 MOZ : décalé à 06h30\n\n🔴 06h10 PPT : annulé\n\n🔴 07h00 MOZ : annulé\n\n🔴 15h30 PPT : annulé\n\n🕒 16h25 PPT : avancé à 16h10\n\n🕒 17h15 MOZ : avancé à 17h00\n\n🕒 17h30 PPT : décalé à 17h50\n\n📲 Retrouvez les horaires actualisés sur notre application AREMITI et sur notre site internet.\n\n💛 Merci pour votre compréhension et votre fidélité.\n\n🌺 Mauruuru roa et belles traversées à tous !",
-          "dateMs": 1796790177114
-        }
-      ]
+      "notices": []
     },
     "tauati": {
       "id": "tauati",
@@ -1831,7 +1825,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-13T06:21:15.138Z",
+      "fetchedAt": "2026-12-14T06:19:05.973Z",
       "weeks": [
         {
           "year": 2026,
@@ -2072,33 +2066,33 @@
               "fromMoorea": [
                 {
                   "time": "13:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "16:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "18:30",
-                  "status": 0
+                  "status": 3
                 }
               ],
               "fromTahiti": [
                 {
                   "time": "07:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "14:45",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "17:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "19:30",
-                  "status": 0
+                  "status": 3
                 }
               ]
             }
@@ -2686,7 +2680,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-13T06:21:14.023Z",
+      "fetchedAt": "2026-12-14T06:19:02.893Z",
       "weeks": [
         {
           "year": 2026,
@@ -2983,18 +2977,13 @@
               "fromMoorea": [
                 {
                   "time": "20:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI PPT_HHN"
                 }
               ]
             },
             "Dimanche": {
               "fromTahiti": [
-                {
-                  "time": "13:30",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
                 {
                   "time": "16:05",
                   "status": 0,
@@ -3724,6 +3713,11 @@
         }
       ],
       "notices": [
+        {
+          "title": "annulation PPT-MOZ 13H30",
+          "text": "En raison du retour tardif depuis les ISLV, le départ de 13h30 de Papeete est annulé.  Merci de votre compréhension, bon dimanche.",
+          "dateMs": 1797186367018
+        },
         {
           "title": "⛴️ Cartes DGEE : recharges ouvertes 🪪",
           "text": "La recharge des cartes DGEE pour le mois de décembre est ouverte dès aujourd'hui et jusqu'au 15 décembre.\nDisponible aux :\n📍 Guichets ;\n💬 Messenger ;\n📩 E-mail ;\n📲 Téléphone.",
