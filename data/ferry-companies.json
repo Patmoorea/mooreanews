@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:40:17.191Z",
+  "generatedAt": "2026-12-16T22:59:33.763Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-16T07:40:16.473Z",
+      "fetchedAt": "2026-12-16T22:59:32.751Z",
       "weeks": [
         {
           "year": 2026,
@@ -210,22 +210,22 @@
               "fromTahiti": [
                 {
                   "time": "05:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "06:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "08:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "10:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -257,27 +257,27 @@
               "fromMoorea": [
                 {
                   "time": "05:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "06:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "07:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "09:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "11:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -1835,7 +1835,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-16T07:40:17.191Z",
+      "fetchedAt": "2026-12-16T22:59:33.762Z",
       "weeks": [
         {
           "year": 2026,
@@ -1940,15 +1940,15 @@
               "fromMoorea": [
                 {
                   "time": "05:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "07:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "10:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "12:30",
@@ -1962,15 +1962,15 @@
               "fromTahiti": [
                 {
                   "time": "06:10",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "08:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "11:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "15:00",
@@ -2670,9 +2670,9 @@
       ],
       "notices": [
         {
-          "title": "Nouveau planning Tauati Ferry",
-          "text": "Dès le 14 décembre, nos nouveaux horaires offrent encore plus de départs : premier départ de Moorea à 05h00 en semaine, nouveaux départs en fin de journée et le week-end. Consulte nos horaires sur l'appli ou en ligne.",
-          "dateMs": 1796863094444
+          "title": "Horaires spéciaux",
+          "text": "25 Décembre:\n\nTauati Ferry : pas de rotations. Reprise des voyages le 26 Décembre.\nApetahi Express : horaires habituels de Papeete à Maupiti",
+          "dateMs": 1797458262157
         }
       ]
     },
@@ -2682,7 +2682,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-16T07:40:16.099Z",
+      "fetchedAt": "2026-12-16T22:59:32.580Z",
       "weeks": [
         {
           "year": 2026,
@@ -2754,22 +2754,22 @@
                 },
                 {
                   "time": "09:45",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "12:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "14:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "17:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 }
               ],
@@ -2786,17 +2786,17 @@
                 },
                 {
                   "time": "11:05",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "13:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "15:40",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 }
               ]
