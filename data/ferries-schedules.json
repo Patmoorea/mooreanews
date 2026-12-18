@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-15T20:31:10-10:00",
+  "miseAJour": "2026-12-17T21:25:26-10:00",
   "compagnies": {
     "Aremiti Express": {
       "meta": {
@@ -308,7 +308,6 @@
           "Aucune rotation prévue"
         ],
         "Dimanche": [
-          "00:15",
           "16:05",
           "18:45"
         ]
