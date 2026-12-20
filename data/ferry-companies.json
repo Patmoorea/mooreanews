@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:43:23.709Z",
+  "generatedAt": "2026-12-20T19:56:28.957Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-19T19:43:22.735Z",
+      "fetchedAt": "2026-12-20T19:56:28.120Z",
       "weeks": [
         {
           "year": 2026,
@@ -503,27 +503,27 @@
                 },
                 {
                   "time": "09:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "12:20",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "14:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "16:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "18:45",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 }
               ],
@@ -540,22 +540,22 @@
                 },
                 {
                   "time": "10:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "13:25",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "15:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "17:40",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 }
               ]
@@ -564,7 +564,7 @@
               "fromTahiti": [
                 {
                   "time": "07:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -596,12 +596,12 @@
               "fromMoorea": [
                 {
                   "time": "06:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "08:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -1741,7 +1741,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-19T19:43:23.709Z",
+      "fetchedAt": "2026-12-20T19:56:28.957Z",
       "weeks": [
         {
           "year": 2026,
@@ -1992,15 +1992,15 @@
                 },
                 {
                   "time": "10:45",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "15:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "17:30",
-                  "status": 0
+                  "status": 3
                 }
               ],
               "fromTahiti": [
@@ -2010,15 +2010,15 @@
                 },
                 {
                   "time": "09:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "12:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "16:15",
-                  "status": 0
+                  "status": 3
                 }
               ]
             },
@@ -2040,7 +2040,7 @@
               "fromTahiti": [
                 {
                   "time": "07:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "14:45",
@@ -2588,7 +2588,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-19T19:43:22.540Z",
+      "fetchedAt": "2026-12-20T19:56:27.687Z",
       "weeks": [
         {
           "year": 2026,

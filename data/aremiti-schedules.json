@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
-  "fetchedAt": "2026-12-19T19:43:21.470Z",
+  "fetchedAt": "2026-12-20T19:56:25.703Z",
   "anchorWeek": "2026-W51",
   "weeks": {
     "2026-W51": {
@@ -500,27 +500,27 @@
           },
           {
             "time": "09:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "12:20",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "14:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "16:35",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "18:45",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ],
@@ -537,22 +537,22 @@
           },
           {
             "time": "10:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "13:25",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:35",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "17:40",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ]
@@ -562,7 +562,7 @@
         "TahitiVersMoorea": [
           {
             "time": "07:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
@@ -594,12 +594,12 @@
         "MooreaVersTahiti": [
           {
             "time": "06:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "08:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
