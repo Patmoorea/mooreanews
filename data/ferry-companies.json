@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T21:23:17.618Z",
+  "generatedAt": "2026-12-23T21:14:08.045Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-22T21:23:16.976Z",
+      "fetchedAt": "2026-12-23T21:14:07.440Z",
       "weeks": [
         {
           "year": 2026,
@@ -134,27 +134,27 @@
                 },
                 {
                   "time": "12:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "14:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "15:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "16:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "17:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 }
               ],
@@ -181,27 +181,27 @@
                 },
                 {
                   "time": "11:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "13:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "15:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "16:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "17:20",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 }
               ]
@@ -210,22 +210,22 @@
               "fromTahiti": [
                 {
                   "time": "05:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "06:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "08:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "10:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -257,22 +257,22 @@
               "fromMoorea": [
                 {
                   "time": "05:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "06:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
                   "time": "07:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 6"
                 },
                 {
                   "time": "09:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "Aremiti 5"
                 },
                 {
@@ -303,87 +303,15 @@
               ]
             },
             "Jeudi": {
-              "fromTahiti": [
-                {
-                  "time": "05:50",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "08:00",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "10:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "12:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "14:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "16:10",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "17:50",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                }
-              ],
-              "fromMoorea": [
-                {
-                  "time": "05:00",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "06:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "09:00",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "11:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "13:30",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "15:15",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
-                  "time": "17:00",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                }
-              ]
+              "fromTahiti": [],
+              "fromMoorea": []
             },
             "Vendredi": {
               "fromTahiti": [
                 {
                   "time": "07:00",
                   "status": 0,
-                  "vessel": "Aremiti 6"
+                  "vessel": "Aremiti 5"
                 },
                 {
                   "time": "09:15",
@@ -413,14 +341,9 @@
               ],
               "fromMoorea": [
                 {
-                  "time": "06:00",
-                  "status": 0,
-                  "vessel": "Aremiti 6"
-                },
-                {
                   "time": "08:00",
                   "status": 0,
-                  "vessel": "Aremiti 6"
+                  "vessel": "Aremiti 5"
                 },
                 {
                   "time": "10:15",
@@ -1754,9 +1677,9 @@
       ],
       "notices": [
         {
-          "title": "🚢 HORAIRES ADAPTÉS – DU 24 DÉCEMBRE AU 03 JANVIER",
-          "text": "🌺 IA ORA NA À TOUS ! 🌺\n\n🔧 Un arrêt technique exceptionnel de l'AREMITI 5 est programmé avec l'intervention d'ingénieurs spécialisés de Penske.\n\n📅 Des horaires spéciaux seront appliqués du 24 décembre 2026 au 03 janvier 2027.\n\n📢 Consultez le nouveau programme des rotations avant votre déplacement.\n\n🙏 Nous vous remercions pour votre compréhension et votre fidélité.\n\n🌺 Toute l'équipe AREMITI vous souhaite de joyeuses fêtes ! 🎄🎉",
-          "dateMs": 1797649781862
+          "title": "⚠️ ALERTE – ROTATIONS ANNULÉES JEUDI 24 DECEMBRE 2026",
+          "text": "Suite à l'arrêté du Haut-commissaire, aucune rotation AREMITI 5 et AREMITI 6 ne sera assurée ce jeudi 24 décembre 2026.\n\nReprise prévisionnelle vendredi 25 décembre avec des horaires réaménagés.\n\n📢 Restez connectés à notre page Facebook pour les prochaines informations.\n\nAREMITI – Pererau o te moana",
+          "dateMs": 1798000259904
         }
       ]
     },
@@ -1766,7 +1689,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-22T21:23:17.617Z",
+      "fetchedAt": "2026-12-23T21:14:08.045Z",
       "weeks": [
         {
           "year": 2026,
@@ -1836,11 +1759,11 @@
                 },
                 {
                   "time": "12:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "16:15",
-                  "status": 0
+                  "status": 3
                 }
               ],
               "fromTahiti": [
@@ -1855,15 +1778,15 @@
                 },
                 {
                   "time": "11:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "15:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "17:15",
-                  "status": 0
+                  "status": 3
                 }
               ]
             },
@@ -1871,15 +1794,15 @@
               "fromMoorea": [
                 {
                   "time": "05:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "07:15",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "10:00",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "12:30",
@@ -1893,11 +1816,11 @@
               "fromTahiti": [
                 {
                   "time": "06:10",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "08:30",
-                  "status": 0
+                  "status": 3
                 },
                 {
                   "time": "11:15",
@@ -1905,55 +1828,13 @@
                 },
                 {
                   "time": "15:00",
-                  "status": 0
-                },
-                {
-                  "time": "17:15",
                   "status": 0
                 }
               ]
             },
             "Jeudi": {
-              "fromMoorea": [
-                {
-                  "time": "05:00",
-                  "status": 0
-                },
-                {
-                  "time": "07:15",
-                  "status": 0
-                },
-                {
-                  "time": "10:00",
-                  "status": 0
-                },
-                {
-                  "time": "12:30",
-                  "status": 0
-                },
-                {
-                  "time": "16:15",
-                  "status": 0
-                }
-              ],
-              "fromTahiti": [
-                {
-                  "time": "06:10",
-                  "status": 0
-                },
-                {
-                  "time": "08:30",
-                  "status": 0
-                },
-                {
-                  "time": "11:15",
-                  "status": 0
-                },
-                {
-                  "time": "15:00",
-                  "status": 0
-                }
-              ]
+              "fromMoorea": [],
+              "fromTahiti": []
             },
             "Vendredi": {
               "fromMoorea": [],
@@ -2597,9 +2478,19 @@
       ],
       "notices": [
         {
+          "title": "",
+          "text": "TAUATI FERRY\nTous les voyages entre Tahiti et Moorea du jeudi 24 décembre 2026 sont annulés.\nNous sommes sincèrement désolés des désagréments occasionnés en cette période de fêtes.\nLa sécurité de nos passagers et de nos équipages reste notre priorité.\nMerci pour votre compréhension. Restez prudents et prenez soin de vos proches.\nMauruuru 🌺",
+          "dateMs": 1797994351646
+        },
+        {
+          "title": "",
+          "text": "APETAHI EXPRESS\nLes rotations des mardi 22, mercredi 23 et jeudi 24 décembre 2026 sont annulées.",
+          "dateMs": 1797994339526
+        },
+        {
           "title": "⚠️ INFORMATION CLIENTÈLE – CONDITIONS MÉTÉOROLOGIQUES DÉFAVORABLES",
-          "text": "En raison des conditions météorologiques défavorables attendues cette semaine, nous vous informons des dispositions suivantes :\nAPETAHI EXPRESS\nLes rotations des mardi 22, mercredi 23 et jeudi 24 décembre 2026 sont annulées.\nTAUATI FERRY\nLes traversées Tahiti–Moorea sont, à ce stade, maintenues. Toutefois, des perturbations, des retards ou des annulations sont susceptibles de survenir en fonction de l'évolution des conditions météorologiques.\nNous vous invitons à prendre en compte cete information dans l'organisation de vos déplacements.\nNos équipes suivent attentivement l'évolution de la situation et vous tiendront informés de toute modification.\nLa sécurité de nos passagers et de nos équipages reste notre priorité.\nNous vous remercions pour votre compréhension et vous invitons à rester prudents.\nMauruuru 🌺",
-          "dateMs": 1797930853604
+          "text": "Suite à l’évolution des conditions météorologiques et à la décision du Haut-commissariat, nous vous informons des dispositions suivantes :",
+          "dateMs": 1797994302973
         }
       ]
     },
@@ -2609,7 +2500,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-22T21:23:16.574Z",
+      "fetchedAt": "2026-12-23T21:14:07.027Z",
       "weeks": [
         {
           "year": 2026,
@@ -2676,54 +2567,54 @@
               "fromTahiti": [
                 {
                   "time": "06:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "09:45",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "12:15",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "14:35",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "17:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 }
               ],
               "fromMoorea": [
                 {
                   "time": "05:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI 5h"
                 },
                 {
                   "time": "07:50",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "11:05",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "13:30",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "15:40",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 }
               ]
@@ -2732,101 +2623,45 @@
               "fromTahiti": [
                 {
                   "time": "06:10",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI PTRL"
                 },
                 {
                   "time": "09:45",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
-                  "time": "12:15",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
-                  "time": "14:35",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
-                  "time": "17:00",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                }
-              ],
-              "fromMoorea": [
-                {
-                  "time": "05:00",
-                  "status": 0,
-                  "vessel": "VAEARAI 5h"
-                },
-                {
-                  "time": "07:50",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
-                  "time": "11:05",
-                  "status": 0,
-                  "vessel": "VAEARAI PTRL"
-                },
-                {
-                  "time": "13:30",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
-                  "time": "15:40",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                }
-              ]
-            },
-            "Jeudi": {
-              "fromTahiti": [
-                {
-                  "time": "06:10",
                   "status": 0,
                   "vessel": "VAEARAI MOZ20"
                 },
                 {
-                  "time": "09:45",
-                  "status": 0,
-                  "vessel": "VAEARAI"
-                },
-                {
                   "time": "12:15",
                   "status": 0,
-                  "vessel": "VAEARAI"
+                  "vessel": "VAEARAI MOZ20"
                 },
                 {
                   "time": "14:35",
                   "status": 0,
-                  "vessel": "VAEARAI"
+                  "vessel": "VAEARAI MOZ20"
                 },
                 {
                   "time": "17:00",
                   "status": 0,
-                  "vessel": "VAEARAI"
+                  "vessel": "VAEARAI MOZ20"
                 }
               ],
               "fromMoorea": [
                 {
                   "time": "05:00",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI 5h"
                 },
                 {
                   "time": "07:50",
-                  "status": 0,
+                  "status": 3,
                   "vessel": "VAEARAI"
                 },
                 {
                   "time": "11:05",
                   "status": 0,
-                  "vessel": "VAEARAI"
+                  "vessel": "VAEARAI PTRL"
                 },
                 {
                   "time": "13:30",
@@ -2836,9 +2671,13 @@
                 {
                   "time": "15:40",
                   "status": 0,
-                  "vessel": "VAEARAI"
+                  "vessel": "VAEARAI MOZ20"
                 }
               ]
+            },
+            "Jeudi": {
+              "fromTahiti": [],
+              "fromMoorea": []
             },
             "Vendredi": {
               "fromTahiti": [
@@ -3672,7 +3511,13 @@
           }
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "title": "Annulation des traversées du jeudi 24 décembre 2026",
+          "text": "Annulation des traversées du jeudi 24 décembre 2026 en raison des conditions météorologiques et de la forte houle annoncée",
+          "dateMs": 1798013116997
+        }
+      ]
     }
   }
 }

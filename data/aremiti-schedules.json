@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
-  "fetchedAt": "2026-12-22T21:23:15.683Z",
+  "fetchedAt": "2026-12-23T21:14:05.564Z",
   "anchorWeek": "2026-W52",
   "weeks": {
     "2026-W52": {
@@ -127,27 +127,27 @@
           },
           {
             "time": "12:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "14:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "16:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "17:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           }
         ],
@@ -174,27 +174,27 @@
           },
           {
             "time": "11:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "13:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "16:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "17:20",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ]
@@ -204,22 +204,22 @@
         "TahitiVersMoorea": [
           {
             "time": "05:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "06:10",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "08:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "10:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
@@ -251,22 +251,22 @@
         "MooreaVersTahiti": [
           {
             "time": "05:10",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "06:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "07:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "09:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
@@ -298,80 +298,8 @@
       },
       "Jeudi": {
         "date": "2026-12-24",
-        "TahitiVersMoorea": [
-          {
-            "time": "05:50",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "08:00",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "10:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "12:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "14:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "16:10",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "17:50",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          }
-        ],
-        "MooreaVersTahiti": [
-          {
-            "time": "05:00",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "06:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "09:00",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "11:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "13:30",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "15:15",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
-            "time": "17:00",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          }
-        ]
+        "TahitiVersMoorea": [],
+        "MooreaVersTahiti": []
       },
       "Vendredi": {
         "date": "2026-12-25",
@@ -379,7 +307,7 @@
           {
             "time": "07:00",
             "status": 0,
-            "vessel": "Aremiti 6"
+            "vessel": "Aremiti 5"
           },
           {
             "time": "09:15",
@@ -409,14 +337,9 @@
         ],
         "MooreaVersTahiti": [
           {
-            "time": "06:00",
-            "status": 0,
-            "vessel": "Aremiti 6"
-          },
-          {
             "time": "08:00",
             "status": 0,
-            "vessel": "Aremiti 6"
+            "vessel": "Aremiti 5"
           },
           {
             "time": "10:15",
