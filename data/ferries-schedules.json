@@ -1,5 +1,5 @@
 {
-  "miseAJour": "2026-12-22T21:22:22-10:00",
+  "miseAJour": "2026-12-23T16:08:38-10:00",
   "compagnies": {
     "Aremiti Express": {
       "meta": {
@@ -112,7 +112,6 @@
           "Pas de rotation"
         ],
         "Vendredi": [
-          "06:00",
           "08:00",
           "10:15",
           "13:25",
@@ -259,7 +258,7 @@
           "17:00"
         ],
         "Jeudi": [
-          "Pas de rotation"
+          "Aucune rotation prévue"
         ],
         "Vendredi": [
           "07:00",
@@ -302,7 +301,7 @@
           "15:40"
         ],
         "Jeudi": [
-          "Pas de rotation"
+          "Aucune rotation prévue"
         ],
         "Vendredi": [
           "05:30",

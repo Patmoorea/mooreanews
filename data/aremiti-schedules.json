@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
-  "fetchedAt": "2026-12-23T21:14:05.564Z",
+  "fetchedAt": "2026-12-24T21:14:12.085Z",
   "anchorWeek": "2026-W52",
   "weeks": {
     "2026-W52": {
@@ -224,27 +224,27 @@
           },
           {
             "time": "12:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "14:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "16:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "17:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           }
         ],
@@ -271,27 +271,27 @@
           },
           {
             "time": "11:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "13:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "16:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 6"
           },
           {
             "time": "17:20",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ]
@@ -304,16 +304,6 @@
       "Vendredi": {
         "date": "2026-12-25",
         "TahitiVersMoorea": [
-          {
-            "time": "07:00",
-            "status": 0,
-            "vessel": "Aremiti 5"
-          },
-          {
-            "time": "09:15",
-            "status": 0,
-            "vessel": "Aremiti 5"
-          },
           {
             "time": "12:20",
             "status": 0,
@@ -336,16 +326,6 @@
           }
         ],
         "MooreaVersTahiti": [
-          {
-            "time": "08:00",
-            "status": 0,
-            "vessel": "Aremiti 5"
-          },
-          {
-            "time": "10:15",
-            "status": 0,
-            "vessel": "Aremiti 5"
-          },
           {
             "time": "13:25",
             "status": 0,
