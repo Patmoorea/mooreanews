@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T21:14:14.522Z",
+  "generatedAt": "2026-12-25T21:15:22.406Z",
   "companies": {
     "aremiti": {
       "id": "aremiti",
@@ -7,7 +7,7 @@
       "sourceUrl": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Aremiti Express",
       "publicSite": "https://www.aremiti.pf",
-      "fetchedAt": "2026-12-24T21:14:13.472Z",
+      "fetchedAt": "2026-12-25T21:15:21.740Z",
       "weeks": [
         {
           "year": 2026,
@@ -1669,7 +1669,7 @@
       "sourceUrl": "https://tuatea-prod-default-rtdb.europe-west1.firebasedatabase.app",
       "sourceLabel": "Calendrier public Tauati Ferry",
       "publicSite": "https://tuateaferries.com/fr/horaires/",
-      "fetchedAt": "2026-12-24T21:14:14.522Z",
+      "fetchedAt": "2026-12-25T21:15:22.406Z",
       "weeks": [
         {
           "year": 2026,
@@ -2456,23 +2456,7 @@
           "source": "firebase"
         }
       ],
-      "notices": [
-        {
-          "title": "",
-          "text": "TAUATI FERRY\nTous les voyages entre Tahiti et Moorea du jeudi 24 décembre 2026 sont annulés.\nNous sommes sincèrement désolés des désagréments occasionnés en cette période de fêtes.\nLa sécurité de nos passagers et de nos équipages reste notre priorité.\nMerci pour votre compréhension. Restez prudents et prenez soin de vos proches.\nMauruuru 🌺",
-          "dateMs": 1797994351646
-        },
-        {
-          "title": "",
-          "text": "APETAHI EXPRESS\nLes rotations des mardi 22, mercredi 23 et jeudi 24 décembre 2026 sont annulées.",
-          "dateMs": 1797994339526
-        },
-        {
-          "title": "⚠️ INFORMATION CLIENTÈLE – CONDITIONS MÉTÉOROLOGIQUES DÉFAVORABLES",
-          "text": "Suite à l’évolution des conditions météorologiques et à la décision du Haut-commissariat, nous vous informons des dispositions suivantes :",
-          "dateMs": 1797994302973
-        }
-      ]
+      "notices": []
     },
     "vaearai": {
       "id": "vaearai",
@@ -2480,7 +2464,7 @@
       "sourceUrl": "https://terevaupiti-default-rtdb.firebaseio.com",
       "sourceLabel": "Calendrier public Vaeara'i",
       "publicSite": "https://www.vaearai.pf",
-      "fetchedAt": "2026-12-24T21:14:13.317Z",
+      "fetchedAt": "2026-12-25T21:15:21.308Z",
       "weeks": [
         {
           "year": 2026,
