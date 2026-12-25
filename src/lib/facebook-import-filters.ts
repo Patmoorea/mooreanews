@@ -164,6 +164,14 @@ const FB_AUTO_PLACEHOLDER_EXCERPT_RE =
 const FB_AUTO_PLACEHOLDER_BODY_RE =
   /^Publication Facebook — [^.]+\.\s*$/i;
 
+/** Page de connexion / blocage Facebook récupérée à la place du vrai post. */
+const FB_LOGIN_WALL_RE =
+  /log\s*in(?:to)?\s+facebook|log\s+into\s+facebook|log\s+in\s+to\s+facebook|login\s+to\s+facebook|you must log in|connectez[- ]vous à facebook|se connecter à facebook|connexion à facebook|vous devez vous connecter|ouvrez une session sur facebook|créez un compte ou connectez-vous/i;
+
+export function isFacebookLoginWallText(text: string): boolean {
+  return FB_LOGIN_WALL_RE.test(text.trim());
+}
+
 /** Notifications système Facebook — pas des actualités. */
 const FB_STATUS_UPDATE_RE =
   /updated their status|changed their profile picture|updated their profile picture|changed the group photo|changed their cover photo|updated their cover photo|added a cover photo|added a profile picture|a (?:changé|modifié) (?:sa|leur|son) (?:photo|couverture)|nouvelle photo de (?:profil|couverture)|est (?:à|en) [^.!?]{0,40}$|is feeling|added a (?:new )?video|a ajouté une vidéo|shared a (?:post|link) to the group/i;
@@ -176,6 +184,7 @@ export function isFacebookJunkText(text: string): boolean {
   if (/facebook\.com\/(share|share\/p)/i.test(t)) return true;
   if (FB_UNAVAILABLE_RE.test(t)) return true;
   if (FB_API_BOILERPLATE_RE.test(t)) return true;
+  if (FB_LOGIN_WALL_RE.test(t)) return true;
   if (FB_STATUS_UPDATE_RE.test(t)) return true;
   if (isFacebookPageBoilerplate(t)) return true;
   if (FB_GENERIC_TITLE_RE.test(t) && t.length < 80) return true;
