@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "https://aremiti-1d663-default-rtdb.europe-west1.firebasedatabase.app",
-  "fetchedAt": "2026-12-25T21:15:19.331Z",
+  "fetchedAt": "2026-12-26T20:02:33.879Z",
   "anchorWeek": "2026-W52",
   "weeks": {
     "2026-W52": {
@@ -306,39 +306,39 @@
         "TahitiVersMoorea": [
           {
             "time": "12:20",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "14:30",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "16:35",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "18:45",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ],
         "MooreaVersTahiti": [
           {
             "time": "13:25",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "15:35",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "17:40",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           }
         ]
@@ -348,12 +348,12 @@
         "TahitiVersMoorea": [
           {
             "time": "07:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "09:15",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
@@ -380,12 +380,12 @@
         "MooreaVersTahiti": [
           {
             "time": "06:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
             "time": "08:00",
-            "status": 0,
+            "status": 3,
             "vessel": "Aremiti 5"
           },
           {
