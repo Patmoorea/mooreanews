@@ -13,9 +13,11 @@ import {
 } from "./garde-official-table";
 import { gardePublishMismatch, gardeRunShouldFail } from "./garde-sync-verdict";
 import {
+  coppfDatesFromImageUrl,
   holidayDatesFromFilename,
   isListedWeekdayHolidayRoster,
 } from "./garde-ordre-pharmaciens";
+import { parseHolidayDatesFromText } from "./garde-announcement-parse";
 import { pickBestGardeSnapshot } from "./garde-moorea-data";
 import { pickOfficialOcrCandidate, type GardeMooreaSnapshot } from "./garde-moorea-auto";
 import { gardeArticleSlug } from "./garde-weekend-article";
@@ -676,6 +678,114 @@ describe("Matari'i 20 novembre 2026 — férié et week-end en ligne ensemble", 
         { sunday: "8h00 – 16h00" },
       ) ?? "",
       /dimanche/,
+    );
+  });
+});
+
+describe("Jour de l'an 2027 — affiches déposées en décembre 2026", () => {
+  const holidayMorning = new Date("2027-01-01T00:36:00-10:00");
+  const saturday = new Date("2027-01-02T08:00:00-10:00");
+  const html = [
+    `<img src="${COPPF}/2026/12/2027_GARDES_0101.jpg">`,
+    `<img src="${COPPF}/2026/12/2027_GARDES_0101-480x528.jpg">`,
+    `<img src="${COPPF}/2026/12/2027_GARDES_SEM01.jpg">`,
+    `<img src="${COPPF}/2026/12/2027_GARDES_SEM01-480x521.jpg">`,
+  ].join("\n");
+  const holidayOcr = [
+    "TOUR DE GARDE OFFICIEL DES MÉDECINS GÉNÉRALISTES DE LA POLYNÉSIE FRANÇAISE",
+    "Semaine n°01 – Férié vendredi 1er janvier 2027",
+    "Dr GUAIS Elouan",
+    "Moorea\t40 56 44 63",
+    "Férié : 8h00 – 16h00",
+  ].join("\n");
+  const weekendHeader =
+    "Semaine n°01 - Samedi 02 janvier 2027 / Dimanche 03 janvier 2027";
+
+  it("2027_GARDES_0101.jpg dans /2026/12/ est le 1er janvier 2027", () => {
+    const holiday = holidayDatesFromFilename("2027_GARDES_0101.jpg", 2026, 12);
+    assert.equal(holiday?.validFrom, "2027-01-01");
+    assert.equal(holiday?.validTo, "2027-01-01");
+    assert.match(holiday?.label ?? "", /Jour de l'an/);
+    assert.deepEqual(
+      coppfDatesFromImageUrl(`${COPPF}/2026/12/2027_GARDES_0101.jpg`),
+      holiday,
+    );
+    const thumb = holidayDatesFromFilename("2027_GARDES_0101-480x528.jpg", 2026, 12);
+    assert.equal(thumb?.validFrom, "2027-01-01");
+  });
+
+  it("1402maj reste le 14 juillet malgré le 02 de version", () => {
+    const july = holidayDatesFromFilename("2026_GARDES_1402maj.jpg", 2026, 7);
+    assert.equal(july?.validFrom, "2026-07-14");
+  });
+
+  it("« vendredi 1er janvier 2027 » est le férié, pas le week-end ISO de la semaine 1", () => {
+    assert.deepEqual(parseOfficialWeek("Semaine n°01 – Férié vendredi 1er janvier 2027"), {
+      week: 1,
+      validFrom: "2027-01-01",
+      validTo: "2027-01-01",
+    });
+    assert.deepEqual(
+      [
+        parseHolidayDatesFromText("Férié vendredi 1er janvier 2027")?.validFrom,
+        parseHolidayDatesFromText("Férié vendredi 1er janvier 2027")?.validTo,
+      ],
+      ["2027-01-01", "2027-01-01"],
+    );
+    const unread = parseOfficialWeek("Semaine n°01 – Férié vendredi janvier 2027");
+    assert.equal(unread.validFrom, null);
+    assert.equal(unread.validTo, null);
+  });
+
+  it("OCR du tableau férié : Dr GUAIS Elouan, 40 56 44 63, 8h00–16h00", () => {
+    const g = parseOfficialMooreaGarde(holidayOcr);
+    assert.equal(g?.doctorName, "Dr GUAIS Elouan");
+    assert.equal(g?.phone, "40 56 44 63");
+    assert.equal(g?.validFrom, "2027-01-01");
+    assert.equal(g?.validTo, "2027-01-01");
+    assert.equal(g?.sunday, "8h00 – 16h00");
+    assert.deepEqual(validateOfficialMooreaGarde(g, holidayMorning).issues, []);
+    assert.deepEqual(expectedGardePeriod(holidayMorning), {
+      validFrom: "2027-01-01",
+      validTo: "2027-01-01",
+    });
+  });
+
+  it("le 1er janvier, l'affiche 0101 passe devant SEM01", () => {
+    const list = parseCoppfGardeImagesFromHtml(html, holidayMorning);
+    assert.match(list[0]!.url, /2027_GARDES_0101\.jpg$/);
+    assert.equal(list[0]!.dates?.validFrom, "2027-01-01");
+    assert.equal(list[0]!.dates?.validTo, "2027-01-01");
+    assert.equal(isListedWeekdayHolidayRoster(list[0]!.dates, holidayMorning), true);
+  });
+
+  it("le samedi 2 janvier, SEM01 redevient l'affiche à publier", () => {
+    const list = parseCoppfGardeImagesFromHtml(html, saturday);
+    assert.match(list[0]!.url, /2027_GARDES_SEM01\.jpg$/);
+    assert.deepEqual(expectedGardePeriod(saturday), {
+      validFrom: "2027-01-02",
+      validTo: "2027-01-03",
+    });
+    assert.deepEqual(
+      [parseOfficialWeek(weekendHeader).validFrom, parseOfficialWeek(weekendHeader).validTo],
+      ["2027-01-02", "2027-01-03"],
+    );
+    const weekend = parseOfficialMooreaGarde(
+      [
+        weekendHeader,
+        "Dr GOEURIOT Julien",
+        "Moorea\t40 56 26 19",
+        "Samedi : 12h00 - 18h00 - Dimanche / férié : 8h00 - 16h00",
+      ].join("\n"),
+    );
+    assert.equal(weekend?.doctorName, "Dr GOEURIOT Julien");
+    assert.equal(weekend?.phone, "40 56 26 19");
+    assert.equal(weekend?.validFrom, "2027-01-02");
+    assert.equal(weekend?.validTo, "2027-01-03");
+    assert.deepEqual(validateOfficialMooreaGarde(weekend, saturday).issues, []);
+    assert.equal(
+      validateOfficialMooreaGarde(weekend, holidayMorning).ok,
+      false,
     );
   });
 });

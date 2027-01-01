@@ -56,6 +56,8 @@ export function weekendFromIsoWeek(
  * Affiche férié COPPF type 2026_GARDES_1402maj.jpg → jour 14 + mois du dossier upload (07).
  * WordPress ajoute -1 (doublon) et -480x555 (miniature) : 2026_GARDES_2011-1.jpg
  * reste le 20 du mois du dossier.
+ * L'année du nom de fichier (2027_GARDES_…) prime sur le dossier d'upload :
+ * les affiches de janvier sont souvent déposées en décembre de l'année précédente.
  */
 export function holidayRosterStem(fname: string): string {
   return fname
@@ -63,6 +65,13 @@ export function holidayRosterStem(fname: string): string {
     .replace(/-\d+x\d+$/i, "")
     .replace(/-scaled$/i, "")
     .replace(/-\d{1,2}$/, "");
+}
+
+/** Année écrite en tête du fichier COPPF (2027_GARDES_0101), sinon l'indice fourni. */
+export function coppfYearFromFilename(fname: string, yearHint?: number): number {
+  const named = holidayRosterStem(fname).match(/^(20\d{2})[_-]/);
+  if (named) return Number(named[1]);
+  return yearHint ?? new Date().getFullYear();
 }
 
 export function holidayDatesFromFilename(
@@ -79,18 +88,24 @@ export function holidayDatesFromFilename(
 
   const day = Number(ddmmyy[1]);
   let month = Number(ddmmyy[2]);
+  // 1402maj / 1402bis : le second nombre est une version, pas le mois.
+  const versionedMonth = /(?:maj|bis|v\d+)$/i.test(base);
 
-  // Souvent JJ + version (ex. 1402maj = 14 du mois, maj n°2) quand le MM
-  // ne colle pas au dossier d’upload (/2026/07/…).
-  if (monthHint && monthHint >= 1 && monthHint <= 12) {
-    if (month !== monthHint) {
-      month = monthHint;
-    }
+  // Le mois du dossier ne remplace le JJMM que pour une version (1402maj en juillet).
+  // 2027_GARDES_0101.jpg déposé dans /2026/12/ reste le 1er janvier, pas le 1er décembre.
+  if (
+    versionedMonth &&
+    monthHint &&
+    monthHint >= 1 &&
+    monthHint <= 12 &&
+    month !== monthHint
+  ) {
+    month = monthHint;
   }
 
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
 
-  const year = yearHint ?? new Date().getFullYear();
+  const year = coppfYearFromFilename(fname, yearHint);
   const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   const fakeNoon = new Date(`${iso}T12:00:00.000Z`);
   const holiday = tahitiHolidayLabel(fakeNoon);
@@ -106,7 +121,10 @@ function datesFromImageUrl(url: string): GardeDateRange | null {
   const fname = (url.split("/").pop() ?? "").replace(/\.[a-z]+$/i, "");
   const yearFromPath = url.match(/uploads\/(\d{4})\//)?.[1];
   const monthFromPath = url.match(/uploads\/\d{4}\/(\d{2})\//)?.[1];
-  const year = yearFromPath ? Number(yearFromPath) : new Date().getFullYear();
+  const year = coppfYearFromFilename(
+    fname,
+    yearFromPath ? Number(yearFromPath) : undefined,
+  );
   const monthHint = monthFromPath ? Number(monthFromPath) : undefined;
 
   const holiday = holidayDatesFromFilename(fname, year, monthHint);
@@ -155,8 +173,9 @@ function scoreCoppfImageFileName(
   if (/logo|favicon|plan|situation|cropped|carte/.test(lower)) return -1;
   if (lower.includes("logo-texte")) return -1;
 
-  let score = Number(year) * 10_000 + Number(month) * 100;
-  const holiday = holidayDatesFromFilename(fname, Number(year), Number(month));
+  const rosterYear = coppfYearFromFilename(fname, Number(year));
+  let score = rosterYear * 10_000 + Number(month) * 100;
+  const holiday = holidayDatesFromFilename(fname, rosterYear, Number(month));
   if (holiday) {
     // Un férié en semaine (ex. 2026_GARDES_1111) doit gagner dès la veille.
     // Un fichier « férié » hors de cette fenêtre ne doit pas écraser la SEM du week-end.

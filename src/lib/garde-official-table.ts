@@ -194,15 +194,25 @@ export function parseOfficialWeek(text: string): {
   const header = readWeekendHeader(n);
   if (header) return { week: weekNum, ...header };
 
-  // « Mercredi 11 novembre 2026 - Férié » ou « mercredi 11 nov. 2026 ».
-  if (/ferie|fete/.test(n)) {
+  // « Mercredi 11 novembre 2026 - Férié », « Férié vendredi 1er janvier 2027 ».
+  // « 1er » ne doit pas faire échouer la date : sinon « Semaine n°01 » retombe
+  // sur le week-end ISO (9–10 janvier 2027) au lieu du jour férié.
+  // « Dimanche / férié » des horaires du week-end ne compte pas : seulement un
+  // jour de semaine collé au mot férié.
+  const weekdayHoliday =
+    /(?:ferie|fete)\s+(?:lundi|mardi|mercredi|jeudi|vendredi)|(?:lundi|mardi|mercredi|jeudi|vendredi)\s+\d{1,2}(?:\s*er)?\s+[a-z.]+(?:\s+20\d{2})?\s*[-–,]?\s*(?:ferie|fete)/.test(
+      n,
+    );
+  if (weekdayHoliday) {
     const one = n.match(
-      /(?:lundi|mardi|mercredi|jeudi|vendredi)\s+(\d{1,2})\s+([a-z.]+)(?:\s+(20\d{2}))?/,
+      /(?:lundi|mardi|mercredi|jeudi|vendredi)\s+(\d{1,2})(?:\s*er)?\s+([a-z.]+)(?:\s+(20\d{2}))?/,
     );
     const month = monthOf(one?.[2]);
     const year = one ? yearIn(n, [one[3]]) : null;
     const iso = one && month && year ? isoDate(year, month, Number(one[1])) : null;
     if (iso) return { week: weekNum, validFrom: iso, validTo: iso };
+    // En-tête férié illisible : ne pas inventer le week-end de la semaine ISO.
+    return { week: weekNum, validFrom: null, validTo: null };
   }
 
   // « Semaine n°46 » encore lisible, sans la ligne de dates.
