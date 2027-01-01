@@ -154,7 +154,7 @@ export function parseHolidayDatesFromText(text: string): {
   }
 
   const frenchDay = n.match(
-    /(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?:\s+(\d{4}))?/i,
+    /(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*(\d{1,2})(?:\s*er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?:\s+(\d{4}))?/i,
   );
   if (frenchDay) {
     const month = FRENCH_MONTHS[stripAccents(frenchDay[2]!)];
